@@ -1,0 +1,45 @@
+{
+  "id": "./",
+  "name": "Cermin — Pemutar Video dengan Rekam Reaksi",
+  "short_name": "Cermin",
+  "description": "Pemutar video yang merekam reaksi penontonnya. Berjalan offline, rekaman tersimpan di perangkat.",
+  "lang": "id",
+  "dir": "ltr",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#07080c",
+  "theme_color": "#07080c",
+  "categories": ["entertainment", "multimedia", "utilities"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Pengaturan",
+      "short_name": "Pengaturan",
+      "description": "Buka pengaturan Cermin",
+      "url": "./?action=settings",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ],
+  "file_handlers": [
+    {
+      "action": "./",
+      "accept": {
+        "video/mp4": [".mp4", ".m4v"],
+        "video/webm": [".webm"],
+        "video/ogg": [".ogv"],
+        "video/quicktime": [".mov"],
+        "video/x-matroska": [".mkv"]
+      }
+    }
+  ],
+  "launch_handler": { "client_mode": "navigate-existing" },
+  "prefer_related_applications": false
+}
