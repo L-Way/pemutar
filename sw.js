@@ -1,5 +1,5 @@
 /* Pemutar Video — service worker: cache-first untuk aplikasi, jaringan untuk sisanya */
-const VERSION = 'cermin-v12';
+const VERSION = 'cermin-v13';
 const CORE = [
   './', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png',
@@ -28,6 +28,17 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  if (url.hostname === 'cdn.jsdelivr.net') {           // pustaka subtitle: cache dulu, jaringan bila belum ada
+    e.respondWith((async () => {
+      const cache = await caches.open('cdn-v1');
+      const hit = await cache.match(req);
+      if (hit) return hit;
+      const r = await fetch(req);
+      if (r && r.ok) cache.put(req, r.clone());
+      return r;
+    })());
+    return;
+  }
   if (url.origin !== location.origin) return;          // video tautan eksternal tidak dicache
   if (req.headers.has('range')) return;                // jangan ganggu streaming video
 

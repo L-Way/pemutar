@@ -1,10 +1,10 @@
 /* Pemutar Video — pekerja subtitle (Whisper di perangkat): unduh model & kenali suara */
-import { pipeline, env } from './vendor/transformers.web.min.js';
-env.allowLocalModels = false;
-env.backends.onnx.wasm.wasmPaths = {
-  mjs: new URL('./vendor/ort-wasm-simd-threaded.mjs', import.meta.url).href,
-  wasm: new URL('./vendor/ort-wasm-simd-threaded.wasm', import.meta.url).href
-};
+/* Pustaka dimuat dari CDN (jsDelivr "+esm" otomatis menyertakan onnxruntime yang cocok).
+   Pertama kali butuh internet; file pustaka lalu disimpan oleh service worker (sw.js) untuk offline. */
+const LIB = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/+esm';
+let pipeline, env;
+const libReady = import(LIB).then(m => { pipeline = m.pipeline; env = m.env; env.allowLocalModels = false; });
+libReady.catch(() => {});
 let asr = null, cur = '', tr = null, trCur = '';
 async function load(model) {
   if (asr && cur === model) return;
@@ -26,6 +26,7 @@ const guess = tx => { const c = (tx.match(/[\u0400-\u04FF]/g) || []).length, l =
 onmessage = async e => {
   const d = e.data, SR = 16000, SEG = 30 * SR;
   try {
+    try { await libReady; } catch (x) { throw new Error('Pustaka subtitle gagal dimuat dari jsDelivr: ' + ((x && x.message) || x)); }
     if (d.cmd === 'download') { if (d.kind === 'tr') await loadTr(d.model); else await load(d.model); postMessage({ t: 'dldone' }); return; }
     if (d.cmd === 'translate') {
       await loadTr(d.model);
