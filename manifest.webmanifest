@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Cermin — Pemutar Video dengan Rekam Reaksi",
-  "short_name": "Cermin",
+  "name": "Pemutar Video — dengan Rekam Reaksi",
+  "short_name": "Pemutar Video",
   "description": "Pemutar video yang merekam reaksi penontonnya. Berjalan offline, rekaman tersimpan di perangkat.",
   "lang": "id",
   "dir": "ltr",
@@ -23,7 +23,7 @@
     {
       "name": "Pengaturan",
       "short_name": "Pengaturan",
-      "description": "Buka pengaturan Cermin",
+      "description": "Buka pengaturan Pemutar Video",
       "url": "./?action=settings",
       "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }

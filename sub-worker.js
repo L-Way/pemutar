@@ -1,0 +1,53 @@
+/* Pemutar Video — pekerja subtitle (Whisper di perangkat): unduh model & kenali suara */
+import { pipeline, env } from './vendor/transformers.web.min.js';
+env.allowLocalModels = false;
+env.backends.onnx.wasm.wasmPaths = {
+  mjs: new URL('./vendor/ort-wasm-simd-threaded.mjs', import.meta.url).href,
+  wasm: new URL('./vendor/ort-wasm-simd-threaded.wasm', import.meta.url).href
+};
+let asr = null, cur = '', tr = null, trCur = '';
+async function load(model) {
+  if (asr && cur === model) return;
+  asr = await pipeline('automatic-speech-recognition', model, {
+    progress_callback: p => { if (p && p.status === 'progress_total') postMessage({ t: 'dl', p: Math.round(p.progress || 0), loaded: p.loaded, total: p.total }); }
+  });
+  cur = model;
+}
+async function loadTr(model) {
+  if (tr && trCur === model) return;
+  tr = await pipeline('translation', model, {
+    progress_callback: p => { if (p && p.status === 'progress_total') postMessage({ t: 'dl', p: Math.round(p.progress || 0), loaded: p.loaded, total: p.total }); }
+  });
+  trCur = model;
+}
+const guess = tx => { const c = (tx.match(/[\u0400-\u04FF]/g) || []).length, l = (tx.match(/[A-Za-z]/g) || []).length; return c > l ? 'russian' : 'english'; };
+onmessage = async e => {
+  const d = e.data, SR = 16000, SEG = 30 * SR;
+  try {
+    if (d.cmd === 'download') { if (d.kind === 'tr') await loadTr(d.model); else await load(d.model); postMessage({ t: 'dldone' }); return; }
+    if (d.cmd === 'translate') {
+      await loadTr(d.model);
+      const out = await tr(d.texts, { src_lang: d.src, tgt_lang: 'ind_Latn', max_new_tokens: 200 });
+      postMessage({ t: 'tpart', id: d.id, out: (Array.isArray(out) ? out : [out]).map(o => o.translation_text) });
+      return;
+    }
+    await load(d.model); postMessage({ t: 'ready' });
+    const audio = d.audio; let lang = d.lang;
+    for (let i = 0; i < audio.length; i += SEG) {
+      const seg = audio.subarray(i, Math.min(audio.length, i + SEG));
+      let s = 0; for (let k = 0; k < seg.length; k += 8) s += seg[k] * seg[k];
+      const rms = Math.sqrt(s / (seg.length / 8));
+      let chunks = [];
+      if (rms > 0.004 && seg.length > SR) {
+        const o = await asr(seg, { return_timestamps: true, task: 'transcribe', ...(lang !== 'auto' ? { language: lang } : { return_language: true }) });
+        chunks = o.chunks || [];
+        if (lang === 'auto') {
+          const tx = chunks.map(c => c.text).join(' ');
+          if (tx.trim().length >= 8) { lang = (chunks.find(c => c.language) || {}).language || guess(tx); postMessage({ t: 'lang', lang }); }
+        }
+      }
+      postMessage({ t: 'part', chunks, off: i / SR, len: seg.length / SR, prog: Math.min(1, (i + SEG) / audio.length) });
+    }
+    postMessage({ t: 'done' });
+  } catch (err) { postMessage({ t: d && d.cmd === 'translate' ? 'terr' : 'err', m: String((err && err.message) || err) }); }
+};

@@ -1,10 +1,10 @@
-/* Cermin — service worker: cache-first untuk aplikasi, jaringan untuk sisanya */
-const VERSION = 'cermin-v3';
+/* Pemutar Video — service worker: cache-first untuk aplikasi, jaringan untuk sisanya */
+const VERSION = 'cermin-v12';
 const CORE = [
   './', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png',
   './icons/maskable-192.png', './icons/maskable-512.png',
-  './icons/apple-touch-icon.png', './icons/favicon-32.png'
+  './icons/apple-touch-icon.png', './icons/favicon-32.png', './sub-worker.js'
 ];
 
 self.addEventListener('install', e => {
