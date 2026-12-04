@@ -643,6 +643,8 @@ kbd{font:600 11.5px var(--font);padding:1px 7px;border-radius:6px;background:rgb
       <select id="selCam"><option value="">Otomatis</option></select></div>
     <div class="field"><div><div class="lb">Pasang aplikasi</div><small id="pwaHint">Pasang Pemutar Video di perangkat agar bisa dibuka seperti aplikasi dan berjalan offline</small></div>
       <button class="btn" id="btnInstall2" type="button"><span>Pasang</span></button></div>
+    <div class="field"><div><div class="lb">Perbarui aplikasi</div><small id="refHint">Muat ulang dan ambil versi terbaru dari server. Model subtitle, terjemahan, dan rekaman Anda tidak dihapus</small></div>
+      <button class="btn" id="btnRefresh" type="button"><svg class="i"><use href="#i-replay"/></svg><span>Segarkan</span></button></div>
     <h4 class="sec">Rekaman reaksi <span class="count" id="count">0</span></h4>
     <p class="lead" style="margin-bottom:10px;font-size:13px">Tersimpan di peramban ini sampai Anda menghapusnya. Unduh dari sini untuk menyimpannya sebagai file.</p>
     <div class="list" id="list"></div>
@@ -1047,13 +1049,13 @@ async function subDownload(id) {
   if (!navigator.onLine) { toast('Butuh internet untuk mengunduh model', true, 2800); subStat('Anda sedang offline. Hubungkan internet untuk mengunduh model.'); return; }
   try { if (navigator.storage && navigator.storage.persist) await navigator.storage.persist(); } catch {}
   const w = new Worker('sub-worker.js', { type: 'module' }); mdl.dl = { w, model: id, p: 0, loaded: 0, total: 0 }; mdlPaint(); subStat('Mengunduh model… tetap buka aplikasi sampai selesai.');
-  const fail = () => { try { w.terminate(); } catch {} mdl.dl = null; mdlPaint(); subStat('Unduhan gagal. Periksa koneksi lalu ketuk Unduh lagi, bagian yang selesai tidak diulang.'); toast('Unduhan gagal', true, 2800); };
+  const fail = why => { try { w.terminate(); } catch {} mdl.dl = null; mdlPaint(); const m = (typeof why === 'string' && why) ? why : 'pekerja subtitle gagal dimuat (cek vendor/transformers.web.min.js)'; console.error('Unduh model gagal:', m); subStat('Unduhan gagal: ' + m); toast('Unduhan gagal', true, 2800); };
   w.onmessage = ev => {
     const d = ev.data; if (!mdl.dl || mdl.dl.w !== w) return;
     if (d.t === 'dl') { Object.assign(mdl.dl, { p: d.p, loaded: d.loaded, total: d.total }); mdlPaint(); }
     else if (d.t === 'dldone') { w.terminate(); mdl.dl = null; const isTr = id === TR.id; if (!isTr) { subs.model = id; store.set('subModel', id); }
       mdlRefresh().then(() => { subStat(isTr ? 'Model terjemahan siap. Subtitle akan diterjemahkan ke Indonesia, juga saat offline.' : 'Model siap. Subtitle otomatis kini bisa dipakai tanpa internet.'); toast('Model tersimpan, siap offline', false, 2600); if (isTr) { trFail = false; trPump(); } else if (subs.want) { subs.want = false; subAuto(); } }); }
-    else if (d.t === 'err') fail();
+    else if (d.t === 'err') fail(d.m);
   };
   w.onerror = fail;
   w.postMessage({ cmd: 'download', model: id, kind: (MODELS.find(m => m.id === id) || {}).kind });
@@ -2187,6 +2189,21 @@ try {
   matchMedia('(display-mode: standalone)').addEventListener?.('change', paintInstall);
   paintInstall();
 
+  /* Tombol Segarkan: hapus cache aplikasi (bukan model/rekaman), lepas service worker, muat ulang */
+  (() => {
+    const bt = document.getElementById('btnRefresh'); if (!bt) return;
+    bt.onclick = async () => {
+      if (S.rec.recorder) { toast('Akhiri rekaman dulu sebelum menyegarkan', true, 2600); return; }
+      if (!navigator.onLine) { toast('Butuh internet untuk mengambil versi terbaru', true, 2800); return; }
+      bt.disabled = true; bt.querySelector('span').textContent = 'Menyegarkan…';
+      try {
+        if ('serviceWorker' in navigator) { const rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map(r => r.unregister())); }
+        if (window.caches) { const ks = await caches.keys(); await Promise.all(ks.filter(k => k.startsWith('cermin-')).map(k => caches.delete(k))); }
+      } catch {}
+      const u = new URL(location.href); u.searchParams.set('v', Date.now()); location.replace(u.href);
+    };
+  })();
+
   /* Service worker (hanya di https / localhost) */
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
     let reloading = false;
@@ -2228,6 +2245,7 @@ try {
   const act = new URLSearchParams(location.search).get('action');
   if (act === 'settings') setTimeout(() => el.btnSettings.click(), 250);
   if (act) history.replaceState(null, '', location.pathname);
+  if (new URLSearchParams(location.search).has('v')) history.replaceState(null, '', location.pathname);
 
   /* Indikator offline */
   const net = () => { if (!navigator.onLine) toast('Anda offline — aplikasi tetap berjalan', false, 2200); };
