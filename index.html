@@ -1002,6 +1002,8 @@ async function subAuto() {
     subStat(navigator.onLine ? 'Model suara belum ada di perangkat. Ketuk Unduh. Cukup sekali, lalu bisa dipakai offline.' : 'Model suara belum ada di perangkat dan Anda sedang offline. Hubungkan internet lalu ketuk Unduh.');
     return;
   }
+  /* Bebaskan memori model terjemahan sebelum Whisper dimuat (dua model sekaligus membuat iPad/ponsel kehabisan memori) */
+  if (typeof trW !== 'undefined' && trW) { try { trW.terminate(); } catch {} trW = null; trBusy = false; trJob = null; }
   const tok = ++subs.tok; subStat('Membaca audio video…'); subs.job = {}; subPaint();
   jobMark({ m: subs.model, st: 'audio', p: 0 });
   let audio;
@@ -1111,6 +1113,7 @@ function trLang() {
 function trPump() {
   const c = subs.cues;
   if (trBusy || trFail || subs.show === 'orig' || !c.length || !mdl.checked) return;
+  if (subs.job) { trStat('Terjemahan menunggu pengenalan suara selesai (agar memori perangkat cukup)…'); return; }
   if (!mdl.ok[TR.id]) {
     if (mdl.dl) return;
     trStat('Terjemahan ke Indonesia butuh model ' + TR.mb + ' (sekali unduh, lalu offline). Unduh di bawah.');
