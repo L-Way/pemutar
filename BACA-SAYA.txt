@@ -1,8 +1,0 @@
-PEMUTAR VIDEO (PWA)
-Unggah SELURUH isi folder ini ke satu folder hosting HTTPS (Netlify, Vercel, Cloudflare Pages, GitHub Pages, dll).
-PWA dan kamera hanya jalan di https:// (atau http://localhost), bukan dengan membuka file langsung.
-Buka aplikasi sekali saat online agar tersimpan; setelah itu bisa dibuka offline.
-Saat ada versi baru, ubah VERSION di sw.js (mis. cermin-v12) agar pengguna dapat pembaruan.
-
-SUBTITLE OTOMATIS (offline): tombol CC > Otomatis. Pertama kali butuh internet untuk mengunduh model (±40 MB / ±80 MB), lalu tersimpan di peramban dan bisa dipakai offline. Folder vendor/ dan sub-worker.js harus ikut diunggah.
-TERJEMAHAN INDONESIA (offline): model NLLB ±900 MB diunduh sekali dari menu CC (lisensi model CC-BY-NC, untuk pemakaian non-komersial).
