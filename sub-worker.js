@@ -9,6 +9,7 @@ let asr = null, cur = '', tr = null, trCur = '';
 async function load(model) {
   if (asr && cur === model) return;
   asr = await pipeline('automatic-speech-recognition', model, {
+    device: 'wasm',
     progress_callback: p => { if (p && p.status === 'progress_total') postMessage({ t: 'dl', p: Math.round(p.progress || 0), loaded: p.loaded, total: p.total }); }
   });
   cur = model;
@@ -16,6 +17,7 @@ async function load(model) {
 async function loadTr(model) {
   if (tr && trCur === model) return;
   tr = await pipeline('translation', model, {
+    device: 'wasm',
     progress_callback: p => { if (p && p.status === 'progress_total') postMessage({ t: 'dl', p: Math.round(p.progress || 0), loaded: p.loaded, total: p.total }); }
   });
   trCur = model;
