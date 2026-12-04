@@ -969,7 +969,8 @@ function subPaint() {
   $$('#subShow .chip').forEach(b => b.classList.toggle('on', b.dataset.sh === subs.show));
 }
 const subStat = m => { el.subStat.textContent = m; };
-function subCancel() { subs.tok++; if (subs.job) { subs.job.terminate(); subs.job = null; } }
+function jobMark(v) { try { store.set('subJob', v); } catch {} }
+function subCancel() { subs.tok++; if (subs.job) { try { subs.job.terminate(); } catch {} subs.job = null; } jobMark(null); }
 function subClear() { subCancel(); subs.cues = []; subs.delay = 0; subs.detected = ''; trJob = null; trBusy = false; trHint = false; trFail = false; trStat(''); subShown = ''; subDraw(''); subStat('Subtitle otomatis berjalan di perangkat. Model diunduh sekali, lalu bisa offline.'); subPaint(); }
 function subSave() {
   const k = posKey(); if (!k || !subs.cues.length) return;
@@ -1002,31 +1003,32 @@ async function subAuto() {
     return;
   }
   const tok = ++subs.tok; subStat('Membaca audio video…'); subs.job = {}; subPaint();
+  jobMark({ m: subs.model, st: 'audio', p: 0 });
   let audio;
   try {
     const ab = await (await fetch(video.currentSrc || video.src)).arrayBuffer();
     const buf = await new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 16000, 16000).decodeAudioData(ab);
     audio = new Float32Array(buf.length);
     for (let c = 0; c < buf.numberOfChannels; c++) { const d = buf.getChannelData(c); for (let i = 0; i < d.length; i++) audio[i] += d[i] / buf.numberOfChannels; }
-  } catch { if (tok === subs.tok) { subs.job = null; subPaint(); subStat('Audio video tidak bisa dibaca (format/tautan tidak didukung, atau file terlalu besar).'); toast('Gagal membaca audio video', true, 2800); } return; }
+  } catch { if (tok === subs.tok) { subs.job = null; jobMark(null); subPaint(); subStat('Audio video tidak bisa dibaca (format/tautan tidak didukung, atau file terlalu besar).'); toast('Gagal membaca audio video', true, 2800); } return; }
   if (tok !== subs.tok) return;
   const w = new Worker('sub-worker.js', { type: 'module' }); subs.job = w; subs.cues = []; subs.on = true;
   w.onmessage = ev => {
     const d = ev.data; if (tok !== subs.tok) return;
     if (d.t === 'lang') { subs.detected = d.lang; subStat('Bahasa terdeteksi: ' + langName(d.lang)); subPaint(); }
     else if (d.t === 'dl') subStat('Mengunduh model ' + d.p + '%…');
-    else if (d.t === 'ready') subStat('Mengenali suara… 0%');
+    else if (d.t === 'ready') { subStat('Mengenali suara… 0%'); jobMark({ m: subs.model, st: 'asr', p: 0 }); }
     else if (d.t === 'part') {
       for (const c of d.chunks) { const tx = subTidy(c.text); if (!tx) continue; const a = d.off + (c.timestamp[0] || 0); let b = c.timestamp[1] != null ? d.off + c.timestamp[1] : Math.min(d.off + d.len, a + 3); if (b <= a) b = a + 2; subs.cues.push({ s: a, e: b, t: tx }); }
-      subStat('Mengenali suara… ' + Math.round(d.prog * 100) + '%'); subPaint(); subRender();
-    } else if (d.t === 'done') { w.terminate(); subs.job = null; subSave(); subPaint(); subStat('Selesai · ' + subs.cues.length + ' baris' + (subs.detected ? ' · bahasa ' + langName(subs.detected) : '') + '. Tersimpan untuk video ini.'); toast('Subtitle otomatis selesai', false, 2200); }
+      subStat('Mengenali suara… ' + Math.round(d.prog * 100) + '%'); jobMark({ m: subs.model, st: 'asr', p: Math.round(d.prog * 100) }); subPaint(); subRender();
+    } else if (d.t === 'done') { w.terminate(); subs.job = null; jobMark(null); subSave(); subPaint(); subStat('Selesai · ' + subs.cues.length + ' baris' + (subs.detected ? ' · bahasa ' + langName(subs.detected) : '') + '. Tersimpan untuk video ini.'); toast('Subtitle otomatis selesai', false, 2200); }
     else if (d.t === 'err') {
-      w.terminate(); subs.job = null; subPaint();
+      w.terminate(); subs.job = null; jobMark(null); subPaint();
       subStat(!navigator.onLine || /fetch|network|load failed|Failed to/i.test(d.m) ? 'Model belum ada di perangkat. Hubungkan internet sekali untuk mengunduhnya, setelah itu bisa offline.' : 'Gagal: ' + d.m);
       toast('Subtitle otomatis gagal', true, 2800);
     }
   };
-  w.onerror = () => { if (tok !== subs.tok) return; w.terminate(); subs.job = null; subPaint(); subStat('Pembuat subtitle tidak bisa dimulai di peramban ini.'); };
+  w.onerror = () => { if (tok !== subs.tok) return; w.terminate(); subs.job = null; jobMark(null); subPaint(); subStat('Pembuat subtitle tidak bisa dimulai di peramban ini.'); };
   w.postMessage({ model: subs.model, lang: subs.lang, audio }, [audio.buffer]);
   subPaint(); subStat('Menyiapkan model…');
 }
@@ -1082,6 +1084,15 @@ async function subDownload(id) {
   w.postMessage({ cmd: 'download', model: id, kind: (MODELS.find(m => m.id === id) || {}).kind });
 }
 mdlRefresh();
+(() => {
+  const j = store.get('subJob', null); if (!j) return; jobMark(null);
+  const nm = (MODELS.find(x => x.id === j.m) || {}).n || 'ini';
+  const small = j.m !== 'Xenova/whisper-tiny';
+  setTimeout(() => {
+    subStat('Halaman dimuat ulang oleh perangkat saat mengenali suara (' + (j.st === 'audio' ? 'membaca audio' : j.p + '%') + ', model "' + nm + '"). Penyebab paling umum: memori perangkat habis.' + (small ? ' Coba model "Cepat" dan matikan "Mulai otomatis".' : ' Coba video yang lebih pendek dan matikan "Mulai otomatis".'));
+    toast('Halaman dimuat ulang saat membuat subtitle (memori habis?)', true, 5200);
+  }, 700);
+})();
 addEventListener('online', () => { if (!mdl.dl) mdlPaint(); });
 /* ---------- Terjemahan ke Indonesia (offline, NLLB) ---------- */
 const TR = MODELS.find(m => m.kind === 'tr');
