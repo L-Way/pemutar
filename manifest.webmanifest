@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Pemutar Video — dengan Rekam Reaksi",
-  "short_name": "Pemutar Video",
-  "description": "Pemutar video yang merekam reaksi penontonnya. Berjalan offline, rekaman tersimpan di perangkat.",
+  "name": "Bioskop",
+  "short_name": "Bioskop",
+  "description": "Bioskop. Berjalan offline, rekaman tersimpan di perangkat.",
   "lang": "id",
   "dir": "ltr",
   "start_url": "./?source=pwa",
@@ -23,7 +23,7 @@
     {
       "name": "Pengaturan",
       "short_name": "Pengaturan",
-      "description": "Buka pengaturan Pemutar Video",
+      "description": "Buka pengaturan Bioskop",
       "url": "./?action=settings",
       "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }

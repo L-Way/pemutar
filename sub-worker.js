@@ -1,4 +1,4 @@
-/* Pemutar Video — pekerja subtitle (Whisper di perangkat): unduh model & kenali suara */
+/* Bioskop — pekerja subtitle (Whisper di perangkat): unduh model & kenali suara */
 /* Pustaka: coba berkas lokal vendor/ dulu (mandiri & offline penuh). Bila belum ada/rusak, otomatis pakai jsDelivr (+esm).
    Berkas lokal dibuat dengan "node build-vendor.mjs" (lihat PANDUAN-BUILD-VENDOR.md). */
 const LOCAL = './vendor/transformers.web.min.js';

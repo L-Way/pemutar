@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#07080c">
-<meta name="description" content="Pemutar video yang merekam reaksi penontonnya. Bisa dipasang sebagai aplikasi dan berjalan offline.">
+<meta name="description" content="Bioskop. Bisa dipasang sebagai aplikasi dan berjalan offline.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Pemutar Video">
+<meta name="apple-mobile-web-app-title" content="Bioskop">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Pemutar Video — dengan Rekam Reaksi</title>
+<title>Bioskop</title>
 <style>
 :root{
   --bg:#07080c; --bg2:#0d0f16; --surface:rgba(255,255,255,.045); --surface2:rgba(255,255,255,.08);
@@ -261,7 +261,17 @@ body.dragging .drop{opacity:1;visibility:visible}
 .tlrow .tl-l{justify-items:start}.tlrow .tl-r{justify-items:end;color:#c9cde0;pointer-events:none}.tlrow .tl-r:hover{background:none}
 .marks{position:absolute;left:0;right:0;top:50%;height:0;pointer-events:none;z-index:2}
 .mk{position:absolute;top:-13px;width:10px;height:10px;margin-left:-5px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#ffd166;box-shadow:0 0 0 1.5px rgba(0,0,0,.55)}
-.pop.mark{width:min(340px,calc(100% - 20px))}
+.pop.mark{width:min(340px,calc(100% - 20px));overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.pop.mark .sech{margin-top:16px}
+.pop.mark .mklist{max-height:min(22vh,150px)}
+.skcancel{width:100%;height:36px;margin-top:6px;background:rgba(255,107,107,.14);color:#ff9a9a}
+.skrow{display:grid;grid-template-columns:1fr auto 40px;gap:6px;align-items:center}
+.skrow .chip{height:40px;padding:0 12px}
+.skrow .chip[aria-pressed="false"]{opacity:.55}
+.skrow .mkd{height:40px;border-radius:10px;background:rgba(255,107,107,.14);color:#ff9a9a;font-size:20px;line-height:1}
+.skseg{position:absolute;top:-2px;height:4px;border-radius:2px;background:rgba(255,107,107,.85);pointer-events:none}
+.skseg.off{opacity:.3}
+.mk.sp{background:#ff6b6b}
 .mkadd{width:100%;height:44px}
 .mknav{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
 .mknav .chip{height:40px}.mknav .chip:disabled{opacity:.4}
@@ -559,7 +569,7 @@ kbd{font:600 11.5px var(--font);padding:1px 7px;border-radius:6px;background:rgb
   <header class="topbar">
     <div class="brand">
       <div class="logo"><svg class="i" aria-hidden="true"><use href="#i-film"/></svg></div>
-      <div><h1>Pemutar Video</h1><p>Pemutar video yang merekam reaksi penontonnya</p></div>
+      <div><h1>Bioskop</h1></div>
     </div>
     <div class="tb-actions">
       <button class="btn" id="btnInstall" type="button" hidden><svg class="i"><use href="#i-dl"/></svg><span>Pasang</span></button>
@@ -637,11 +647,15 @@ kbd{font:600 11.5px var(--font);padding:1px 7px;border-radius:6px;background:rgb
 
         <div class="shade"></div>
         <div class="controls" id="controls">
-          <div class="pop mark" id="popMark" role="dialog" aria-label="Penanda waktu">
+          <div class="pop mark" id="popMark" role="dialog" aria-label="Penanda waktu dan lewati otomatis">
             <h4>Penanda waktu <b id="mkCount">0</b></h4>
             <button type="button" class="chip on mkadd" id="mkAdd">Tambah penanda</button>
             <div class="mknav"><button type="button" class="chip" id="mkPrev">‹ Sebelumnya</button><button type="button" class="chip" id="mkNext">Berikutnya ›</button></div>
             <div class="mklist" id="mkList"></div>
+            <h4 class="sech">Lewati otomatis <b id="skCount">0</b></h4>
+            <button type="button" class="chip mkadd" id="skAdd">Mulai lewati di 0:00</button>
+            <button type="button" class="chip skcancel" id="skCancel" hidden>Batalkan penandaan awal</button>
+            <div class="mklist" id="skList"></div>
           </div>
           <div class="pop go" id="popGo" role="dialog" aria-label="Lompat ke waktu">
             <h4>Lompat ke waktu <b id="goDur"></b></h4>
@@ -747,7 +761,7 @@ kbd{font:600 11.5px var(--font);padding:1px 7px;border-radius:6px;background:rgb
   <div class="sheet">
     <div class="ico"><svg class="i"><use href="#i-cam"/></svg></div>
     <h3 id="cT">Rekam reaksi saat menonton?</h3>
-    <p class="lead">Pemutar Video akan memakai kamera (dan mikrofon, bila diaktifkan) untuk merekam wajah penonton selama video berjalan.</p>
+    <p class="lead">Bioskop akan memakai kamera (dan mikrofon, bila diaktifkan) untuk merekam wajah penonton selama video berjalan.</p>
     <ul class="ul">
       <li>Perekaman <b>hanya berjalan saat video diputar</b>, otomatis jeda ketika video dijeda.</li>
       <li>Indikator <b>REC</b> dan pratinjau kamera selalu tampak. Anda bisa mengakhirinya kapan saja.</li>
@@ -850,7 +864,7 @@ kbd{font:600 11.5px var(--font);padding:1px 7px;border-radius:6px;background:rgb
       <select id="selFmt"><option value="mp4">MP4 (disarankan)</option><option value="webm">WebM</option></select></div>
     <div class="field"><div><label for="selCam">Kamera</label><small id="camHint">Pilih kamera yang dipakai</small></div>
       <select id="selCam"><option value="">Otomatis</option></select></div>
-    <div class="field"><div><div class="lb">Pasang aplikasi</div><small id="pwaHint">Pasang Pemutar Video di perangkat agar bisa dibuka seperti aplikasi dan berjalan offline</small></div>
+    <div class="field"><div><div class="lb">Pasang aplikasi</div><small id="pwaHint">Pasang Bioskop di perangkat agar bisa dibuka seperti aplikasi dan berjalan offline</small></div>
       <button class="btn" id="btnInstall2" type="button"><span>Pasang</span></button></div>
     <div class="field"><div><div class="lb">Laporan galat</div><small id="errHint">Belum ada galat tercatat</small></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><button class="btn" id="btnErrCopy" type="button"><span>Salin laporan galat</span></button><button class="btn danger" id="btnErrClear" type="button" hidden><span>Hapus</span></button></div></div>
@@ -909,9 +923,20 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
 /* ---------- Penyimpanan pengaturan ---------- */
 const store = {
-  get(k, d) { try { const v = localStorage.getItem('cermin.' + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
-  set(k, v) { try { localStorage.setItem('cermin.' + k, JSON.stringify(v)); } catch {} }
+  get(k, d) { try { const v = localStorage.getItem('bioskop.' + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('bioskop.' + k, JSON.stringify(v)); } catch {} }
 };
+/* Pembersihan satu kali: data lama dari nama aplikasi sebelumnya ("cermin") dihapus, sesuai permintaan.
+   Yang dihapus: pengaturan, subtitle tersimpan, penanda, posisi putar, rekaman reaksi, dan folder yang diingat dengan awalan lama. */
+(() => {
+  try {
+    if (localStorage.getItem('bioskop.cleaned')) return;
+    for (const k of Object.keys(localStorage)) if (k.startsWith('cermin.')) localStorage.removeItem(k);
+    for (const n of ['cermin-rekaman', 'cermin-folder']) { try { indexedDB.deleteDatabase(n); } catch {} }
+    if (window.caches) caches.keys().then(ks => ks.filter(k => k.startsWith('cermin-')).forEach(k => caches.delete(k))).catch(() => {});
+    localStorage.setItem('bioskop.cleaned', '1');
+  } catch {}
+})();
 const cfg = {
   rec: store.get('rec', true), audio: store.get('audio', true), autoDl: store.get('autoDl', false),
   ambient: store.get('ambient', true), preview: store.get('preview', true), status: store.get('status', true), hudIcon: store.get('hudIcon', true), format: store.get('format', 'mp4'), quality: store.get('quality', 'std'), cam: store.get('cam', ''),
@@ -928,7 +953,7 @@ const QUAL = {
 /* ---------- Elemen ---------- */
 const el = {};
 ['stage','player','video','camVideo','bubble','bubbleHide','hud','hudT','hudLbl','hudStop','prep','prepT','toast','pulse','skipL','skipR','bigPlay',
- 'tl','tMarks','timeDur','btnMark','btnLock','popMark','mkAdd','mkPrev','mkNext','mkList','mkCount','lockOv','lockBtn','gInd','gIco','gFill','gVal','tBuf','tHov','tPro','tThumb','pv','pvC','pvT','btnPlay','btnStop','btnBack','btnFwd','btnMute','vol','volIco','time','btnCam','camIco','btnLoop','btnRate','btnPip','btnFs','fsIco',
+ 'tl','tMarks','timeDur','btnMark','btnLock','popMark','mkAdd','mkPrev','mkNext','mkList','mkCount','skCount','skAdd','skCancel','skList','lockOv','lockBtn','gInd','gIco','gFill','gVal','tBuf','tHov','tPro','tThumb','pv','pvC','pvT','btnPlay','btnStop','btnBack','btnFwd','btnMute','vol','volIco','time','btnCam','camIco','btnLoop','btnRate','btnPip','btnFs','fsIco',
  'popRate','popGo','goIn','goBtn','goHint','goDur','chips','rateLbl','rateRange','rateMinus','ratePlus','controls','title','pillRec','pillRecT','list','count','amb','file',
  'mainEl','swAfter','selMax','afterWarn','swPrev','swStat','swHud','swAudio','swAuto','swAmb','selQ','selFmt','selCam','camHint','mConsent','cOk','cSkip','mUrl','urlForm','urlIn','mSet','mRev','rv','rT','rMeta','rDl','rDel',
  'btnInstall','btnInstall2','pwaHint','btnFolder','btnFolder2','btnLast','lastT','dirIn','btnPrev','btnNext','btnList','btnList2','btnClose','btnClose2','list2T','plist','plName','plCount','plRescan','plClose','plQ','plList','swNext','btnOpen','btnOpen2','btnUrl','btnUrl2','btnSettings','dropBox'
@@ -1034,7 +1059,7 @@ function loadSource(src, name, isObj, file) {
   if (S.objUrl) { URL.revokeObjectURL(S.objUrl); S.objUrl = null; }
   if (isObj) S.objUrl = src;
   S.hasVideo = false; S.dur = 0; S.skipRec = false; S.manualStop = false; S.thumbOK = false;
-  S.title = name; S.size = file ? file.size : 0; S.blob = file || null; el.title.textContent = name; document.title = name + ' — Pemutar Video';
+  S.title = name; S.size = file ? file.size : 0; S.blob = file || null; el.title.textContent = name; document.title = name + ' — Bioskop';
   video.removeAttribute('src'); video.src = src; video.load();
   video.defaultPlaybackRate = S.rate; video.playbackRate = S.rate;
   el.pv.classList.add('nothumb');
@@ -1048,14 +1073,14 @@ function loadSource(src, name, isObj, file) {
 async function closeVideo() {
   if (!S.hasVideo && !video.getAttribute('src')) return;
   try { posSave(true); } catch {}
-  try { lockSet(false, true); mkOpen(false); mkItems = []; mkPaint(); } catch {}
+  try { lockSet(false, true); mkOpen(false); mkItems = []; skItems = []; skPend = null; skExempt = null; mkPaint(); } catch {}
   try { if (document.pictureInPictureElement) await document.exitPictureInPicture(); } catch {}
   video.pause();
   await endSession('silent'); subClear();
   if (S.objUrl) { URL.revokeObjectURL(S.objUrl); S.objUrl = null; }
   video.removeAttribute('src'); video.load(); tv.removeAttribute('src'); tv.load();
   S.hasVideo = false; S.dur = 0; S.title = ''; S.size = 0; S.blob = null; S.plWant = false; S.skipRec = false; S.manualStop = false;
-  el.title.textContent = 'Belum ada video'; document.title = 'Pemutar Video';
+  el.title.textContent = 'Belum ada video'; document.title = 'Bioskop';
   el.player.classList.remove('has-video', 'waiting', 'idle');
   wlOff(); setPS('play'); setProgress(0); updateTime(); updatePill();
   if (PL.items.length) { PL.cur = -1; markCur(); paintPlUi(); }
@@ -1487,7 +1512,7 @@ function reportError(kode, pesan, o = {}) {
 }
 function errReport() {
   const log = store.get('errLog', []);
-  const head = ['LAPORAN GALAT Pemutar Video', 'Dibuat: ' + new Date().toLocaleString('id-ID'), 'Alamat: ' + location.host + location.pathname,
+  const head = ['LAPORAN GALAT Bioskop', 'Dibuat: ' + new Date().toLocaleString('id-ID'), 'Alamat: ' + location.host + location.pathname,
     'Peramban: ' + navigator.userAgent, 'Layar: ' + screen.width + 'x' + screen.height + ' · sentuh: ' + navigator.maxTouchPoints + ' · online: ' + navigator.onLine + (navigator.deviceMemory ? ' · RAM: ' + navigator.deviceMemory + ' GB' : ''),
     'Model: ' + subs.model + ' · bahasa: ' + subs.lang + ' · tampilan: ' + subs.show, 'Jumlah galat: ' + log.length, ''];
   const body = log.slice().reverse().map(e => new Date(e.t).toLocaleString('id-ID') + ' · ' + e.s + ' [' + e.k + ']\n  ' + e.m + (e.d ? '\n  Rincian teknis: ' + e.d : ''));
@@ -2471,6 +2496,7 @@ el.player.addEventListener('dblclick', e => {
    FITUR v31: gestur volume/kecerahan, penanda waktu, kunci layar sentuh
    ============================================================ */
 let locked = false, gestEnd = 0;
+let skItems = [], skPend = null, skProg = false, skExempt = null;
 
 /* ---------- Volume yang berfungsi juga di iPad ----------
    Di iPad/iPhone video.volume tidak bisa diubah. Di sana volume diatur lewat GainNode Web Audio, dibuat hanya saat pengguna
@@ -2559,7 +2585,7 @@ const mkAll = () => { const a = store.get('bm', {}); return a && typeof a === 'o
 function mkLoad() {
   const k = posKey(); const a = k ? mkAll()[k] : null;
   mkItems = Array.isArray(a) ? a.filter(m => m && isFinite(m.t)).map(m => ({ t: +m.t, n: String(m.n || '').slice(0, 40) })).sort((x, y) => x.t - y.t) : [];
-  mkPaint();
+  skLoad(); mkPaint();
 }
 function mkSave() {
   const k = posKey(); if (!k) return;
@@ -2588,7 +2614,11 @@ function mkStep(dir) {
 }
 function mkPaint() {
   const d = S.dur || 0;
-  el.tMarks.replaceChildren(...(d ? mkItems.map(m => { const i = document.createElement('i'); i.className = 'mk'; i.style.left = (clamp(m.t / d, 0, 1) * 100) + '%'; return i; }) : []));
+  el.tMarks.replaceChildren(...(d ? [
+    ...skItems.map(r => { const i = document.createElement('i'); i.className = 'skseg' + (r.on ? '' : ' off'); i.style.left = (clamp(r.a / d, 0, 1) * 100) + '%'; i.style.width = (clamp((r.b - r.a) / d, 0, 1) * 100) + '%'; return i; }),
+    ...(skPend !== null ? [(() => { const i = document.createElement('i'); i.className = 'mk sp'; i.style.left = (clamp(skPend / d, 0, 1) * 100) + '%'; return i; })()] : []),
+    ...mkItems.map(m => { const i = document.createElement('i'); i.className = 'mk'; i.style.left = (clamp(m.t / d, 0, 1) * 100) + '%'; return i; })
+  ] : []));
   el.mkCount.textContent = String(mkItems.length);
   const here = S.hasVideo ? mkNear(video.currentTime) >= 0 : false;
   el.mkAdd.textContent = here ? 'Hapus penanda di ' + fmt(video.currentTime) : 'Tambah penanda di ' + fmt(S.hasVideo ? video.currentTime : 0);
@@ -2608,12 +2638,15 @@ function mkPaint() {
   });
   if (!mkItems.length) { const p = document.createElement('div'); p.className = 'mkempty'; p.textContent = 'Belum ada penanda. Ketuk "Tambah penanda" untuk menandai posisi video saat ini.'; el.mkList.replaceChildren(p); }
   else if (!(document.activeElement && document.activeElement.tagName === 'INPUT' && el.mkList.contains(document.activeElement))) el.mkList.replaceChildren(...rows);
+  skPaint();
 }
 function mkOpen(on) {
   if (on === false) { el.popMark.classList.remove('open'); return; }
   if (!S.hasVideo) return;
   el.popRate.classList.remove('open'); el.popSub.classList.remove('open'); el.popGo.classList.remove('open');
-  mkPaint(); el.popMark.classList.add('open'); showControls();
+  mkPaint();
+  { const room = el.player.clientHeight - el.controls.offsetHeight - 16; el.popMark.style.maxHeight = clamp(room, 170, 560) + 'px'; }
+  el.popMark.classList.add('open'); showControls();
 }
 el.btnMark.addEventListener('click', e => { e.stopPropagation(); el.popMark.classList.contains('open') ? mkOpen(false) : mkOpen(); });
 el.popMark.addEventListener('click', e => e.stopPropagation());
@@ -2623,6 +2656,83 @@ el.mkNext.addEventListener('click', e => { e.stopPropagation(); mkStep(1); });
 document.addEventListener('pointerdown', e => { if (!e.target.closest('#popMark,#btnMark')) el.popMark.classList.remove('open'); });
 ['seeked', 'timeupdate'].forEach(ev => video.addEventListener(ev, () => { if (el.popMark.classList.contains('open')) { const here = mkNear(video.currentTime) >= 0; const t = (here ? 'Hapus penanda di ' : 'Tambah penanda di ') + fmt(video.currentTime); if (el.mkAdd.textContent !== t) el.mkAdd.textContent = t; } }));
 video.addEventListener('durationchange', () => { if (S.hasVideo) mkPaint(); });
+
+/* ---------- Bagian yang dilewati otomatis ----------
+   Tandai awal dan akhir sebuah bagian (intro, iklan, adegan yang tidak perlu). Saat video diputar dan sampai di bagian itu,
+   pemutar langsung melompat ke akhir bagian. Disimpan per video (judul + durasi). Bila pengguna sendiri menggeser ke dalam
+   bagian itu, tidak dilompati sampai pemutaran keluar dari bagian tersebut. */
+const SK_MAX = 20;
+const skAllGet = () => { const a = store.get('sk', {}); return a && typeof a === 'object' ? a : {}; };
+function skLoad() {
+  const k = posKey(); const a = k ? skAllGet()[k] : null;
+  skItems = Array.isArray(a) ? a.filter(r => r && isFinite(r.a) && isFinite(r.b) && r.b > r.a).map(r => ({ a: +r.a, b: +r.b, on: r.on !== false })).sort((x, y) => x.a - y.a) : [];
+  skPend = null; skExempt = null;
+}
+function skSave() {
+  const k = posKey(); if (!k) return;
+  const all = skAllGet(); delete all[k];
+  if (skItems.length) all[k] = skItems.map(r => ({ a: r.a, b: r.b, on: r.on }));
+  const ks = Object.keys(all); while (ks.length > 200) delete all[ks.shift()];
+  store.set('sk', all);
+}
+const skFind = t => skItems.find(r => r.on && t >= r.a - .02 && t < r.b) || null;
+function skAddRange(a, b) {
+  if (S.dur && b > S.dur - .5) b = S.dur;
+  if (skItems.length >= SK_MAX) { toast('Batas ' + SK_MAX + ' bagian per video', true, 2400); return false; }
+  skItems.push({ a, b, on: true }); skItems.sort((x, y) => x.a - y.a);
+  const m = [];                                           // gabungkan bagian yang bertumpuk
+  for (const r of skItems) { const l = m[m.length - 1]; if (l && r.a <= l.b + .3) { l.b = Math.max(l.b, r.b); l.on = true; } else m.push({ a: r.a, b: r.b, on: r.on }); }
+  skItems = m; return true;
+}
+function skMark() {
+  if (!S.hasVideo || !S.dur) return;
+  const t = Math.round(video.currentTime * 10) / 10;
+  if (skPend === null) { skPend = t; toast('Awal bagian dilewati di ' + fmt(t) + '. Putar atau geser ke akhir bagian, lalu ketuk lagi', false, 3600); }
+  else {
+    const a = Math.min(skPend, t), b = Math.max(skPend, t); skPend = null;
+    if (b - a < 1) toast('Bagian terlalu pendek (minimal 1 detik)', true, 2600);
+    else if (skAddRange(a, b)) { skSave(); skExempt = skFind(video.currentTime); toast('Bagian ' + fmt(a) + ' – ' + fmt(b) + ' akan dilewati otomatis', false, 2600); }
+  }
+  mkPaint();
+}
+function skPaint() {
+  el.skCount.textContent = String(skItems.length);
+  const t = S.hasVideo ? video.currentTime : 0;
+  el.skAdd.textContent = skPend === null ? 'Mulai lewati di ' + fmt(t) : 'Akhiri lewati di ' + fmt(t) + ' (mulai ' + fmt(skPend) + ')';
+  el.skCancel.hidden = skPend === null;
+  if (!skItems.length) { const p = document.createElement('div'); p.className = 'mkempty'; p.textContent = 'Belum ada bagian yang dilewati. Ketuk "Mulai lewati", putar ke akhir bagian itu, lalu ketuk lagi.'; el.skList.replaceChildren(p); return; }
+  el.skList.replaceChildren(...skItems.map(r => {
+    const row = document.createElement('div'); row.className = 'skrow';
+    const go = document.createElement('button'); go.type = 'button'; go.className = 'chip'; go.textContent = fmt(r.a) + ' – ' + fmt(r.b); go.setAttribute('aria-label', 'Lompat ke awal bagian ' + fmt(r.a));
+    go.onclick = e => { e.stopPropagation(); video.currentTime = clamp(Math.max(0, r.a - 2), 0, Math.max(0, S.dur - .05)); updateTime(); kick(); showControls(); };
+    const tg = document.createElement('button'); tg.type = 'button'; tg.className = 'chip'; tg.setAttribute('aria-pressed', String(r.on)); tg.textContent = r.on ? 'Aktif' : 'Mati';
+    tg.onclick = e => { e.stopPropagation(); r.on = !r.on; skSave(); if (r.on) skExempt = skFind(video.currentTime); mkPaint(); };
+    const del = document.createElement('button'); del.type = 'button'; del.className = 'mkd'; del.textContent = '×'; del.setAttribute('aria-label', 'Hapus bagian ' + fmt(r.a) + ' sampai ' + fmt(r.b));
+    del.onclick = e => { e.stopPropagation(); const i = skItems.indexOf(r); if (i >= 0) { skItems.splice(i, 1); skSave(); mkPaint(); } };
+    row.append(go, tg, del); return row;
+  }));
+}
+el.skAdd.addEventListener('click', e => { e.stopPropagation(); skMark(); });
+el.skCancel.addEventListener('click', e => { e.stopPropagation(); skPend = null; mkPaint(); toast('Penandaan awal dibatalkan', false, 1400); });
+function skCheck() {
+  if (!S.hasVideo || video.paused || !skItems.length) return;
+  const r = skFind(video.currentTime);
+  if (!r) { skExempt = null; return; }
+  if (r === skExempt) return;
+  skProg = true;
+  if (S.dur && r.b >= S.dur - .5) video.currentTime = S.dur;       // sampai akhir: video selesai (lanjut ke berikutnya bila ada playlist)
+  else video.currentTime = r.b;
+  toast('Dilewati ' + fmt(r.a) + ' – ' + fmt(r.b), false, 1600);
+}
+video.addEventListener('seeked', () => {
+  if (skProg) { skProg = false; skExempt = null; return; }
+  const t = video.currentTime; skExempt = t >= .3 ? skFind(t) : null;       // pengguna menggeser sendiri ke dalam bagian itu: jangan dilompati
+});
+let skRaf = 0;
+function skLoop() { skCheck(); skRaf = (!video.paused && !video.ended) ? requestAnimationFrame(skLoop) : 0; }
+video.addEventListener('playing', () => { skCheck(); if (!skRaf) skRaf = requestAnimationFrame(skLoop); });
+video.addEventListener('timeupdate', skCheck);
+video.addEventListener('timeupdate', () => { if (el.popMark.classList.contains('open')) { const t = fmt(video.currentTime); const lbl = skPend === null ? 'Mulai lewati di ' + t : 'Akhiri lewati di ' + t + ' (mulai ' + fmt(skPend) + ')'; if (el.skAdd.textContent !== lbl) el.skAdd.textContent = lbl; } });
 
 /* ---------- Kunci layar sentuh ---------- */
 let lockPeekT = 0, lockHoldT = 0;
@@ -3300,7 +3410,7 @@ const DB = {
   open() {
     return new Promise(res => {
       try {
-        const rq = indexedDB.open('cermin-rekaman', 1);
+        const rq = indexedDB.open('bioskop-rekaman', 1);
         rq.onupgradeneeded = () => rq.result.createObjectStore('rekaman', { keyPath: 'id' });
         rq.onsuccess = () => { DB.db = rq.result; res(true); };
         rq.onerror = rq.onblocked = () => { DB.ok = false; res(false); };
@@ -3489,6 +3599,7 @@ document.addEventListener('keydown', e => {
     case ',': if (video.paused) { video.currentTime = Math.max(0, video.currentTime - 1 / 30); toast('−1 bingkai', false, 700); } break;
     case '.': if (video.paused) { video.currentTime = Math.min(S.dur, video.currentTime + 1 / 30); toast('+1 bingkai', false, 700); } break;
     case 't': case 'T': if (!e.ctrlKey && !e.metaKey && !e.altKey) mkToggle(); break;
+    case 'y': case 'Y': if (!e.ctrlKey && !e.metaKey && !e.altKey) skMark(); break;
     case '[': mkStep(-1); break;
     case ']': mkStep(1); break;
     case 'u': case 'U': if (!e.ctrlKey && !e.metaKey && !e.altKey) lockSet(true); break;
@@ -3538,7 +3649,7 @@ const mqNarrow = matchMedia('(max-width: 760px)');
 const HDB = {
   db: null,
   open() { return this.db ? Promise.resolve(this.db) : new Promise((res, rej) => {
-    const r = indexedDB.open('cermin-folder', 1);
+    const r = indexedDB.open('bioskop-folder', 1);
     r.onupgradeneeded = () => r.result.createObjectStore('kv');
     r.onsuccess = () => res(this.db = r.result); r.onerror = () => rej(r.error);
   }); },
@@ -3569,7 +3680,7 @@ async function openDirHandle(h, keepPath) {
 }
 async function pickFolder() {
   if (window.showDirectoryPicker) {
-    try { const h = await showDirectoryPicker({ id: 'cermin', mode: 'read' }); await openDirHandle(h); }
+    try { const h = await showDirectoryPicker({ id: 'bioskop', mode: 'read' }); await openDirHandle(h); }
     catch (e) { if (e && e.name === 'AbortError') return; if (e && e.name === 'SecurityError') el.dirIn.click(); else toast('Tidak bisa membuka folder', true, 2600); }
   } else el.dirIn.click();
 }
@@ -3742,22 +3853,22 @@ try {
     const can = !!deferred && !standalone();
     el.btnInstall.hidden = !can;
     el.btnInstall2.hidden = standalone();
-    if (standalone()) el.pwaHint.textContent = 'Pemutar Video sudah terpasang dan berjalan sebagai aplikasi' + (offlineOK ? ' · siap dipakai offline' : '');
-    else if (deferred) el.pwaHint.textContent = 'Pasang Pemutar Video di perangkat agar bisa dibuka seperti aplikasi dan berjalan offline';
+    if (standalone()) el.pwaHint.textContent = 'Bioskop sudah terpasang dan berjalan sebagai aplikasi' + (offlineOK ? ' · siap dipakai offline' : '');
+    else if (deferred) el.pwaHint.textContent = 'Pasang Bioskop di perangkat agar bisa dibuka seperti aplikasi dan berjalan offline';
     else if (ios) el.pwaHint.textContent = 'Di iPhone/iPad: ketuk tombol Bagikan di Safari, lalu pilih “Tambahkan ke Layar Utama”';
     else el.pwaHint.textContent = 'Gunakan menu peramban (⋮) → “Instal aplikasi” / “Tambahkan ke layar utama”. Perlu alamat https://';
   }
   async function install() {
     if (deferred) {
       const d = deferred; deferred = null; paintInstall();
-      try { await d.prompt(); const r = await d.userChoice; toast(r.outcome === 'accepted' ? 'Memasang Pemutar Video…' : 'Pemasangan dibatalkan'); } catch {}
+      try { await d.prompt(); const r = await d.userChoice; toast(r.outcome === 'accepted' ? 'Memasang Bioskop…' : 'Pemasangan dibatalkan'); } catch {}
     } else {
       toast(ios ? 'Safari: Bagikan → Tambahkan ke Layar Utama' : 'Buka menu peramban lalu pilih “Instal aplikasi”', false, 3600);
     }
   }
   el.btnInstall.onclick = el.btnInstall2.onclick = install;
   window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; paintInstall(); });
-  window.addEventListener('appinstalled', () => { deferred = null; paintInstall(); toast('Pemutar Video terpasang', false, 2400); });
+  window.addEventListener('appinstalled', () => { deferred = null; paintInstall(); toast('Bioskop terpasang', false, 2400); });
   matchMedia('(display-mode: standalone)').addEventListener?.('change', paintInstall);
   paintInstall();
 
@@ -3783,7 +3894,7 @@ try {
       bt.disabled = true; bt.querySelector('span').textContent = 'Menyegarkan…';
       try {
         if ('serviceWorker' in navigator) { const rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map(r => r.unregister())); }
-        if (window.caches) { const ks = await caches.keys(); await Promise.all(ks.filter(k => k.startsWith('cermin-')).map(k => caches.delete(k))); }
+        if (window.caches) { const ks = await caches.keys(); await Promise.all(ks.filter(k => k.startsWith('bioskop-') || k.startsWith('cermin-')).map(k => caches.delete(k))); }
       } catch {}
       const u = new URL(location.href); u.searchParams.set('v', Date.now()); location.replace(u.href);
     };

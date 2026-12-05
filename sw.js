@@ -1,5 +1,5 @@
-/* Pemutar Video — service worker: cache-first untuk aplikasi, jaringan untuk sisanya */
-const VERSION = 'cermin-v38';
+/* Bioskop — service worker: cache-first untuk aplikasi, jaringan untuk sisanya */
+const VERSION = 'bioskop-v41';
 /* Pustaka subtitle lokal (besar): cache terpisah, tidak ikut terhapus saat VERSION naik. Bila folder vendor/ dibangun ulang, ganti nama ini (vendor-v2, dst). */
 const VENDOR_CACHE = 'vendor-v1';
 const VENDOR = ['./vendor/transformers.web.min.js', './vendor/ort-wasm-simd-threaded.mjs', './vendor/ort-wasm-simd-threaded.wasm'];
@@ -27,7 +27,7 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter(k => k.startsWith('cermin-') && k !== VERSION).map(k => caches.delete(k)));
+    await Promise.all(keys.filter(k => (k.startsWith('bioskop-') || k.startsWith('cermin-')) && k !== VERSION).map(k => caches.delete(k)));
     if (self.registration.navigationPreload) { try { await self.registration.navigationPreload.enable(); } catch {} }
     await self.clients.claim();
   })());

@@ -1,8 +1,8 @@
-PEMUTAR VIDEO (PWA)
+BIOSKOP (PWA)
 Unggah SELURUH isi folder ini ke satu folder hosting HTTPS (Netlify, Vercel, Cloudflare Pages, GitHub Pages, dll).
 PWA dan kamera hanya jalan di https:// (atau http://localhost), bukan dengan membuka file langsung.
 Buka aplikasi sekali saat online agar tersimpan; setelah itu bisa dibuka offline.
-Saat ada versi baru, ubah VERSION di sw.js (mis. cermin-v12) agar pengguna dapat pembaruan.
+Saat ada versi baru, ubah VERSION di sw.js (mis. bioskop-v42) agar pengguna dapat pembaruan.
 
 SUBTITLE OTOMATIS (offline): tombol CC > Otomatis. Pertama kali butuh internet untuk mengunduh model (±40 MB / ±80 MB), lalu tersimpan di peramban dan bisa dipakai offline. Folder vendor/ dan sub-worker.js harus ikut diunggah.
 TERJEMAHAN ONLINE: Google lebih dulu, bila gagal otomatis memakai MyMemory (tanpa kunci), lalu model offline bila sudah diunduh.
@@ -17,3 +17,5 @@ FITUR v31 (khusus layar sentuh/iPad):
 - Penanda waktu: tombol bendera di bilah kontrol (pintasan T, [ dan ] untuk pindah penanda). Tersimpan per video.
 - Kunci layar sentuh: tombol gembok (pintasan U). Buka kunci dengan menahan ikon gembok 1 detik.
 - Saat subtitle otomatis dibuat: lencana kinerja (perkiraan panas dari penurunan kecepatan), baterai bila peramban mendukung, dan tombol "Jeda, lanjutkan nanti".
+
+LEWATI OTOMATIS (v32): buka menu penanda (ikon bendera) > "Lewati otomatis". Ketuk "Mulai lewati" di awal bagian, putar atau geser ke akhir bagian, ketuk lagi. Saat video diputar dan sampai di bagian itu, pemutar langsung melompat ke akhirnya. Bagian bisa dimatikan sementara (Aktif/Mati) atau dihapus. Pintasan: Y. Disimpan per video.
