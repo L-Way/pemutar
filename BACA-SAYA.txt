@@ -33,3 +33,9 @@ MENU PENGATURAN CEPAT (v35):
 - Isi: putar/jeda, mundur/maju 10 dtk, layar penuh, kunci layar; pilihan subtitle (bawaan, file, otomatis) beserta ukuran dan waktu; pilihan trek suara bila peramban mendukung (Safari); kecepatan; bingkai gambar (Muat/Penuhi/Regang); kecerahan; ulangi; gambar dalam gambar; penanda waktu; lompat ke waktu; playlist; pengaturan lengkap.
 - Tutup dengan Esc, ketuk di luar menu, atau tombol X. Menu juga tampil di layar penuh.
 - Ganti VERSION di sw.js sudah dinaikkan ke bioskop-v42; unggah seluruh isi folder lagi.
+
+EKSPOR / IMPOR PENANDA (v38):
+- Buka menu penanda (ikon bendera), gulir ke "Cadangan penanda".
+- "Ekspor video ini": menyimpan penanda waktu dan bagian "lewati otomatis" video yang sedang dibuka ke berkas penanda-<judul>.json. "Ekspor semua": seluruh video yang pernah diberi penanda (cadangan atau pindah perangkat). Di iPad pada aplikasi terpasang, muncul lembar bagikan ("Simpan ke Berkas").
+- "Impor penanda…": pilih berkas hasil ekspor. Hasilnya digabung dengan yang sudah ada, tidak menimpa; penanda yang sama (selisih ≤ 0,5 dtk) tidak dobel, dan batas jumlah per video tetap berlaku.
+- Berkas satu video diterapkan ke video yang sedang dibuka (walau judul berkasnya berbeda; bila durasinya beda lebih dari 2 detik ada peringatan). Berkas "semua video" dicocokkan lewat judul + durasi dan bisa diimpor tanpa membuka video.

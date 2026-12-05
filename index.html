@@ -749,6 +749,9 @@ kbd{font:600 11.5px var(--font);padding:1px 7px;border-radius:6px;background:rgb
             <button type="button" class="chip mkadd" id="skAdd">Mulai lewati di 0:00</button>
             <button type="button" class="chip skcancel" id="skCancel" hidden>Batalkan penandaan awal</button>
             <div class="mklist" id="skList"></div>
+            <h4 class="sech">Cadangan penanda</h4>
+            <div class="mknav"><button type="button" class="chip" id="mkExp">Ekspor video ini</button><button type="button" class="chip" id="mkExpAll">Ekspor semua</button></div>
+            <button type="button" class="chip mkadd" id="mkImp" style="margin-top:6px">Impor penanda…</button>
           </div>
           <div class="pop go" id="popGo" role="dialog" aria-label="Lompat ke waktu">
             <h4>Lompat ke waktu <b id="goDur"></b></h4>
@@ -852,6 +855,7 @@ kbd{font:600 11.5px var(--font);padding:1px 7px;border-radius:6px;background:rgb
 </div>
 
 <input type="file" id="file" accept="video/*,.mkv,.mov,.m4v,.webm,.mp4,.ogv" multiple hidden>
+<input type="file" id="mkFile" accept=".json,application/json,text/plain" hidden>
 <input type="file" id="subFile" accept=".srt,.vtt,.ass,.ssa,.sbv,.txt,text/plain,text/vtt" hidden>
 <input type="file" id="dirIn" webkitdirectory multiple hidden>
 <div class="drop global" id="dropAll"><div>Lepaskan video atau subtitle di sini</div></div>
@@ -3329,7 +3333,7 @@ function mkPaint() {
   });
   if (!mkItems.length) { const p = document.createElement('div'); p.className = 'mkempty'; p.textContent = 'Belum ada penanda. Ketuk "Tambah penanda" untuk menandai posisi video saat ini.'; el.mkList.replaceChildren(p); }
   else if (!(document.activeElement && document.activeElement.tagName === 'INPUT' && el.mkList.contains(document.activeElement))) el.mkList.replaceChildren(...rows);
-  skPaint();
+  skPaint(); mkIoPaint();
 }
 function mkOpen(on) {
   if (on === false) { el.popMark.classList.remove('open'); return; }
@@ -3405,6 +3409,102 @@ function skPaint() {
 }
 el.skAdd.addEventListener('click', e => { e.stopPropagation(); skMark(); });
 el.skCancel.addEventListener('click', e => { e.stopPropagation(); skPend = null; mkPaint(); toast('Penandaan awal dibatalkan', false, 1400); });
+
+/* ---------- Ekspor & impor penanda ----------
+   Berkas JSON berisi penanda waktu dan bagian "lewati otomatis". "Ekspor video ini" untuk video yang sedang dibuka,
+   "Ekspor semua" untuk seluruh video yang pernah diberi penanda (cadangan / pindah perangkat). Impor menggabungkan
+   (tidak menimpa): penanda yang sama (selisih ≤ 0,5 dtk) tidak dobel, batas jumlah per video tetap berlaku.
+   Berkas satu video diterapkan ke video yang sedang dibuka; berkas semua video dicocokkan lewat judul + durasi. */
+const MK_FMT = { app: 'bioskop', type: 'penanda', v: 1 };
+const keyParts = k => { const a = String(k).split('|'), d = Number(a.pop()) || 0; return { title: a.join('|'), dur: d }; };
+const keyOf = (title, dur) => title + '|' + Math.round(dur || 0);
+function mkMergeMarks(cur, add, dur) {
+  const out = cur.map(m => ({ t: m.t, n: m.n || '' })); let added = 0;
+  for (const m of add) {
+    if (!m || !isFinite(m.t) || +m.t < 0 || (dur > 0 && +m.t > dur)) continue;
+    const t = Math.round(+m.t * 10) / 10, i = out.findIndex(x => Math.abs(x.t - t) <= .5);
+    if (i >= 0) { if (!out[i].n && m.n) out[i].n = String(m.n).slice(0, 40); }
+    else if (out.length < MK_MAX) { out.push({ t, n: String(m.n || '').slice(0, 40) }); added++; }
+  }
+  return { list: out.sort((a, b) => a.t - b.t), added };
+}
+function mkMergeSkips(cur, add, dur) {
+  let list = cur.map(r => ({ a: r.a, b: r.b, on: r.on !== false })), added = 0;
+  for (const r of add) {
+    if (!r || !isFinite(r.a) || !isFinite(r.b)) continue;
+    let a = Math.max(0, +r.a), b = +r.b; if (dur > 0) b = Math.min(b, dur);
+    if (b - a < 1 || list.some(x => a >= x.a - .3 && b <= x.b + .3)) continue;
+    list.push({ a: Math.round(a * 10) / 10, b: Math.round(b * 10) / 10, on: r.on !== false }); added++;
+  }
+  list.sort((x, y) => x.a - y.a);
+  const m = [];
+  for (const r of list) { const l = m[m.length - 1]; if (l && r.a <= l.b + .3) { l.b = Math.max(l.b, r.b); l.on = l.on || r.on; } else m.push(r); }
+  return { list: m.slice(0, SK_MAX), added };
+}
+function mkExportData(all) {
+  const bm = mkAll(), sk = skAllGet(), keys = all ? [...new Set([...Object.keys(bm), ...Object.keys(sk)])] : [posKey()], vids = [];
+  for (const k of keys) {
+    if (!k) continue;
+    const m = all ? (Array.isArray(bm[k]) ? bm[k] : []) : mkItems, r = all ? (Array.isArray(sk[k]) ? sk[k] : []) : skItems;
+    if (!m.length && !r.length) continue;
+    const p = keyParts(k);
+    vids.push({ title: p.title, dur: p.dur, markers: m.map(x => ({ t: x.t, n: x.n || '' })), skips: r.map(x => ({ a: x.a, b: x.b, on: x.on !== false })) });
+  }
+  return { ...MK_FMT, exportedAt: new Date().toISOString(), videos: vids };
+}
+async function saveText(txt, name, mime, what) {
+  try {
+    if (isTouch() && navigator.canShare && matchMedia('(display-mode: standalone)').matches) {
+      const f = [new File([txt], name, { type: mime }), new File([txt], name, { type: 'text/plain' })].find(x => { try { return navigator.canShare({ files: [x] }); } catch { return false; } });
+      if (f) { try { await navigator.share({ files: [f] }); toast(what + ' dibagikan', false, 2200); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+    }
+    const url = URL.createObjectURL(new Blob([txt], { type: 'application/octet-stream' }));
+    const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    toast('Menyimpan ' + name, false, 2800);
+  } catch (e) { reportError('PENANDA-EKSPOR', 'Berkas tidak bisa disimpan. Coba lagi, atau bila di iPad buka aplikasi lewat Safari.', { detail: (e && e.name || '') + ': ' + (e && e.message || e) }); }
+}
+function mkExport(all) {
+  const d = mkExportData(all);
+  if (!d.videos.length) { toast(all ? 'Belum ada penanda tersimpan' : 'Video ini belum punya penanda', true, 2400); return; }
+  let base = 'penanda-semua-video';
+  if (!all) { const n = subFileName('json').replace(/\.json$/, ''); base = 'penanda-' + (S.title ? n : 'video'); }
+  const nm = d.videos.reduce((a, v) => a + v.markers.length, 0), ns = d.videos.reduce((a, v) => a + v.skips.length, 0);
+  saveText(JSON.stringify(d, null, 1), base + '.json', 'application/json', 'Penanda (' + nm + ' penanda, ' + ns + ' bagian lewati)');
+}
+async function mkImport(f) {
+  let d;
+  try { if (f.size > 4 * 1048576) throw 0; d = JSON.parse(await f.text()); } catch { toast('Berkas tidak terbaca. Pakai berkas hasil "Ekspor" dari Bioskop', true, 3800); return; }
+  if (!d || d.app !== MK_FMT.app || d.type !== MK_FMT.type || !Array.isArray(d.videos)) { toast('Ini bukan berkas penanda Bioskop', true, 3800); return; }
+  const vids = d.videos.filter(v => v && typeof v.title === 'string').slice(0, 500);
+  if (!vids.length) { toast('Berkas tidak berisi penanda', true, 2600); return; }
+  const single = vids.length === 1 && S.hasVideo, cur = S.hasVideo ? posKey() : '', bm = mkAll(), sk = skAllGet();
+  let nm = 0, ns = 0, warn = '', curRes = null;
+  for (const v of vids) {
+    const k = single ? cur : keyOf(v.title, v.dur), isCur = !!cur && k === cur;
+    if (single && v.dur && S.dur && Math.abs(v.dur - S.dur) > 2) warn = ' Durasi video berbeda dari asal penanda, periksa posisinya.';
+    const dur = isCur ? S.dur : (+v.dur || 0);
+    const a = mkMergeMarks(isCur ? mkItems : (Array.isArray(bm[k]) ? bm[k] : []), Array.isArray(v.markers) ? v.markers : [], dur);
+    const b = mkMergeSkips(isCur ? skItems : (Array.isArray(sk[k]) ? sk[k] : []), Array.isArray(v.skips) ? v.skips : [], dur);
+    nm += a.added; ns += b.added;
+    if (isCur) curRes = { a, b };
+    else { delete bm[k]; delete sk[k]; if (a.list.length) bm[k] = a.list; if (b.list.length) sk[k] = b.list; }
+  }
+  for (const [o, cap] of [[bm, MK_VIDS], [sk, 200]]) { const ks = Object.keys(o); while (ks.length > cap) delete o[ks.shift()]; }
+  store.set('bm', bm); store.set('sk', sk);
+  if (curRes) { mkItems = curRes.a.list; skItems = curRes.b.list; skPend = null; mkSave(); skSave(); }
+  mkPaint();
+  toast(nm + ns ? 'Impor selesai: ' + nm + ' penanda, ' + ns + ' bagian lewati' + (vids.length > 1 ? ' (dari ' + vids.length + ' video)' : '') + '.' + warn : 'Tidak ada yang baru: semua penanda di berkas sudah ada.' + warn, false, 4200);
+}
+function mkIoPaint() {
+  const a = document.getElementById('mkExp'), b = document.getElementById('mkExpAll'); if (!a || !b) return;
+  a.disabled = !mkItems.length && !skItems.length;
+  b.disabled = !Object.keys(mkAll()).length && !Object.keys(skAllGet()).length;
+}
+document.getElementById('mkExp').addEventListener('click', e => { e.stopPropagation(); mkExport(false); });
+document.getElementById('mkExpAll').addEventListener('click', e => { e.stopPropagation(); mkExport(true); });
+document.getElementById('mkImp').addEventListener('click', e => { e.stopPropagation(); document.getElementById('mkFile').click(); });
+document.getElementById('mkFile').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) mkImport(f); });
 function skCheck() {
   if (!S.hasVideo || video.paused || !skItems.length) return;
   const r = skFind(video.currentTime);
