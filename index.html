@@ -255,6 +255,25 @@ body.dragging .drop{opacity:1;visibility:visible}
 .player{touch-action:manipulation}
 @media (pointer:coarse){.cb{width:44px;height:44px}.rate-btn{min-width:44px}}
 .time em{font-style:normal;color:#9aa0b6}
+.tlrow{display:flex;align-items:center;gap:2px}
+.tlrow .timeline{flex:1;min-width:0}
+.tlrow .time{min-height:34px;min-width:4.4em;padding:0 8px;display:grid;place-items:center;font-size:13px}
+.tlrow .tl-l{justify-items:start}.tlrow .tl-r{justify-items:end;color:#c9cde0;pointer-events:none}.tlrow .tl-r:hover{background:none}
+.marks{position:absolute;left:0;right:0;top:50%;height:0;pointer-events:none;z-index:2}
+.mk{position:absolute;top:-13px;width:10px;height:10px;margin-left:-5px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#ffd166;box-shadow:0 0 0 1.5px rgba(0,0,0,.55)}
+.pop.mark{width:min(340px,calc(100% - 20px))}
+.mkadd{width:100%;height:44px}
+.mknav{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.mknav .chip{height:40px}.mknav .chip:disabled{opacity:.4}
+.mklist{display:grid;gap:6px;margin-top:10px;max-height:min(34vh,220px);overflow:auto;-webkit-overflow-scrolling:touch}
+.mkrow{display:grid;grid-template-columns:auto 1fr 40px;gap:6px;align-items:center}
+.mkrow .chip{height:40px;padding:0 12px}
+.mkrow input{min-width:0;height:40px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:#fff;font-size:16px}
+.mkrow .mkd{height:40px;border-radius:10px;background:rgba(255,107,107,.14);color:#ff9a9a;font-size:20px;line-height:1}
+.mkempty{font-size:12.5px;color:var(--muted);line-height:1.45;padding:4px 2px}
+.tl-l.swap{animation:tswap .45s var(--ease)}
+@keyframes tswap{from{opacity:.15;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.tl-l.swap{animation:none}}
 .sp{flex:1}
 .vol{display:flex;align-items:center}
 .vol input{width:0;opacity:0;margin:0;transition:width .35s var(--ease),opacity .25s,margin .35s var(--ease)}
@@ -367,6 +386,7 @@ kbd{font:600 11.5px var(--font);padding:1px 7px;border-radius:6px;background:rgb
   .cb{width:38px;height:38px}.cb svg{width:24px;height:24px}
   @media (pointer:coarse){.cb{width:40px;height:44px}.rate-btn{min-width:40px}}
   .time{padding:0 4px;font-size:12.5px}
+  .tlrow .time{min-width:3.8em;padding:0 4px;font-size:12px}
   .hide-s{display:none}
   .big-play{width:70px;height:70px;margin:-35px 0 0 -35px}.big-play svg{width:32px;height:32px}
   .hud{left:8px;top:8px}
@@ -400,6 +420,28 @@ kbd{font:600 11.5px var(--font);padding:1px 7px;border-radius:6px;background:rgb
 @media (prefers-reduced-motion:reduce){.subs span{animation:none}}
 .subs[hidden]{display:none}
 .player:not(.idle) .subs{bottom:clamp(80px,13%,116px)}
+.player.fs{touch-action:none}
+.player.has-video{-webkit-touch-callout:none}
+.gind{position:absolute;top:50%;z-index:35;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 11px;border-radius:18px;background:rgba(14,16,24,.74);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);pointer-events:none;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;color:#fff}
+.gind.show{opacity:1;visibility:visible}
+.gind.l{left:max(5%,env(safe-area-inset-left))}.gind.r{right:max(5%,env(safe-area-inset-right))}
+.gind .gbar{position:relative;width:6px;height:128px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden}
+.gind .gbar i{position:absolute;left:0;right:0;bottom:0;height:50%;border-radius:99px;background:linear-gradient(0deg,var(--a1),var(--a2))}
+.gind b{font-size:13px;font-variant-numeric:tabular-nums;min-width:3.2em;text-align:center}
+.lockov{position:absolute;inset:0;z-index:40;display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-start;gap:6px;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 0 0;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:transparent}
+.lockov[hidden]{display:none}
+.lockov .lockbtn,.lockov small{opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.lockov.peek .lockbtn,.lockov.peek small{opacity:1;visibility:visible}
+.lockbtn{position:relative;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(14,16,24,.74);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.lockbtn svg.i{grid-area:1/1;width:26px;height:26px}
+.lockbtn .ring{grid-area:1/1;position:absolute;inset:0;width:56px;height:56px;transform:rotate(-90deg);fill:none}
+.lockbtn .ring circle{stroke:var(--a1);stroke-width:3;stroke-linecap:round;stroke-dasharray:157;stroke-dashoffset:157;transition:stroke-dashoffset 0s}
+.lockbtn.hold .ring circle{stroke-dashoffset:0;transition:stroke-dashoffset 1s linear}
+.lockov small{font-size:12px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.8);padding-right:2px}
+.player.locked .controls,.player.locked .shade,.player.locked .big-play{display:none!important}
+.jobh{display:flex;flex-wrap:wrap;gap:6px}
+.hb{font-size:12px;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.08);color:var(--muted)}
+.hb.ok{color:#8fe3b0;background:rgba(143,227,176,.1)}.hb.warn{color:#ffd166;background:rgba(255,209,102,.13)}.hb.bad{color:#ff9a9a;background:rgba(255,77,106,.13)}
 .pfs body{overflow:hidden}
 .pfs .player.fs{position:fixed!important;inset:0;width:100vw;width:100dvw;height:100vh;height:100dvh;z-index:2147483000;border-radius:0;margin:0;box-shadow:none}
 .player.fs .subs{z-index:30;-webkit-transform:translateX(-50%) translateZ(0);transform:translateX(-50%) translateZ(0)}
@@ -506,6 +548,9 @@ kbd{font:600 11.5px var(--font);padding:1px 7px;border-radius:6px;background:rgb
     <symbol id="i-list" viewBox="0 0 24 24"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></symbol>
     <symbol id="i-prev" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></symbol>
     <symbol id="i-next" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></symbol>
+    <symbol id="i-padlock" viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></symbol>
+    <symbol id="i-mark" viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><path d="M20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69zM12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6zm0-10c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4z"/></symbol>
     <symbol id="i-film" viewBox="0 0 24 24"><path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4z"/></symbol>
   </defs>
 </svg>
@@ -532,6 +577,14 @@ kbd{font:600 11.5px var(--font);padding:1px 7px;border-radius:6px;background:rgb
       <div class="player" id="player" data-ps="play">
         <video class="main" id="video" playsinline preload="metadata"></video>
         <div class="subs" id="subs" hidden aria-live="off"></div>
+        <div class="gind" id="gInd" aria-hidden="true"><svg class="i" id="gIco"><use href="#i-vol"/></svg><div class="gbar"><i id="gFill"></i></div><b id="gVal">100%</b></div>
+        <div class="lockov" id="lockOv" hidden>
+          <button type="button" class="lockbtn" id="lockBtn" aria-label="Tahan untuk membuka kunci layar">
+            <svg class="ring" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="25"/></svg>
+            <svg class="i"><use href="#i-padlock"/></svg>
+          </button>
+          <small>Tahan untuk membuka kunci</small>
+        </div>
 
         <div class="empty" id="empty">
           <div class="box" id="dropBox">
@@ -584,6 +637,12 @@ kbd{font:600 11.5px var(--font);padding:1px 7px;border-radius:6px;background:rgb
 
         <div class="shade"></div>
         <div class="controls" id="controls">
+          <div class="pop mark" id="popMark" role="dialog" aria-label="Penanda waktu">
+            <h4>Penanda waktu <b id="mkCount">0</b></h4>
+            <button type="button" class="chip on mkadd" id="mkAdd">Tambah penanda</button>
+            <div class="mknav"><button type="button" class="chip" id="mkPrev">‹ Sebelumnya</button><button type="button" class="chip" id="mkNext">Berikutnya ›</button></div>
+            <div class="mklist" id="mkList"></div>
+          </div>
           <div class="pop go" id="popGo" role="dialog" aria-label="Lompat ke waktu">
             <h4>Lompat ke waktu <b id="goDur"></b></h4>
             <div class="goRow"><input type="text" id="goIn" inputmode="text" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="12:30" aria-label="Waktu tujuan"><button type="button" class="chip on" id="goBtn">Lompat</button></div>
@@ -606,7 +665,7 @@ kbd{font:600 11.5px var(--font);padding:1px 7px;border-radius:6px;background:rgb
               <button type="button" class="chip" id="subAutoB">Otomatis</button>
               <button type="button" class="chip" id="subOnB">Sembunyikan</button>
             </div>
-            <div class="jobp" id="subProg" hidden role="group" aria-label="Kemajuan subtitle"><div class="jobt"><b id="subProgP">0%</b><span id="subProgE"></span></div><div class="jobbar"><i id="subProgBar"></i></div><button type="button" class="chip jobx" id="subProgX">Batalkan pembuatan subtitle</button><small id="subProgN"></small></div>
+            <div class="jobp" id="subProg" hidden role="group" aria-label="Kemajuan subtitle"><div class="jobt"><b id="subProgP">0%</b><span id="subProgE"></span></div><div class="jobbar"><i id="subProgBar"></i></div><div class="jobh"><span class="hb" id="jobPerf">Kinerja: mengukur…</span><span class="hb" id="jobBat" hidden></span></div><button type="button" class="chip" id="subProgPause">Jeda, lanjutkan nanti</button><button type="button" class="chip jobx" id="subProgX">Batalkan pembuatan subtitle</button><small id="subProgN"></small></div>
             <div class="resume" id="subResume" hidden>
               <small id="subResumeT"></small>
               <button type="button" class="chip on" id="subResumeB">Lanjutkan</button>
@@ -626,10 +685,15 @@ kbd{font:600 11.5px var(--font);padding:1px 7px;border-radius:6px;background:rgb
             <div class="suberr" id="subErr" role="alert"><b id="subErrT"></b><span id="subErrM"></span><small id="subErrC"></small><button type="button" class="chip" id="subErrX">Tutup</button></div>
           </div>
 
-          <div class="timeline" id="tl" role="slider" tabindex="0" aria-label="Posisi video" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0:00">
-            <div class="track"><i class="t-buf" id="tBuf"></i><i class="t-hov" id="tHov"></i><i class="t-pro" id="tPro"></i></div>
-            <div class="thumbpos" id="tThumb"><b></b></div>
-            <div class="pv" id="pv"><canvas id="pvC" width="168" height="94"></canvas><span id="pvT">0:00</span></div>
+          <div class="tlrow">
+            <button class="time tl-l" id="time" type="button" aria-label="Waktu berjalan dan sisa. Ketuk untuk lompat ke waktu tertentu" title="Lompat ke waktu (G)">0:00</button>
+            <div class="timeline" id="tl" role="slider" tabindex="0" aria-label="Posisi video" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0:00">
+              <div class="track"><i class="t-buf" id="tBuf"></i><i class="t-hov" id="tHov"></i><i class="t-pro" id="tPro"></i></div>
+              <div class="thumbpos" id="tThumb"><b></b></div>
+              <div class="marks" id="tMarks" aria-hidden="true"></div>
+              <div class="pv" id="pv"><canvas id="pvC" width="168" height="94"></canvas><span id="pvT">0:00</span></div>
+            </div>
+            <span class="time tl-r" id="timeDur" aria-label="Durasi video">0:00</span>
           </div>
 
           <div class="bar">
@@ -647,9 +711,10 @@ kbd{font:600 11.5px var(--font);padding:1px 7px;border-radius:6px;background:rgb
               <button class="cb hide-s" id="btnMute" type="button" aria-label="Bisukan" title="Bisukan (M)"><svg class="i" id="volIco"><use href="#i-vol"/></svg></button>
               <input type="range" id="vol" min="0" max="1" step="0.01" value="1" aria-label="Volume">
             </div>
-            <button class="time" id="time" type="button" aria-label="Lompat ke waktu tertentu" title="Lompat ke waktu (G)">0:00 <em>/ 0:00</em></button>
             <div class="sp"></div>
             <button class="cb" id="btnClose" type="button" aria-label="Tutup video" title="Tutup video (X)"><svg class="i"><use href="#i-x"/></svg></button>
+            <button class="cb" id="btnMark" type="button" aria-label="Penanda waktu" aria-haspopup="dialog" title="Penanda waktu (T)"><svg class="i"><use href="#i-mark"/></svg></button>
+            <button class="cb" id="btnLock" type="button" aria-label="Kunci layar sentuh" aria-pressed="false" title="Kunci layar sentuh (U)"><svg class="i"><use href="#i-padlock"/></svg></button>
             <button class="cb" id="btnList" type="button" aria-label="Tampilkan playlist" aria-pressed="false" title="Playlist (Q)" hidden><svg class="i"><use href="#i-list"/></svg></button>
             <button class="cb" id="btnCam" type="button" aria-label="Rekam reaksi" aria-pressed="true" title="Rekam reaksi (C)"><svg class="i" id="camIco"><use href="#i-cam"/></svg></button>
             <button class="cb rate-btn" id="btnSub" type="button" aria-label="Subtitle" aria-pressed="false" title="Subtitle (V)">CC</button>
@@ -863,7 +928,7 @@ const QUAL = {
 /* ---------- Elemen ---------- */
 const el = {};
 ['stage','player','video','camVideo','bubble','bubbleHide','hud','hudT','hudLbl','hudStop','prep','prepT','toast','pulse','skipL','skipR','bigPlay',
- 'tl','tBuf','tHov','tPro','tThumb','pv','pvC','pvT','btnPlay','btnStop','btnBack','btnFwd','btnMute','vol','volIco','time','btnCam','camIco','btnLoop','btnRate','btnPip','btnFs','fsIco',
+ 'tl','tMarks','timeDur','btnMark','btnLock','popMark','mkAdd','mkPrev','mkNext','mkList','mkCount','lockOv','lockBtn','gInd','gIco','gFill','gVal','tBuf','tHov','tPro','tThumb','pv','pvC','pvT','btnPlay','btnStop','btnBack','btnFwd','btnMute','vol','volIco','time','btnCam','camIco','btnLoop','btnRate','btnPip','btnFs','fsIco',
  'popRate','popGo','goIn','goBtn','goHint','goDur','chips','rateLbl','rateRange','rateMinus','ratePlus','controls','title','pillRec','pillRecT','list','count','amb','file',
  'mainEl','swAfter','selMax','afterWarn','swPrev','swStat','swHud','swAudio','swAuto','swAmb','selQ','selFmt','selCam','camHint','mConsent','cOk','cSkip','mUrl','urlForm','urlIn','mSet','mRev','rv','rT','rMeta','rDl','rDel',
  'btnInstall','btnInstall2','pwaHint','btnFolder','btnFolder2','btnLast','lastT','dirIn','btnPrev','btnNext','btnList','btnList2','btnClose','btnClose2','list2T','plist','plName','plCount','plRescan','plClose','plQ','plList','swNext','btnOpen','btnOpen2','btnUrl','btnUrl2','btnSettings','dropBox'
@@ -874,7 +939,7 @@ const video = el.video;
 const S = {
   hasVideo: false, dur: 0, title: '', objUrl: null, rate: store.get('rate', 1),
   scrubbing: false, wasPlaying: false, scrubP: 0, pendingSeek: null,
-  skipRec: false, manualStop: false, idleT: 0, overControls: false,
+  skipRec: false, manualStop: false, idleT: 0, overControls: false, timeRem: false,
   lastPtr: 'mouse', tickOn: false, lastAmb: 0, toastT: 0,
   thumbBusy: false, thumbWant: null, thumbOK: false,
   rec: blankRec(), vrec: null, recordings: [], review: null, nextId: 1
@@ -983,6 +1048,7 @@ function loadSource(src, name, isObj, file) {
 async function closeVideo() {
   if (!S.hasVideo && !video.getAttribute('src')) return;
   try { posSave(true); } catch {}
+  try { lockSet(false, true); mkOpen(false); mkItems = []; mkPaint(); } catch {}
   try { if (document.pictureInPictureElement) await document.exitPictureInPicture(); } catch {}
   video.pause();
   await endSession('silent'); subClear();
@@ -1070,7 +1136,7 @@ const MODEL_SAVED = store.get('subModel', null);
 const MODEL_DEFAULT = devRisky() ? 'Xenova/whisper-tiny' : 'Xenova/whisper-base';
 const subs = { prog: null, modelAuto: !MODEL_SAVED, cues: [], on: true, size: store.get('subSize', 100), delay: 0, job: null, tok: 0, pending: null,
   style: store.get('subStyle', 'bioskop'), model: MODEL_SAVED || MODEL_DEFAULT, lang: 'auto', auto: store.get('subAuto', false), detected: '', want: false, show: ['id', 'both', 'orig'].includes(store.get('subShow', 'id')) ? store.get('subShow', 'id') : 'id' };
-['popSub','btnSub','subs','subFile','subLbl','subOpen','subAutoB','subOnB','subSzM','subSzV','subSzP','subDlM','subDlV','subDlP','subModels','subAutoStart','subTrStat','mSubEd','edN','edList','edDone','edAdd','edNow','edHint','subEdit','subExpSrt','subExpVtt','subExpHint','subStat','subErr','subErrT','subErrM','subErrC','subErrX','subResume','subResumeT','subResumeB','subResumeX','subProg','subProgP','subProgE','subProgBar','subProgX','subProgN','subDevNote'].forEach(id => el[id] = document.getElementById(id));
+['popSub','jobPerf','jobBat','subProgPause','btnSub','subs','subFile','subLbl','subOpen','subAutoB','subOnB','subSzM','subSzV','subSzP','subDlM','subDlV','subDlP','subModels','subAutoStart','subTrStat','mSubEd','edN','edList','edDone','edAdd','edNow','edHint','subEdit','subExpSrt','subExpVtt','subExpHint','subStat','subErr','subErrT','subErrM','subErrC','subErrX','subResume','subResumeT','subResumeB','subResumeX','subProg','subProgP','subProgE','subProgBar','subProgX','subProgN','subDevNote'].forEach(id => el[id] = document.getElementById(id));
 const tcode = t => { const m = /^(?:(\d+):)?(\d+):(\d+)(?:[.,](\d+))?$/.exec((t || '').trim()); return m ? (+(m[1] || 0)) * 3600 + (+m[2]) * 60 + (+m[3]) + (m[4] ? +('0.' + m[4]) : 0) : NaN; };
 const subClean = t => t.replace(/\{[^}]*\}/g, '').replace(/<[^>]+>/g, '').replace(/\\[Nn]/g, '\n').replace(/\\h/g, ' ').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
 function subParse(txt) {
@@ -1161,6 +1227,7 @@ function jobPaint() {
   el.subProgP.textContent = p + '%'; el.subProgBar.style.width = p + '%';
   el.subProgE.textContent = e || (g && g.p > 0 ? 'memperkirakan sisa waktu…' : 'menyiapkan…');
   el.subProgN.textContent = 'Bila dibatalkan, baris yang sudah jadi tetap tersimpan' + (subs.part && subs.part.t > 0 ? ' dan bisa dilanjutkan.' : '.');
+  jobHealthPaint();
 }
 function jobCancelTap() {
   if (!subs.job) return;
@@ -1917,7 +1984,7 @@ async function subAuto(resume) {
       } else if (d.t === 'done') {
         w.terminate();
         if (end < TOTAL) {
-          subs.part.t = end / SR; subs.part.n = subs.cues.length; if (subs.prog) { subs.prog.blocks++; subs.prog.done = end / SR; subs.prog.p = Math.round(end / TOTAL * 100); } jobPaint();
+          subs.part.t = end / SR; subs.part.n = subs.cues.length; if (subs.prog) { subs.prog.blocks++; subs.prog.done = end / SR; subs.prog.p = Math.round(end / TOTAL * 100); } perfNote(); jobPaint();
           saveWarn = partWrite() ? '' : ' · penyimpanan penuh, hasil sementara tidak tersimpan';
           runBlock(end); return;
         }
@@ -2279,6 +2346,8 @@ video.addEventListener('loadedmetadata', () => {
   setPS('play'); updateTime(); drawAmbient(); setThumbSize();
   video.playbackRate = S.rate;
   subRestore();
+  if (locked) lockSet(false, true);
+  mkLoad();
   const sp = posGet();
   if (sp > 5 && S.dur && sp < S.dur - 10) { video.currentTime = sp; setTimeout(() => toast('Dilanjutkan dari ' + fmt(sp), false, 2200), 300); }
   showControls();
@@ -2367,19 +2436,28 @@ function flashPulse() {
   flash(el.pulse);
 }
 
+/* Waktu kiri: berganti otomatis antara waktu yang sudah diputar dan sisa waktu. Kanan: durasi total. */
+setInterval(() => {
+  if (!S.hasVideo || !S.dur || S.scrubbing || el.player.classList.contains('idle') || document.hidden) return;
+  S.timeRem = !S.timeRem; updateTime();
+  el.time.classList.remove('swap'); void el.time.offsetWidth; el.time.classList.add('swap');
+}, 3000);
+
 /* Klik / ketuk pada video */
 el.player.addEventListener('pointerdown', e => { S.lastPtr = e.pointerType || 'mouse'; });
-let clickT = 0;
+let clickT = 0, sideT = 0;
 el.player.addEventListener('click', e => {
-  if (e.target.closest('.controls,.bubble,.hud,.big-play,.empty,.prep,.plist,.pop')) return;
-  if (!S.hasVideo) return;
+  if (e.target.closest('.controls,.bubble,.hud,.big-play,.empty,.prep,.plist,.pop,.lockov')) return;
+  if (!S.hasVideo || locked) return;
+  if (performance.now() - gestEnd < 350) return;
   const now = performance.now();
   if (S.lastPtr === 'touch') {
     /* Tengah: ketuk SATU kali = putar/jeda. Kiri/kanan: ketuk dua kali = mundur/maju 10 dtk (satu kali hanya menampilkan kontrol) */
     const r = el.player.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width;
-    if (x >= .35 && x <= .65) { clickT = 0; togglePlay().then(flashPulse); showControls(); return; }
-    if (clickT && now - clickT < 320) { clickT = 0; skip(x < .5 ? -10 : 10); showControls(); return; }
-    clickT = now; showControls(); return;
+    if (x >= .35 && x <= .65) { clickT = 0; clearTimeout(sideT); togglePlay().then(flashPulse); showControls(); return; }
+    if (clickT && now - clickT < 320) { clickT = 0; clearTimeout(sideT); skip(x < .5 ? -10 : 10); showControls(); return; }
+    /* Ketuk SATU kali di pinggir kiri/kanan = sembunyikan / tampilkan bilah waktu dan kontrol (ditunda sebentar agar ketukan dua kali tetap bisa maju/mundur) */
+    clickT = now; clearTimeout(sideT); sideT = setTimeout(toggleControls, 330); return;
   }
   clickT = now;
   togglePlay().then(() => { flashPulse(); });
@@ -2387,6 +2465,224 @@ el.player.addEventListener('click', e => {
 el.player.addEventListener('dblclick', e => {
   if (e.target.closest('.controls,.bubble,.hud,.big-play,.empty,.prep,.plist')) return;
   if (S.lastPtr !== 'touch' && S.hasVideo) toggleFs();
+});
+
+/* ============================================================
+   FITUR v31: gestur volume/kecerahan, penanda waktu, kunci layar sentuh
+   ============================================================ */
+let locked = false, gestEnd = 0;
+
+/* ---------- Volume yang berfungsi juga di iPad ----------
+   Di iPad/iPhone video.volume tidak bisa diubah. Di sana volume diatur lewat GainNode Web Audio, dibuat hanya saat pengguna
+   mengubah volume (butuh sentuhan agar AudioContext boleh jalan). Setelah aktif, suara mengikuti sakelar bisu perangkat. */
+let volRO = null, vAC = null, vGain = null, vGainVal = 1;
+function volReadOnly() {
+  if (volRO !== null) return volRO;
+  try { const o = video.volume, t = o > .5 ? .25 : .75; video.volume = t; volRO = Math.abs(video.volume - t) > .01; video.volume = o; } catch { volRO = true; }
+  return volRO;
+}
+function gainInit() {
+  if (vGain) return true;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
+    vAC = new AC(); const src = vAC.createMediaElementSource(video); vGain = vAC.createGain(); src.connect(vGain); vGain.connect(vAC.destination);
+    vGain.gain.value = vGainVal; return true;
+  } catch { vAC = vGain = null; return false; }
+}
+function gainApply() { if (vGain) { try { vGain.gain.value = video.muted ? 0 : vGainVal; } catch {} } }
+function gainResume() { if (vAC && vAC.state !== 'running') { try { vAC.resume().catch(() => {}); } catch {} } }
+video.addEventListener('volumechange', gainApply);
+video.addEventListener('play', gainResume);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) gainResume(); });
+const curVol = () => video.muted ? 0 : (vGain ? vGainVal : video.volume);
+
+/* ---------- Kecerahan gambar video (bukan kecerahan layar perangkat) ---------- */
+const BR_MIN = .3, BR_MAX = 1.5;
+let bright = clamp(+store.get('bright', 1) || 1, BR_MIN, BR_MAX);
+function setBright(b, save) {
+  bright = clamp(b, BR_MIN, BR_MAX);
+  video.style.filter = Math.abs(bright - 1) < .01 ? '' : 'brightness(' + bright.toFixed(2) + ')';
+  if (save) store.set('bright', Math.round(bright * 100) / 100);
+}
+setBright(bright, false);
+
+/* ---------- Gestur geser (hanya sentuhan, hanya layar penuh) ---------- */
+const gs = { id: -1, x0: 0, y0: 0, side: '', v0: 0, h: 1, on: false };
+let gHideT = 0;
+function gShow(kind, v) {
+  const frac = kind === 'v' ? v : (v - BR_MIN) / (BR_MAX - BR_MIN);
+  el.gInd.classList.toggle('r', kind === 'v'); el.gInd.classList.toggle('l', kind !== 'v');
+  el.gFill.style.height = Math.round(clamp(frac, 0, 1) * 100) + '%';
+  el.gVal.textContent = Math.round(v * 100) + '%';
+  el.gIco.firstElementChild.setAttribute('href', kind === 'b' ? '#i-sun' : v === 0 ? '#i-mute' : v < .5 ? '#i-vol-lo' : '#i-vol');
+  el.gInd.classList.add('show'); clearTimeout(gHideT);
+}
+const gHide = () => { clearTimeout(gHideT); gHideT = setTimeout(() => el.gInd.classList.remove('show'), 900); };
+const GEST_SKIP = '.controls,.bubble,.hud,.big-play,.empty,.prep,.plist,.pop,.lockov';
+el.player.addEventListener('pointerdown', e => {
+  if (e.pointerType !== 'touch' || locked || !S.hasVideo || !el.player.classList.contains('fs')) return;
+  if (gs.id !== -1 || e.target.closest(GEST_SKIP)) return;
+  const r = el.player.getBoundingClientRect();
+  gs.id = e.pointerId; gs.x0 = e.clientX; gs.y0 = e.clientY; gs.h = r.height || 1; gs.on = false;
+  gs.side = (e.clientX - r.left) > r.width / 2 ? 'v' : 'b';
+  gs.v0 = gs.side === 'v' ? curVol() : bright;
+});
+el.player.addEventListener('pointermove', e => {
+  if (e.pointerId !== gs.id) return;
+  const dy = gs.y0 - e.clientY, dx = e.clientX - gs.x0;
+  if (!gs.on) {
+    if (Math.abs(dx) > 24 && Math.abs(dx) > Math.abs(dy)) { gs.id = -1; return; }          // geser mendatar: bukan gestur ini
+    if (Math.abs(dy) < 12 || Math.abs(dy) < Math.abs(dx) * 1.2) return;
+    gs.on = true; clearTimeout(sideT); clickT = 0;
+    if (gs.side === 'v' && volReadOnly()) { if (gainInit()) gainResume(); }
+    try { el.player.setPointerCapture(e.pointerId); } catch {}
+  }
+  const f = dy / (gs.h * .9);
+  if (gs.side === 'v') {
+    const v = clamp(gs.v0 + f, 0, 1);
+    if (volReadOnly() && vGain) { vGainVal = v; video.muted = v === 0; gainApply(); cfg.volume = v || cfg.volume; cfg.muted = v === 0; store.set('volume', cfg.volume); store.set('muted', cfg.muted); }
+    else setVolume(v, false);
+    paintVolume(); gShow('v', v);
+  } else { const b = clamp(gs.v0 + f * (BR_MAX - BR_MIN), BR_MIN, BR_MAX); setBright(b, false); gShow('b', b); }
+});
+const gEnd = e => {
+  if (e.pointerId !== gs.id) return;
+  if (gs.on) { gestEnd = performance.now(); if (gs.side === 'b') setBright(bright, true); gHide(); }
+  gs.id = -1; gs.on = false;
+};
+el.player.addEventListener('pointerup', gEnd); el.player.addEventListener('pointercancel', gEnd);
+
+/* ---------- Penanda waktu ---------- */
+const MK_MAX = 50, MK_VIDS = 200;
+let mkItems = [];
+const mkAll = () => { const a = store.get('bm', {}); return a && typeof a === 'object' ? a : {}; };
+function mkLoad() {
+  const k = posKey(); const a = k ? mkAll()[k] : null;
+  mkItems = Array.isArray(a) ? a.filter(m => m && isFinite(m.t)).map(m => ({ t: +m.t, n: String(m.n || '').slice(0, 40) })).sort((x, y) => x.t - y.t) : [];
+  mkPaint();
+}
+function mkSave() {
+  const k = posKey(); if (!k) return;
+  const all = mkAll(); delete all[k];
+  if (mkItems.length) all[k] = mkItems.map(m => ({ t: m.t, n: m.n }));
+  const ks = Object.keys(all); while (ks.length > MK_VIDS) delete all[ks.shift()];
+  store.set('bm', all);
+}
+const mkNear = t => mkItems.findIndex(m => Math.abs(m.t - t) <= 1);
+function mkToggle() {
+  if (!S.hasVideo || !S.dur) return;
+  const t = Math.round(video.currentTime * 10) / 10, i = mkNear(t);
+  if (i >= 0) { const m = mkItems.splice(i, 1)[0]; toast('Penanda dihapus (' + fmt(m.t) + ')', false, 1600); }
+  else {
+    if (mkItems.length >= MK_MAX) { toast('Batas ' + MK_MAX + ' penanda per video', true, 2400); return; }
+    mkItems.push({ t, n: '' }); mkItems.sort((a, b) => a.t - b.t); toast('Penanda ditambahkan di ' + fmt(t), false, 1600);
+  }
+  mkSave(); mkPaint();
+}
+function mkStep(dir) {
+  if (!S.hasVideo || !mkItems.length) { toast('Belum ada penanda', false, 1400); return; }
+  const c = video.currentTime;
+  const m = dir < 0 ? [...mkItems].reverse().find(x => x.t < c - 1.5) : mkItems.find(x => x.t > c + .5);
+  if (!m) { toast(dir < 0 ? 'Tidak ada penanda sebelumnya' : 'Tidak ada penanda berikutnya', false, 1400); return; }
+  video.currentTime = clamp(m.t, 0, Math.max(0, S.dur - .05)); updateTime(); kick(); toast('Penanda ' + fmt(m.t) + (m.n ? ' · ' + m.n : ''), false, 1600);
+}
+function mkPaint() {
+  const d = S.dur || 0;
+  el.tMarks.replaceChildren(...(d ? mkItems.map(m => { const i = document.createElement('i'); i.className = 'mk'; i.style.left = (clamp(m.t / d, 0, 1) * 100) + '%'; return i; }) : []));
+  el.mkCount.textContent = String(mkItems.length);
+  const here = S.hasVideo ? mkNear(video.currentTime) >= 0 : false;
+  el.mkAdd.textContent = here ? 'Hapus penanda di ' + fmt(video.currentTime) : 'Tambah penanda di ' + fmt(S.hasVideo ? video.currentTime : 0);
+  el.mkPrev.disabled = el.mkNext.disabled = !mkItems.length;
+  if (!el.popMark.classList.contains('open') && !mkItems.length) { el.mkList.replaceChildren(); }
+  const rows = mkItems.map((m, idx) => {
+    const row = document.createElement('div'); row.className = 'mkrow';
+    const go = document.createElement('button'); go.type = 'button'; go.className = 'chip'; go.textContent = fmt(m.t); go.setAttribute('aria-label', 'Lompat ke ' + fmt(m.t));
+    go.onclick = e => { e.stopPropagation(); video.currentTime = clamp(m.t, 0, Math.max(0, S.dur - .05)); updateTime(); kick(); showControls(); };
+    const inp = document.createElement('input'); inp.type = 'text'; inp.maxLength = 40; inp.value = m.n; inp.placeholder = 'Nama (opsional)'; inp.setAttribute('aria-label', 'Nama penanda ' + fmt(m.t));
+    inp.autocomplete = 'off'; inp.spellcheck = false; inp.enterKeyHint = 'done';
+    inp.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); inp.blur(); } });
+    inp.addEventListener('change', () => { m.n = inp.value.trim().slice(0, 40); mkSave(); });
+    const del = document.createElement('button'); del.type = 'button'; del.className = 'mkd'; del.textContent = '×'; del.setAttribute('aria-label', 'Hapus penanda ' + fmt(m.t));
+    del.onclick = e => { e.stopPropagation(); const i = mkItems.indexOf(m); if (i >= 0) { mkItems.splice(i, 1); mkSave(); mkPaint(); } };
+    row.append(go, inp, del); return row;
+  });
+  if (!mkItems.length) { const p = document.createElement('div'); p.className = 'mkempty'; p.textContent = 'Belum ada penanda. Ketuk "Tambah penanda" untuk menandai posisi video saat ini.'; el.mkList.replaceChildren(p); }
+  else if (!(document.activeElement && document.activeElement.tagName === 'INPUT' && el.mkList.contains(document.activeElement))) el.mkList.replaceChildren(...rows);
+}
+function mkOpen(on) {
+  if (on === false) { el.popMark.classList.remove('open'); return; }
+  if (!S.hasVideo) return;
+  el.popRate.classList.remove('open'); el.popSub.classList.remove('open'); el.popGo.classList.remove('open');
+  mkPaint(); el.popMark.classList.add('open'); showControls();
+}
+el.btnMark.addEventListener('click', e => { e.stopPropagation(); el.popMark.classList.contains('open') ? mkOpen(false) : mkOpen(); });
+el.popMark.addEventListener('click', e => e.stopPropagation());
+el.mkAdd.addEventListener('click', e => { e.stopPropagation(); mkToggle(); });
+el.mkPrev.addEventListener('click', e => { e.stopPropagation(); mkStep(-1); });
+el.mkNext.addEventListener('click', e => { e.stopPropagation(); mkStep(1); });
+document.addEventListener('pointerdown', e => { if (!e.target.closest('#popMark,#btnMark')) el.popMark.classList.remove('open'); });
+['seeked', 'timeupdate'].forEach(ev => video.addEventListener(ev, () => { if (el.popMark.classList.contains('open')) { const here = mkNear(video.currentTime) >= 0; const t = (here ? 'Hapus penanda di ' : 'Tambah penanda di ') + fmt(video.currentTime); if (el.mkAdd.textContent !== t) el.mkAdd.textContent = t; } }));
+video.addEventListener('durationchange', () => { if (S.hasVideo) mkPaint(); });
+
+/* ---------- Kunci layar sentuh ---------- */
+let lockPeekT = 0, lockHoldT = 0;
+function lockPeek() { el.lockOv.classList.add('peek'); clearTimeout(lockPeekT); lockPeekT = setTimeout(() => el.lockOv.classList.remove('peek'), 2500); }
+function lockSet(on, quiet) {
+  if (on && !S.hasVideo) return;
+  if (locked === on) return;
+  locked = on;
+  el.player.classList.toggle('locked', on); el.lockOv.hidden = !on;
+  el.btnLock.setAttribute('aria-pressed', String(on)); el.btnLock.setAttribute('aria-label', on ? 'Layar terkunci' : 'Kunci layar sentuh');
+  clearTimeout(lockHoldT); el.lockBtn.classList.remove('hold'); gs.id = -1; gs.on = false;
+  if (on) { clearTimeout(sideT); clickT = 0; mkOpen(false); hideControls(); el.gInd.classList.remove('show'); if (!quiet) { toast('Layar terkunci. Tahan ikon gembok untuk membuka', false, 3000); } lockPeek(); }
+  else { clearTimeout(lockPeekT); el.lockOv.classList.remove('peek'); if (!quiet) { showControls(); toast('Kunci dibuka', false, 1400); } }
+}
+['click', 'dblclick', 'pointerup', 'pointermove', 'contextmenu'].forEach(ev => el.lockOv.addEventListener(ev, e => { e.stopPropagation(); if (ev === 'contextmenu') e.preventDefault(); }));
+el.lockOv.addEventListener('pointerdown', e => { e.stopPropagation(); lockPeek(); });
+el.btnLock.addEventListener('click', e => { e.stopPropagation(); lockSet(true); });
+const lockHoldStop = () => { clearTimeout(lockHoldT); el.lockBtn.classList.remove('hold'); };
+el.lockBtn.addEventListener('pointerdown', e => {
+  e.stopPropagation(); e.preventDefault(); lockPeek(); clearTimeout(lockPeekT);
+  el.lockBtn.classList.remove('hold'); void el.lockBtn.getBoundingClientRect(); el.lockBtn.classList.add('hold');
+  clearTimeout(lockHoldT); lockHoldT = setTimeout(() => { lockPeekT = 0; lockSet(false); }, 1000);
+});
+['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => el.lockBtn.addEventListener(ev, () => { lockHoldStop(); if (locked) lockPeek(); }));
+
+/* ---------- Indikator kondisi saat subtitle dibuat ---------- */
+let batt = null;
+try { if (navigator.getBattery) navigator.getBattery().then(b => { batt = b; ['levelchange', 'chargingchange'].forEach(ev => b.addEventListener(ev, () => { try { jobPaint(); } catch {} })); try { jobPaint(); } catch {} }).catch(() => {}); } catch {}
+/* Kecepatan tiap potongan = detik audio terproses per detik nyata. Acuan = rata-rata 3 pengukuran pertama. Menurun bila 2 terakhir < 65% acuan, pulih bila > 80%. */
+function perfNote() {
+  const g = subs.prog; if (!g) return;
+  const now = Date.now();
+  if (g.pT && now > g.pT && g.done > g.pD) {
+    (g.sp = g.sp || []).push((g.done - g.pD) / ((now - g.pT) / 1000));
+    if (g.sp.length >= 5) {
+      const base = (g.sp[0] + g.sp[1] + g.sp[2]) / 3, a = g.sp[g.sp.length - 1], b = g.sp[g.sp.length - 2];
+      if (!g.deg && a < base * .65 && b < base * .65) { g.deg = true; if (!g.warned) { g.warned = true; toast('Kinerja menurun: iPad mungkin mulai panas atau menghemat daya', true, 4200); } }
+      else if (g.deg && a > base * .8) g.deg = false;
+    }
+  }
+  g.pT = now; g.pD = g.done;
+}
+function jobHealthPaint() {
+  const g = subs.prog, measured = !!(g && g.sp && g.sp.length >= 3), deg = !!(g && g.deg);
+  el.jobPerf.textContent = deg ? 'Kinerja menurun' : measured ? 'Kinerja normal' : 'Kinerja: mengukur…';
+  el.jobPerf.className = 'hb ' + (deg ? 'warn' : measured ? 'ok' : '');
+  let note = '';
+  if (batt) {
+    const pct = Math.round(batt.level * 100), low = !batt.charging && pct < 20;
+    el.jobBat.hidden = false; el.jobBat.textContent = 'Baterai ' + pct + '%' + (batt.charging ? ' · mengisi daya' : ''); el.jobBat.className = 'hb ' + (low ? 'bad' : 'ok');
+    if (low) note += ' Baterai rendah. Sambungkan pengisi daya atau jeda dulu.';
+  } else el.jobBat.hidden = true;
+  if (deg) note += ' iPad mungkin mulai panas atau menghemat daya. Anda bisa menjeda lalu melanjutkan nanti.';
+  if (note) el.subProgN.textContent += note;
+}
+el.subProgPause.addEventListener('click', () => {
+  if (!subs.job) return;
+  const k = subs.vkey; subCancel(); partBack(k); subPaint();
+  subStat('Dijeda. Hasil sementara tersimpan. Ketuk "Lanjutkan" untuk meneruskan dari titik terakhir.');
+  toast('Dijeda. Ketuk Lanjutkan di menu CC untuk meneruskan', false, 3600);
 });
 
 /* ---------- Lompat ke waktu tertentu ---------- */
@@ -2444,7 +2740,8 @@ function updateBuffered() {
 }
 function updateTime() {
   const cur = S.scrubbing ? S.scrubP * S.dur : video.currentTime;
-  el.time.innerHTML = `${fmt(cur)} <em>/ ${fmt(S.dur)}</em>`;
+  el.time.textContent = S.timeRem ? '\u2212' + fmt(Math.max(0, S.dur - cur)) : fmt(cur);
+  el.timeDur.textContent = fmt(S.dur);
   const p = S.dur ? cur / S.dur : 0;
   el.tl.setAttribute('aria-valuenow', String(Math.round(p * 100)));
   el.tl.setAttribute('aria-valuetext', `${fmt(cur)} dari ${fmt(S.dur)}`);
@@ -2547,20 +2844,22 @@ el.tl.addEventListener('keydown', e => {
 
 /* ---------- Volume ---------- */
 function paintVolume() {
-  const v = video.muted ? 0 : video.volume;
+  const v = curVol();
   el.vol.value = v; el.vol.style.setProperty('--v', (v * 100) + '%');
   el.volIco.firstElementChild.setAttribute('href', v === 0 ? '#i-mute' : v < .5 ? '#i-vol-lo' : '#i-vol');
   el.btnMute.setAttribute('aria-label', v === 0 ? 'Aktifkan suara' : 'Bisukan');
 }
 function setVolume(v, announce = true) {
-  v = clamp(v, 0, 1); video.volume = v; video.muted = v === 0;
+  v = clamp(v, 0, 1);
+  if (volReadOnly() && gainInit()) { vGainVal = v; gainResume(); } else video.volume = v;
+  video.muted = v === 0; gainApply();
   cfg.volume = v || cfg.volume; cfg.muted = v === 0; store.set('volume', cfg.volume); store.set('muted', cfg.muted);
   if (announce) toast(v === 0 ? 'Suara dimatikan' : `Volume ${Math.round(v * 100)}%`);
 }
 el.vol.addEventListener('input', () => setVolume(+el.vol.value, false));
 el.btnMute.addEventListener('click', e => { e.stopPropagation(); toggleMute(); });
 function toggleMute() {
-  if (video.muted || video.volume === 0) { video.muted = false; if (video.volume === 0) video.volume = cfg.volume || 1; toast('Suara aktif'); }
+  if (video.muted || video.volume === 0) { video.muted = false; if (video.volume === 0) video.volume = cfg.volume || 1; if (vGain && vGainVal === 0) vGainVal = cfg.volume || 1; gainApply(); toast('Suara aktif'); }
   else { video.muted = true; toast('Suara dimatikan'); }
   cfg.muted = video.muted; store.set('muted', cfg.muted);
 }
@@ -2650,10 +2949,17 @@ el.btnPip.addEventListener('click', async e => {
 
 /* ---------- Kontrol otomatis sembunyi ---------- */
 function showControls() { el.player.classList.remove('idle'); resetIdle(); }
+function hideControls() {
+  clearTimeout(S.idleT); S.overControls = false;
+  el.popRate.classList.remove('open'); el.popGo.classList.remove('open'); el.popSub.classList.remove('open'); el.popMark.classList.remove('open');
+  if (document.activeElement && el.controls.contains(document.activeElement)) document.activeElement.blur();
+  el.player.classList.add('idle');
+}
+function toggleControls() { if (!S.hasVideo) return; el.player.classList.contains('idle') ? showControls() : hideControls(); }
 function resetIdle() {
   clearTimeout(S.idleT);
   S.idleT = setTimeout(() => {
-    if (!video.paused && !S.overControls && !S.scrubbing && !el.popRate.classList.contains('open') && !el.popGo.classList.contains('open') && !el.popSub.classList.contains('open') && !fsHold()) el.player.classList.add('idle');
+    if (!video.paused && !S.overControls && !S.scrubbing && !el.popRate.classList.contains('open') && !el.popGo.classList.contains('open') && !el.popSub.classList.contains('open') && !el.popMark.classList.contains('open') && !fsHold()) el.player.classList.add('idle');
   }, 2800);
 }
 const fsHold = () => el.controls.contains(document.activeElement) && document.activeElement.matches(':focus-visible') && lastKeyNav;
@@ -3150,7 +3456,7 @@ async function loadCams() {
    ============================================================ */
 document.addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
-  if (e.key === 'Escape') { const m = anyModal(); if (m) { e.preventDefault(); dismissModal(m); } else if (el.popGo.classList.contains('open')) goOpen(false); else if (el.popRate.classList.contains('open')) el.popRate.classList.remove('open'); else if (PL.open) plOpen(false); return; }
+  if (e.key === 'Escape') { const m = anyModal(); if (m) { e.preventDefault(); dismissModal(m); } else if (el.popMark.classList.contains('open')) mkOpen(false); else if (el.popGo.classList.contains('open')) goOpen(false); else if (el.popRate.classList.contains('open')) el.popRate.classList.remove('open'); else if (PL.open) plOpen(false); return; }
   if (anyModal()) return;
   const t = e.target;
   if (t.matches('input[type=text],input[type=url],select,textarea')) return;
@@ -3158,6 +3464,7 @@ document.addEventListener('keydown', e => {
   if (t.closest('button,[role=switch]') && (e.key === ' ' || e.key === 'Enter')) return;
   if (!S.hasVideo) return;
   const k = e.key; let used = true;
+  if (locked) { if (!e.ctrlKey && !e.metaKey && !e.altKey) { if (k === 'u' || k === 'U') lockSet(false); e.preventDefault(); } return; }
   switch (k) {
     case ' ': case 'k': case 'K': togglePlay().then(flashPulse); break;
     case 's': case 'S': if (!e.ctrlKey && !e.metaKey && !e.altKey) stopVideo(); break;
@@ -3166,8 +3473,8 @@ document.addEventListener('keydown', e => {
     case 'ArrowRight': skip(5); break;
     case 'j': case 'J': skip(-10); break;
     case 'l': case 'L': skip(10); break;
-    case 'ArrowUp': setVolume((video.muted ? 0 : video.volume) + .05); break;
-    case 'ArrowDown': setVolume((video.muted ? 0 : video.volume) - .05); break;
+    case 'ArrowUp': setVolume(curVol() + .05); break;
+    case 'ArrowDown': setVolume(curVol() - .05); break;
     case 'm': case 'M': toggleMute(); break;
     case 'g': case 'G': if (!e.ctrlKey && !e.metaKey && !e.altKey) { goOpen(); } break;
     case 'f': case 'F': toggleFs(); break;
@@ -3181,6 +3488,10 @@ document.addEventListener('keydown', e => {
     case '>': setRate(RATES[Math.min(RATES.length - 1, nearestRate() + 1)]); break;
     case ',': if (video.paused) { video.currentTime = Math.max(0, video.currentTime - 1 / 30); toast('−1 bingkai', false, 700); } break;
     case '.': if (video.paused) { video.currentTime = Math.min(S.dur, video.currentTime + 1 / 30); toast('+1 bingkai', false, 700); } break;
+    case 't': case 'T': if (!e.ctrlKey && !e.metaKey && !e.altKey) mkToggle(); break;
+    case '[': mkStep(-1); break;
+    case ']': mkStep(1); break;
+    case 'u': case 'U': if (!e.ctrlKey && !e.metaKey && !e.altKey) lockSet(true); break;
     case 'Home': video.currentTime = 0; break;
     case 'End': video.currentTime = Math.max(0, S.dur - 0.1); break;
     default:
