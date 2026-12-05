@@ -125,6 +125,14 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start
 @keyframes float{50%{transform:translateY(-6px)}}
 .empty h2{font-size:clamp(18px,2.6vw,24px);letter-spacing:-.01em}
 .empty p{color:var(--muted);font-size:14px;max-width:36ch}
+.empty{overflow:auto}
+.empty .box.hasrsm{gap:10px;padding:14px}
+.empty .box.hasrsm .ring{display:none}
+.empty .rsm{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;padding:14px;border-radius:16px;background:rgba(124,156,255,.10);border:1px solid rgba(124,156,255,.35)}
+.empty .rsm[hidden]{display:none}
+.empty .rsm-b{min-height:56px;font-size:16px;width:100%;white-space:normal;line-height:1.25;padding:12px 16px}
+.empty .rsm small{color:var(--muted);font-size:13px;line-height:1.4}
+.empty .rsm-x{background:none;border:0;color:var(--muted);font:inherit;font-size:13px;text-decoration:underline;min-height:44px;padding:0 12px;cursor:pointer}
 .empty .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:4px}
 
 .drop{position:absolute;inset:0;z-index:30;display:grid;place-items:center;background:rgba(7,8,12,.78);backdrop-filter:blur(8px);
@@ -522,6 +530,11 @@ kbd{font:600 11.5px var(--font);padding:1px 7px;border-radius:6px;background:rgb
         <div class="empty" id="empty">
           <div class="box" id="dropBox">
             <div class="ring"><svg class="i"><use href="#i-play"/></svg></div>
+            <div class="rsm" id="rsmBox" hidden>
+              <button class="btn primary rsm-b" type="button" id="rsmBtn"><svg class="i"><use href="#i-folder"/></svg><span>Pilih video yang sama untuk melanjutkan subtitle</span></button>
+              <small id="rsmInfo"></small>
+              <button class="rsm-x" type="button" id="rsmX">Tidak usah dilanjutkan</button>
+            </div>
             <div class="row">
               <button class="btn primary" type="button" id="btnOpen2"><svg class="i"><use href="#i-folder"/></svg>Pilih video</button>
               <button class="btn" type="button" id="btnFolder2"><svg class="i"><use href="#i-list"/></svg>Pilih folder</button>
@@ -1414,7 +1427,7 @@ async function errCopy() {
     const ok = document.execCommand('copy'); ta.remove(); return ok;
   } catch { return false; }
 }
-function jobMark(v) { try { store.set('subJob', v); } catch {} thumbPause(!!v); }
+function jobMark(v) { try { if (v && typeof v === 'object') { v.k = subs.vkey || ''; v.pt = Math.round((video.currentTime || 0) * 10) / 10; v.at = Date.now(); } store.set('subJob', v); } catch {} thumbPause(!!v); }
 /* Selama subtitle dibuat, video bayangan untuk pratinjau bingkai dilepas (decoder kedua + penyangga video memakan memori di iPad) */
 let tvHeld = '';
 function thumbPause(on) {
@@ -1432,7 +1445,7 @@ const cueUnpack = c => c.map(a => ({ s: a[0], e: a[1], t: a[2], id: a[3] == null
    subs.part = { k: kunci, t: detik yang sudah selesai, n: jumlah baris sampai detik itu } */
 const PART_MAX = 5;
 const partGet = k => { const e = store.get('subPart', {})[k]; return e && e.t > 0 && Array.isArray(e.c) ? e : null; };
-function partDel(k) { const m = store.get('subPart', {}); if (k in m) { delete m[k]; store.set('subPart', m); } }
+function partDel(k) { const m = store.get('subPart', {}); if (k in m) { delete m[k]; store.set('subPart', m); } const r = resGet(); if (r && r.k === k) resClear(); }
 function partWrite() {
   const p = subs.part; if (!p || !(p.t > 0)) return true;
   const m = store.get('subPart', {});
@@ -1461,8 +1474,32 @@ function subSave() {
 }
 /* Akhiri status "belum selesai": hapus data sementara, simpan baris yang ada sebagai subtitle biasa */
 function partFinish() { const p = subs.part; subs.part = null; if (p) partDel(p.k); subSave(); }
+/* ---------- Lanjut otomatis setelah halaman mati (butir 16) ----------
+   localStorage "subAutoRes" = { k: kunci video (judul|ukuran|durasi), t: detik tersimpan terakhir, n: berapa kali mati tanpa kemajuan, at, m: model }.
+   Dibuat saat halaman terdeteksi mati di tengah pembuatan subtitle. Selama ada, layar awal menampilkan tombol besar;
+   begitu video yang cocok dibuka, pembuatan subtitle lanjut sendiri. Dihapus bila selesai/dibatalkan/dihapus/ditolak. */
+const RES_MAXN = 3;
+const resGet = () => { const r = store.get('subAutoRes', null); return r && typeof r.k === 'string' && r.k ? r : null; };
+function resClear() { if (store.get('subAutoRes', null) !== null) store.set('subAutoRes', null); rsmPaint(); }
+function resParse(k) { const a = String(k).split('|'), dur = Number(a.pop()) || 0; a.pop(); return { title: a.join('|'), dur }; }
+function rsmPaint() {
+  const box = document.getElementById('rsmBox'); if (!box) return;
+  const r = resGet(); box.hidden = !r; { const d = document.getElementById('dropBox'); if (d) d.classList.toggle('hasrsm', !!r); } if (!r) return;
+  const g = resParse(r.k);
+  document.getElementById('rsmInfo').textContent = '\u201c' + (g.title || 'video') + '\u201d' + (r.t > 0 ? ' \u00b7 hasil sampai menit ' + fmt(r.t) + ' sudah tersimpan' : ' \u00b7 belum ada hasil tersimpan, akan mulai dari awal') + (r.n >= RES_MAXN ? ' \u00b7 sudah ' + r.n + ' kali mati di titik yang sama, jadi tidak lanjut sendiri' : ' \u00b7 subtitle lanjut sendiri setelah video dipilih');
+}
+(() => {
+  const b = document.getElementById('rsmBtn'), x = document.getElementById('rsmX'); if (!b) return;
+  b.onclick = () => { S.rsmPick = true; openFilePicker(); };
+  let t = 0, tm = 0;
+  x.onclick = () => {
+    if (!t) { t = 1; x.textContent = 'Ketuk lagi untuk membatalkan'; tm = setTimeout(() => { t = 0; x.textContent = 'Tidak usah dilanjutkan'; }, 3500); return; }
+    clearTimeout(tm); t = 0; x.textContent = 'Tidak usah dilanjutkan'; resClear(); toast('Tidak dilanjutkan. Hasil yang sudah jadi tetap tersimpan', false, 2600);
+  };
+})();
+rsmPaint();
 function subUserCancel() {
-  const p = subs.part; subCancel();
+  const p = subs.part; subCancel(); { const r = resGet(); if (r && r.k === subs.vkey) resClear(); }
   if (p && p.t > 0) { partFinish(); subStat('Dibatalkan.' + (subs.cues.length ? ' ' + subs.cues.length + ' baris yang sudah jadi tetap disimpan.' : '')); }
   else {                                     // belum ada potongan selesai: data lama (bila ada) tidak diubah
     subs.part = null; const e = p && partGet(p.k);
@@ -1522,7 +1559,7 @@ async function svPaint() {
     if (!t) { t = 1; span.textContent = 'Ketuk lagi untuk menghapus semua'; tm = setTimeout(() => { t = 0; span.textContent = 'Hapus semua subtitle'; }, 3500); return; }
     clearTimeout(tm); t = 0; span.textContent = 'Hapus semua subtitle';
     const items = svItems(), vk = subs.vkey, cur = items.some(svIsCur);
-    store.set('subc', {}); store.set('subPart', {});
+    store.set('subc', {}); store.set('subPart', {}); resClear();
     if (cur) { subClear(); subs.vkey = vk; }
     svPaint(); toast('Semua subtitle dihapus', false, 2000);
   };
@@ -1530,13 +1567,26 @@ async function svPaint() {
 function subRestore() {
   subs.vkey = S.title + '|' + (S.size || 0) + '|' + Math.round(video.duration || 0);
   if (!subs.job && !subs.cues.length && !subs.part) {
-    const pe = partGet(subs.vkey);
+    const pe = partGet(subs.vkey), rs = resGet(), auto = !!rs && rs.k === subs.vkey && rs.n < RES_MAXN && !subs.pending;
     if (pe) {
       partApply(subs.vkey, pe);
       const at = fmt(pe.t), p = subs.part;
-      subStat('Pembuatan subtitle terhenti sebelum selesai. Ketuk "Lanjutkan" untuk meneruskan dari menit ' + at + '.');
-      setTimeout(() => { if (subs.part === p && !subs.job) toast('Subtitle belum selesai. Ketuk CC untuk lanjutkan dari menit ' + at, false, 4200); }, 2700);
-    } else subcApply();
+      if (auto) subStat('Video yang sama dikenali. Melanjutkan subtitle dari menit ' + at + '\u2026');
+      else {
+        subStat('Pembuatan subtitle terhenti sebelum selesai. Ketuk "Lanjutkan" untuk meneruskan dari menit ' + at + '.' + (rs && rs.k === subs.vkey && rs.n >= RES_MAXN ? ' Sudah ' + rs.n + ' kali mati di titik yang sama: coba model "Cepat" dulu.' : ''));
+        setTimeout(() => { if (subs.part === p && !subs.job) toast('Subtitle belum selesai. Ketuk CC untuk lanjutkan dari menit ' + at, false, 4200); }, 2700);
+      }
+    } else { subcApply(); if (auto) subStat('Video yang sama dikenali. Subtitle dimulai lagi dari awal\u2026'); }
+    if (auto) {
+      const vk = subs.vkey, src = video.src;
+      toast('Video yang sama. Subtitle lanjut sendiri' + (pe ? ' dari menit ' + fmt(pe.t) : ''), false, 3200);
+      setTimeout(() => { if (!subs.job && !subs.prep && subs.vkey === vk && video.src === src) subAuto(!!partGet(vk)); }, 500);
+      S.rsmPick = false; return;
+    }
+  }
+  if (S.rsmPick) {                                   // tombol "Pilih video yang sama" diketuk, tapi videonya lain
+    S.rsmPick = false; const rs = resGet();
+    if (rs && rs.k !== subs.vkey) toast('Ini bukan video yang sama dengan tadi (\u201c' + (resParse(rs.k).title || 'video') + '\u201d). Subtitle tidak dilanjutkan', true, 4600);
   }
   if (subs.pending) { const f = subs.pending; subs.pending = null; subLoadFile(f); }
   else if (!subs.cues.length && !subs.part && subs.auto && !subs.job) modelCached(subs.model).then(ok => { if (!subs.cues.length && !subs.part && !subs.job) { if (ok) subAuto(); else toast('Model subtitle belum diunduh. Ketuk CC untuk mengunduh', false, 3200); } });
@@ -1962,10 +2012,16 @@ async function subDownload(id) {
 mdlRefresh();
 (() => {
   const j = store.get('subJob', null); if (!j) return; jobMark(null);
+  if (j.k) {                                         // butir 16: siapkan lanjut otomatis + pulihkan posisi putar
+    const pe = partGet(j.k), t = pe ? pe.t : 0, pr = resGet(), g = resParse(j.k);
+    store.set('subAutoRes', { k: j.k, t, n: pr && pr.k === j.k && pr.t === t ? pr.n + 1 : 1, at: Date.now(), m: j.m });
+    if (j.pt > 5) { const pk = g.title + '|' + g.dur, m = store.get('pos', {}); if (!m[pk] || (m[pk].at || 0) < (j.at || 0)) { m[pk] = { t: j.pt, at: j.at || Date.now() }; store.set('pos', m); } }
+    rsmPaint();
+  }
   const nm = (MODELS.find(x => x.id === j.m) || {}).n || 'ini';
   const small = j.m !== 'Xenova/whisper-tiny';
   setTimeout(() => {
-    subStat('Halaman dimuat ulang oleh perangkat saat mengenali suara (' + (j.st === 'audio' ? 'membaca audio' : j.p + '%') + ', model "' + nm + '"). Penyebab paling umum: memori perangkat habis.' + (small ? ' Coba model "Cepat" dan matikan "Mulai otomatis".' : ' Coba video yang lebih pendek dan matikan "Mulai otomatis".') + (Object.keys(store.get('subPart', {})).length ? ' Hasil yang sudah jadi tersimpan: buka video yang sama, lalu ketuk "Lanjutkan" di menu CC.' : ''));
+    subStat('Halaman dimuat ulang oleh perangkat saat mengenali suara (' + (j.st === 'audio' ? 'membaca audio' : j.p + '%') + ', model "' + nm + '"). Penyebab paling umum: memori perangkat habis.' + (small ? ' Coba model "Cepat" dan matikan "Mulai otomatis".' : ' Coba video yang lebih pendek dan matikan "Mulai otomatis".') + (j.k ? ' Hasil yang sudah jadi tersimpan. Di layar awal, ketuk "Pilih video yang sama untuk melanjutkan subtitle"; subtitle lanjut sendiri.' : Object.keys(store.get('subPart', {})).length ? ' Hasil yang sudah jadi tersimpan: buka video yang sama, lalu ketuk "Lanjutkan" di menu CC.' : ''));
     toast('Halaman dimuat ulang saat membuat subtitle (memori habis?)', true, 5200);
   }, 700);
 })();

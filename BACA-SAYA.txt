@@ -9,3 +9,5 @@ TERJEMAHAN ONLINE: Google lebih dulu, bila gagal otomatis memakai MyMemory (tanp
 TERJEMAHAN INDONESIA (offline): model NLLB ±900 MB diunduh sekali dari menu CC (lisensi model CC-BY-NC, untuk pemakaian non-komersial).
 
 PUSTAKA SUBTITLE (vendor/): aplikasi mencoba berkas lokal vendor/transformers.web.min.js lebih dulu; bila belum ada atau rusak, otomatis memakai jsDelivr (butuh internet saat pertama kali). Untuk membuat berkas lokal (sekali saja, di komputer/Codespaces dengan Node.js 18+ dan internet): jalankan  node build-vendor.mjs  lalu unggah folder vendor/ yang baru ke hosting. Jangan hapus folder vendor/ di hosting bila sudah dibuat.
+
+LANJUT OTOMATIS: bila halaman dimuat ulang oleh perangkat saat subtitle dibuat, layar awal menampilkan tombol "Pilih video yang sama untuk melanjutkan subtitle". Pilih video yang sama, subtitle lanjut sendiri dari menit terakhir yang tersimpan. Bila mati 3 kali di titik yang sama, tidak lanjut sendiri (coba model Cepat).
