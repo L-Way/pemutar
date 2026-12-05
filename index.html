@@ -1414,7 +1414,15 @@ async function errCopy() {
     const ok = document.execCommand('copy'); ta.remove(); return ok;
   } catch { return false; }
 }
-function jobMark(v) { try { store.set('subJob', v); } catch {} }
+function jobMark(v) { try { store.set('subJob', v); } catch {} thumbPause(!!v); }
+/* Selama subtitle dibuat, video bayangan untuk pratinjau bingkai dilepas (decoder kedua + penyangga video memakan memori di iPad) */
+let tvHeld = '';
+function thumbPause(on) {
+  try {
+    if (on) { if (!tvHeld && tv.getAttribute('src')) { tvHeld = tv.getAttribute('src'); tv.removeAttribute('src'); tv.load(); S.thumbOK = false; el.pv.classList.add('nothumb'); } }
+    else if (tvHeld) { const src = tvHeld; tvHeld = ''; if (S.hasVideo && video.getAttribute('src') === src && !tv.getAttribute('src')) { tv.src = src; tv.load(); } }
+  } catch {}
+}
 function subCancel() { subs.tok++; if (subs.job) { try { subs.job.terminate(); } catch {} subs.job = null; } jobMark(null); recRelease(); }
 function subClear() { if (edOpen) edClose(true); errClear('SUB'); errClear('TERJ'); subCancel(); subs.part = null; subs.vkey = ''; subs.cues = []; subs.delay = 0; subs.detected = ''; trJob = null; trBusy = false; trHint = false; trFail = false; trStat(''); subShown = ''; subDraw(''); subStat('Subtitle otomatis berjalan di perangkat. Model diunduh sekali, lalu bisa offline.'); subPaint(); }
 const cuePack = c => c.map(x => [Math.round(x.s * 100) / 100, Math.round(x.e * 100) / 100, x.t, x.id == null ? null : x.id]);
@@ -1820,7 +1828,7 @@ async function subAuto(resume) {
   if (tok !== subs.tok) return;
   /* Proses per potongan ±2 menit. Setiap potongan memakai worker baru (lalu dimatikan) agar memori
      tidak menumpuk — penyebab halaman dimuat ulang di iPad/ponsel pada video yang panjang. */
-  const SR = 16000, BLOCK = 120 * SR, TOTAL = source.total;
+  const SR = 16000, BLOCK = 60 * SR, TOTAL = source.total;
   subs.prog = { p: 0, t0: 0, a0: 0, tot: TOTAL / SR, done: 0, blocks: 0 };
   if (!resume) subs.cues = [];
   subs.on = true;
