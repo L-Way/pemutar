@@ -526,6 +526,57 @@ kbd{font:600 11.5px var(--font);padding:1px 7px;border-radius:6px;background:rgb
 .er .acts{display:flex;gap:8px;flex-wrap:wrap}
 .er .acts .del{color:#ff8da0}
 .substat{display:block;margin-top:10px;font-size:12px;color:var(--muted);line-height:1.4;min-height:16px}
+/* ---------- Subtitle bawaan video & menu cepat (klik kanan / tekan lama) ---------- */
+.trklist{display:flex;flex-direction:column;gap:6px;max-height:224px;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.trk{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 10px;border-radius:12px;text-align:left;background:rgba(255,255,255,.06);border:1px solid transparent;color:#fff;transition:background .2s,border-color .2s}
+.trk:hover{background:rgba(255,255,255,.12)}
+.trk:disabled{opacity:.45;cursor:not-allowed}
+.trk .ck{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.35);position:relative}
+.trk.on{background:rgba(124,156,255,.2);border-color:var(--a1)}
+.trk.on .ck{border-color:var(--a1);background:var(--a1)}
+.trk.on .ck::after{content:"";position:absolute;left:4px;top:1px;width:5px;height:9px;border:solid #0a0b10;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.trk span{min-width:0;display:flex;flex-direction:column;gap:1px}
+.trk b{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trk small{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trkbox[hidden]{display:none}
+.ctxbd{position:absolute;inset:0;z-index:48;background:rgba(0,0,0,.32)}
+.ctxm{position:absolute;left:10px;top:10px;z-index:49;width:min(372px,calc(100% - 20px));max-height:calc(100% - 20px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:12px;border-radius:20px;
+  background:rgba(16,18,27,.95);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 80px -10px rgba(0,0,0,.9);
+  color:var(--text);-webkit-user-select:none;user-select:none;cursor:default;outline:none;touch-action:pan-y;animation:cxIn .2s var(--ease) both}
+@keyframes cxIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:none}}
+.ctxm[hidden],.ctxbd[hidden]{display:none}
+.ctxm .cx-h{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.ctxm .cx-h b{flex:1;min-width:0;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctxm .cx-x{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08)}
+.ctxm .cx-x .i{width:18px;height:18px}
+.cx-q{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cx-q button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:60px;padding:6px 2px;border-radius:14px;background:rgba(255,255,255,.07);font-size:11px;font-weight:600;line-height:1.15;text-align:center}
+.cx-q button:hover{background:rgba(255,255,255,.14)}
+.cx-q button:active{transform:scale(.95)}
+.cx-q .i{width:22px;height:22px}
+.cx-s{margin-top:14px}
+.cx-s h5{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;font-weight:600}
+.cx-s h5 b{color:#fff;letter-spacing:0;text-transform:none;font-weight:600;font-variant-numeric:tabular-nums;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cx-g{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.cx-g3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.cx-rates{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.ctxm .chip{min-height:42px}
+.ctxm .fine{display:flex;align-items:center;gap:8px;margin-top:10px}
+.ctxm .fine .sl{width:56px;font-size:13px;color:var(--muted);flex:none}
+.ctxm .fine b{flex:1;text-align:center;font-variant-numeric:tabular-nums;font-size:13px}
+.ctxm .fine button{min-width:40px;height:40px;border-radius:11px;background:rgba(255,255,255,.08);font-weight:700;font-size:18px;line-height:1}
+.ctxm .fine button:hover{background:rgba(255,255,255,.18)}
+.ctxm .fine input[type=range]{flex:1;min-width:0;accent-color:var(--a1)}
+.cx-list{display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--line);padding-top:8px}
+.cx-row{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 10px;border-radius:12px;font-size:14px;font-weight:600;text-align:left;width:100%}
+.cx-row:hover{background:rgba(255,255,255,.08)}
+.cx-row .i{width:20px;height:20px;flex:none;opacity:.85}
+.cx-row .mini{margin-left:auto;width:36px;height:20px;border-radius:99px;background:rgba(255,255,255,.18);position:relative;flex:none}
+.cx-row .mini::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .25s var(--spring)}
+.cx-row[aria-checked="true"] .mini{background:linear-gradient(135deg,var(--a1),var(--a2))}
+.cx-row[aria-checked="true"] .mini::after{transform:translateX(16px)}
+.cx-row[hidden],.cx-s[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.ctxm{animation:none}}
 </style>
 </head>
 <body>
@@ -635,6 +686,47 @@ kbd{font:600 11.5px var(--font);padding:1px 7px;border-radius:6px;background:rgb
 
         <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+        <div class="ctxbd" id="ctxBd" hidden></div>
+        <div class="ctxm" id="ctxM" role="dialog" aria-label="Pengaturan cepat" tabindex="-1" hidden>
+          <div class="cx-h"><b id="cxTitle">Pengaturan cepat</b><button type="button" class="cx-x" id="cxClose" aria-label="Tutup menu"><svg class="i"><use href="#i-x"/></svg></button></div>
+          <div class="cx-q">
+            <button type="button" id="cxPlay"><svg class="i"><use id="cxPlayU" href="#i-play"/></svg><span id="cxPlayT">Putar</span></button>
+            <button type="button" id="cxBack"><svg class="i"><use href="#i-back"/></svg><span>Mundur</span></button>
+            <button type="button" id="cxFwd"><svg class="i"><use href="#i-fwd"/></svg><span>Maju</span></button>
+            <button type="button" id="cxFs"><svg class="i"><use id="cxFsU" href="#i-fs"/></svg><span id="cxFsT">Layar penuh</span></button>
+            <button type="button" id="cxLock"><svg class="i"><use href="#i-padlock"/></svg><span>Kunci layar</span></button>
+          </div>
+          <div class="cx-s">
+            <h5>Subtitle <b id="cxSubLbl"></b></h5>
+            <div class="trklist" id="cxSubRows" role="radiogroup" aria-label="Pilih subtitle"></div>
+            <div class="cx-g"><button type="button" class="chip" id="cxSubFile">Muat file…</button><button type="button" class="chip" id="cxSubAuto">Buat otomatis</button></div>
+            <div class="fine"><span class="sl">Ukuran</span><button type="button" id="cxSzM" aria-label="Perkecil subtitle">−</button><b id="cxSzV">100%</b><button type="button" id="cxSzP" aria-label="Perbesar subtitle">+</button></div>
+            <div class="fine"><span class="sl">Waktu</span><button type="button" id="cxDlM" aria-label="Subtitle lebih cepat">−</button><b id="cxDlV">0,0 dtk</b><button type="button" id="cxDlP" aria-label="Subtitle lebih lambat">+</button></div>
+          </div>
+          <div class="cx-s" id="cxAudBox" hidden>
+            <h5>Suara</h5>
+            <div class="trklist" id="cxAudRows" role="radiogroup" aria-label="Pilih trek suara"></div>
+          </div>
+          <div class="cx-s">
+            <h5>Kecepatan <b id="cxRateLbl">1×</b></h5>
+            <div class="cx-rates" id="cxRates"></div>
+          </div>
+          <div class="cx-s">
+            <h5>Tampilan gambar</h5>
+            <div class="cx-g3" id="cxFit"><button type="button" class="chip" data-fit="contain">Muat</button><button type="button" class="chip" data-fit="cover">Penuhi</button><button type="button" class="chip" data-fit="fill">Regang</button></div>
+            <div class="fine"><svg class="i" style="width:20px;height:20px;flex:none;opacity:.8"><use href="#i-sun"/></svg><input type="range" id="cxBr" min="0.3" max="1.5" step="0.05" value="1" aria-label="Kecerahan gambar video"><b id="cxBrV" style="flex:none;width:46px;text-align:right">100%</b><button type="button" id="cxBrReset" aria-label="Kecerahan normal" title="Kecerahan normal" style="font-size:12px;width:auto;padding:0 10px">Reset</button></div>
+          </div>
+          <div class="cx-s cx-list">
+            <button type="button" class="cx-row" id="cxLoop" role="switch" aria-checked="false"><svg class="i"><use href="#i-loop"/></svg><span>Ulangi video</span><i class="mini"></i></button>
+            <button type="button" class="cx-row" id="cxPip"><svg class="i"><use href="#i-pip"/></svg><span>Gambar dalam gambar</span></button>
+            <button type="button" class="cx-row" id="cxMark"><svg class="i"><use href="#i-mark"/></svg><span>Penanda waktu &amp; lewati otomatis</span></button>
+            <button type="button" class="cx-row" id="cxGo"><svg class="i"><use href="#i-replay"/></svg><span>Lompat ke waktu…</span></button>
+            <button type="button" class="cx-row" id="cxList" hidden><svg class="i"><use href="#i-list"/></svg><span>Daftar putar</span></button>
+            <button type="button" class="cx-row" id="cxSet"><svg class="i"><use href="#i-gear"/></svg><span>Pengaturan lengkap…</span></button>
+          </div>
+        </div>
+
+
         <div class="hud" id="hud" role="status" aria-label="Sedang merekam" title="Sedang merekam reaksi">
           <span class="dot"></span><span id="hudLbl">REC</span><span class="t" id="hudT">00:00</span>
           <button type="button" id="hudStop" aria-label="Akhiri &amp; simpan rekaman" title="Akhiri &amp; simpan rekaman"><svg class="i"><use href="#i-stop"/></svg></button>
@@ -674,6 +766,12 @@ kbd{font:600 11.5px var(--font);padding:1px 7px;border-radius:6px;background:rgb
 
           <div class="pop" id="popSub" role="dialog" aria-label="Subtitle">
             <h4>Subtitle <b id="subLbl">Belum ada</b></h4>
+            <div class="trkbox" id="subTrkBox" hidden>
+              <h4 class="sech" style="margin-top:2px">Subtitle bawaan video <b id="subTrkN"></b></h4>
+              <div class="trklist" id="subTrkList" role="radiogroup" aria-label="Pilih subtitle bawaan"></div>
+              <div class="fine"><span class="sl" style="width:auto;flex:1">Pilih otomatis saat video dibuka</span><div class="switch" id="embAutoSw" role="switch" tabindex="0" aria-checked="true"><span class="sw"></span></div></div>
+              <small class="substat" style="display:block;margin:8px 0 14px">Ketuk satu trek untuk menampilkannya. Pilihan diingat per video.</small>
+            </div>
             <div class="subgrid">
               <button type="button" class="chip" id="subOpen">Muat file</button>
               <button type="button" class="chip" id="subAutoB">Otomatis</button>
@@ -896,6 +994,7 @@ kbd{font:600 11.5px var(--font);padding:1px 7px;border-radius:6px;background:rgb
       <div><span>Video berikutnya / sebelumnya</span><span><kbd>N</kbd> <kbd>B</kbd></span></div>
       <div><span>Tampilkan / sembunyikan playlist</span><span><kbd>Q</kbd></span></div>
       <div><span>Tampilkan / sembunyikan subtitle</span><span><kbd>V</kbd></span></div>
+      <div><span>Menu pengaturan cepat (subtitle, suara, kecepatan, dll.)</span><span>klik kanan · tekan lama di tengah layar</span></div>
     </div>
   </div>
 </div>
@@ -1055,7 +1154,7 @@ function loadFile(f) {
   loadSource(URL.createObjectURL(f), f.name.replace(/\.[^.]+$/, ''), true, f);
 }
 function loadSource(src, name, isObj, file) {
-  endSession('silent'); subClear();
+  endSession('silent'); subClear(); embReset(); ctxClose();
   if (S.objUrl) { URL.revokeObjectURL(S.objUrl); S.objUrl = null; }
   if (isObj) S.objUrl = src;
   S.hasVideo = false; S.dur = 0; S.skipRec = false; S.manualStop = false; S.thumbOK = false;
@@ -1076,7 +1175,7 @@ async function closeVideo() {
   try { lockSet(false, true); mkOpen(false); mkItems = []; skItems = []; skPend = null; skExempt = null; mkPaint(); } catch {}
   try { if (document.pictureInPictureElement) await document.exitPictureInPicture(); } catch {}
   video.pause();
-  await endSession('silent'); subClear();
+  await endSession('silent'); subClear(); embReset(); ctxClose();
   if (S.objUrl) { URL.revokeObjectURL(S.objUrl); S.objUrl = null; }
   video.removeAttribute('src'); video.load(); tv.removeAttribute('src'); tv.load();
   S.hasVideo = false; S.dur = 0; S.title = ''; S.size = 0; S.blob = null; S.plWant = false; S.skipRec = false; S.manualStop = false;
@@ -1162,6 +1261,9 @@ const MODEL_DEFAULT = devRisky() ? 'Xenova/whisper-tiny' : 'Xenova/whisper-base'
 const subs = { prog: null, modelAuto: !MODEL_SAVED, cues: [], on: true, size: store.get('subSize', 100), delay: 0, job: null, tok: 0, pending: null,
   style: store.get('subStyle', 'bioskop'), model: MODEL_SAVED || MODEL_DEFAULT, lang: 'auto', auto: store.get('subAuto', false), detected: '', want: false, show: ['id', 'both', 'orig'].includes(store.get('subShow', 'id')) ? store.get('subShow', 'id') : 'id' };
 ['popSub','jobPerf','jobBat','subProgPause','btnSub','subs','subFile','subLbl','subOpen','subAutoB','subOnB','subSzM','subSzV','subSzP','subDlM','subDlV','subDlP','subModels','subAutoStart','subTrStat','mSubEd','edN','edList','edDone','edAdd','edNow','edHint','subEdit','subExpSrt','subExpVtt','subExpHint','subStat','subErr','subErrT','subErrM','subErrC','subErrX','subResume','subResumeT','subResumeB','subResumeX','subProg','subProgP','subProgE','subProgBar','subProgX','subProgN','subDevNote'].forEach(id => el[id] = document.getElementById(id));
+subs.emb = null;
+const emb = { tracks: [], src: null, busy: '', prog: 0, tok: 0, ready: Promise.resolve(), auto: store.get('embAuto', true), hinted: '' };
+const ctx = { open: false, t: 0, id: -1, sx: 0, sy: 0, x: null, y: null, touch: false, fired: false };
 const tcode = t => { const m = /^(?:(\d+):)?(\d+):(\d+)(?:[.,](\d+))?$/.exec((t || '').trim()); return m ? (+(m[1] || 0)) * 3600 + (+m[2]) * 60 + (+m[3]) + (m[4] ? +('0.' + m[4]) : 0) : NaN; };
 const subClean = t => t.replace(/\{[^}]*\}/g, '').replace(/<[^>]+>/g, '').replace(/\\[Nn]/g, '\n').replace(/\\h/g, ' ').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
 function subParse(txt) {
@@ -1228,6 +1330,7 @@ function subPaint() {
   $$('#subShow .chip').forEach(b => b.classList.toggle('on', b.dataset.sh === subs.show));
   subExpPaint();
   if (edOpen && subs.job) edClose();
+  embPaint();
 }
 const subStat = m => { el.subStat.textContent = m; };
 /* ---------- Kemajuan subtitle: bilah, persen, perkiraan sisa waktu, tombol Batalkan ----------
@@ -1537,7 +1640,7 @@ function thumbPause(on) {
   } catch {}
 }
 function subCancel() { subs.tok++; if (subs.job) { try { subs.job.terminate(); } catch {} subs.job = null; } jobMark(null); recRelease(); }
-function subClear() { if (edOpen) edClose(true); errClear('SUB'); errClear('TERJ'); subCancel(); subs.part = null; subs.vkey = ''; subs.cues = []; subs.delay = 0; subs.detected = ''; trJob = null; trBusy = false; trHint = false; trFail = false; trStat(''); subShown = ''; subDraw(''); subStat('Subtitle otomatis berjalan di perangkat. Model diunduh sekali, lalu bisa offline.'); subPaint(); }
+function subClear() { subs.emb = null; if (edOpen) edClose(true); errClear('SUB'); errClear('TERJ'); subCancel(); subs.part = null; subs.vkey = ''; subs.cues = []; subs.delay = 0; subs.detected = ''; trJob = null; trBusy = false; trHint = false; trFail = false; trStat(''); subShown = ''; subDraw(''); subStat('Subtitle otomatis berjalan di perangkat. Model diunduh sekali, lalu bisa offline.'); subPaint(); }
 const cuePack = c => c.map(x => [Math.round(x.s * 100) / 100, Math.round(x.e * 100) / 100, x.t, x.id == null ? null : x.id]);
 const cueUnpack = c => c.map(a => ({ s: a[0], e: a[1], t: a[2], id: a[3] == null ? undefined : a[3] }));
 /* ---------- Subtitle belum selesai (agar bisa dilanjutkan bila halaman mati) ----------
@@ -1555,10 +1658,10 @@ function partWrite() {
   store.set('subPart', m);
   const w = store.get('subPart', {})[p.k]; return !!w && w.t === p.t;       // false bila penyimpanan penuh
 }
-function partApply(k, e) { subs.cues = cueUnpack(e.c); subs.part = { k, t: e.t, n: e.c.length }; subs.detected = e.l || ''; subs.on = true; subShown = '\0'; subPaint(); subRender(); }
+function partApply(k, e) { subs.emb = null; subs.cues = cueUnpack(e.c); subs.part = { k, t: e.t, n: e.c.length }; subs.detected = e.l || ''; subs.on = true; subShown = '\0'; subPaint(); subRender(); }
 function subcApply() {
   const e = store.get('subc', {})[posKey()]; if (!e || !e.c) return false;
-  subs.cues = cueUnpack(e.c); subs.on = true; subs.detected = e.l || ''; subShown = '\0'; subPaint(); subRender(); return true;
+  subs.emb = null; subs.cues = cueUnpack(e.c); subs.on = true; subs.detected = e.l || ''; subShown = '\0'; subPaint(); subRender(); return true;
 }
 /* Setelah gagal/batal: kembalikan tampilan ke data yang benar-benar tersimpan */
 function partBack(k) {
@@ -1566,6 +1669,7 @@ function partBack(k) {
   const had = subs.part && subs.part.t > 0; subs.part = null; if (!had) subcApply();
 }
 function subSave() {
+  if (subs.emb) return;                         // trek bawaan sedang tampil: jangan menimpa subtitle milik pengguna
   if (subs.part) { partWrite(); return; }       // belum selesai: disimpan sebagai data sementara
   const k = posKey(); if (!k || !subs.cues.length) return;
   const m = store.get('subc', {}); m[k] = { l: subs.detected, at: Date.now(), c: cuePack(subs.cues) };
@@ -1689,7 +1793,7 @@ function subRestore() {
     if (rs && rs.k !== subs.vkey) toast('Ini bukan video yang sama dengan tadi (\u201c' + (resParse(rs.k).title || 'video') + '\u201d). Subtitle tidak dilanjutkan', true, 4600);
   }
   if (subs.pending) { const f = subs.pending; subs.pending = null; subLoadFile(f); }
-  else if (!subs.cues.length && !subs.part && subs.auto && !subs.job) modelCached(subs.model).then(ok => { if (!subs.cues.length && !subs.part && !subs.job) { if (ok) subAuto(); else toast('Model subtitle belum diunduh. Ketuk CC untuk mengunduh', false, 3200); } });
+  else if (!subs.cues.length && !subs.part && subs.auto && !subs.job) modelCached(subs.model).then(ok => emb.ready.then(() => { if (!subs.cues.length && !subs.part && !subs.job && !emb.tracks.length) { if (ok) subAuto(); else toast('Model subtitle belum diunduh. Ketuk CC untuk mengunduh', false, 3200); } }));
 }
 async function subLoadFile(f) {
   if (!S.hasVideo) { toast('Buka video dulu, lalu muat subtitle', true, 2400); return; }
@@ -1698,9 +1802,435 @@ async function subLoadFile(f) {
   if (txt.includes('\uFFFD')) txt = new TextDecoder('windows-1252').decode(buf);
   const cues = subParse(txt);
   if (!cues.length) { toast('Subtitle tidak terbaca. Format didukung: SRT, VTT, ASS, SSA, SBV', true, 3400); return; }
-  subCancel(); if (subs.part) partDel(subs.part.k); partDel(subs.vkey); subs.part = null; subs.cues = cues; subs.on = true; subs.delay = 0; subSave(); subPaint(); subRender(); subStat('Dimuat: ' + f.name); toast('Subtitle dimuat · ' + cues.length + ' baris', false, 2000);
+  subCancel(); if (subs.part) partDel(subs.part.k); partDel(subs.vkey); subs.part = null; subs.emb = null; subs.cues = cues; subs.on = true; subs.delay = 0; subSave(); embSaveSel('own'); subPaint(); subRender(); subStat('Dimuat: ' + f.name); toast('Subtitle dimuat · ' + cues.length + ' baris', false, 2000);
 }
 function subTidy(t) { t = (t || '').trim(); return /^[\[(]?(blank_audio|musik|music|silence)[\])]?$/i.test(t) ? '' : t; }
+/* ---------- Subtitle bawaan video: trek teks di dalam MKV/WebM (EBML) dan MP4/MOV (tx3g, wvtt) ----------
+   Hanya daftar trek dan potongan kecil yang dibaca lewat Blob.slice, jadi video besar tidak dimuat utuh ke memori.
+   embOpen(blob) -> null (bukan MKV/MP4) atau { tracks: [{ key, label, sub, lang, def, forced, text, cues, load(prog, stop) }] }.
+   Trek gambar (PGS, VobSub, DVB) dicantumkan tetapi tidak bisa ditampilkan (text: false). */
+/*SUBTRAK-MULAI*/
+const ISO_LANG = { ind: 'Indonesia', id: 'Indonesia', msa: 'Melayu', may: 'Melayu', ms: 'Melayu', eng: 'Inggris', en: 'Inggris', jpn: 'Jepang', ja: 'Jepang', kor: 'Korea', ko: 'Korea', chi: 'Mandarin', zho: 'Mandarin', zh: 'Mandarin', spa: 'Spanyol', es: 'Spanyol', fre: 'Prancis', fra: 'Prancis', fr: 'Prancis', ger: 'Jerman', deu: 'Jerman', de: 'Jerman', por: 'Portugis', pt: 'Portugis', rus: 'Rusia', ru: 'Rusia', ara: 'Arab', ar: 'Arab', hin: 'Hindi', hi: 'Hindi', tha: 'Thai', th: 'Thai', vie: 'Vietnam', vi: 'Vietnam', ita: 'Italia', it: 'Italia', dut: 'Belanda', nld: 'Belanda', nl: 'Belanda', tur: 'Turki', tr: 'Turki', pol: 'Polandia', pl: 'Polandia', ukr: 'Ukraina', uk: 'Ukraina', swe: 'Swedia', sv: 'Swedia', fil: 'Filipina', tgl: 'Tagalog', per: 'Persia', fas: 'Persia', fa: 'Persia', heb: 'Ibrani', he: 'Ibrani', gre: 'Yunani', ell: 'Yunani', el: 'Yunani', und: '' };
+const ISO_WHISPER = { ind: 'indonesian', id: 'indonesian', msa: 'malay', may: 'malay', ms: 'malay', eng: 'english', en: 'english', jpn: 'japanese', ja: 'japanese', kor: 'korean', ko: 'korean', chi: 'chinese', zho: 'chinese', zh: 'chinese', spa: 'spanish', es: 'spanish', fre: 'french', fra: 'french', fr: 'french', ger: 'german', deu: 'german', de: 'german', por: 'portuguese', pt: 'portuguese', rus: 'russian', ru: 'russian', ara: 'arabic', ar: 'arabic', hin: 'hindi', hi: 'hindi', tha: 'thai', th: 'thai', vie: 'vietnamese', vi: 'vietnamese', ita: 'italian', it: 'italian', dut: 'dutch', nld: 'dutch', nl: 'dutch', tur: 'turkish', tr: 'turkish' };
+const isoBase = l => String(l || '').toLowerCase().split(/[-_]/)[0];
+const embStop = () => Object.assign(new Error('dibatalkan'), { code: 'stop' });
+const embUtf8 = u => { try { return new TextDecoder('utf-8').decode(u); } catch { return ''; } };
+const embUint = (u, a, b) => { let v = 0; for (let i = a; i < b; i++) v = v * 256 + u[i]; return v; };
+/* Teks mentah -> teks tampil; "clean" = fungsi pembersih (tag, kode ASS) milik aplikasi */
+const embDedupe = c => {
+  c.sort((x, y) => x.s - y.s || x.e - y.e);
+  const out = [], seen = new Set();
+  for (const x of c) { const k = x.s.toFixed(2) + '|' + x.e.toFixed(2) + '|' + x.t; if (!seen.has(k)) { seen.add(k); out.push(x); } }
+  return out;
+};
+function embLabel(t, i) {                      // t: { name, lang, codecLabel, def, forced, text }
+  const ln = ISO_LANG[isoBase(t.lang)] || '';
+  const label = (t.name || '').trim() || ln || ('Trek ' + (i + 1));
+  const sub = [ln && ln !== label ? ln : '', t.codecLabel, t.forced ? 'Paksa' : '', t.def ? 'Bawaan' : ''].filter(Boolean).join(' · ');
+  return { label, sub };
+}
+
+/* ===== Matroska / WebM ===== */
+async function embMkv(blob, clean) {
+  const size = blob.size, WIN = 4 * 1048576;
+  let wA = 0, wB = 0, wBuf = new Uint8Array(0);
+  const need = async (a, n) => {                // n byte mulai a, lewat jendela baca 4 MB (null bila di luar berkas)
+    n = Math.min(n, size - a); if (n <= 0) return null;
+    if (a < wA || a + n > wB) { const to = Math.min(size, a + Math.max(n, WIN)); wBuf = new Uint8Array(await blob.slice(a, to).arrayBuffer()); wA = a; wB = a + wBuf.length; }
+    return a + n <= wB ? wBuf.subarray(a - wA, a - wA + n) : null;
+  };
+  const hdr = (u, p) => {                       // kepala elemen EBML: { id, hl (panjang kepala), size (-1 = tak diketahui) }
+    if (p >= u.length) return null;
+    let l = 1, m = 0x80; while (l <= 4 && !(u[p] & m)) { l++; m >>= 1; }
+    if (l > 4 || p + l >= u.length) return null;
+    let id = 0; for (let i = 0; i < l; i++) id = id * 256 + u[p + i];
+    const q = p + l; let sl = 1; m = 0x80; while (sl <= 8 && !(u[q] & m)) { sl++; m >>= 1; }
+    if (sl > 8 || q + sl > u.length) return null;
+    let v = u[q] & (m - 1), ones = v === m - 1;
+    for (let i = 1; i < sl; i++) { v = v * 256 + u[q + i]; if (u[q + i] !== 255) ones = false; }
+    return { id, hl: l + sl, size: ones ? -1 : v };
+  };
+  const parseTracks = u => {
+    const out = [];
+    for (let p = 0; p < u.length;) {
+      const h = hdr(u, p); if (!h || h.size < 0) break;
+      const a = p + h.hl, b = Math.min(u.length, a + h.size);
+      if (h.id === 0xAE) {
+        const t = { num: 0, type: 0, codec: '', lang: '', bcp: '', name: '', def: true, forced: false };
+        for (let q = a; q < b;) {
+          const k = hdr(u, q); if (!k || k.size < 0) break;
+          const x = q + k.hl, y = Math.min(b, x + k.size);
+          if (k.id === 0xD7) t.num = embUint(u, x, y);
+          else if (k.id === 0x83) t.type = embUint(u, x, y);
+          else if (k.id === 0x86) t.codec = embUtf8(u.subarray(x, y)).replace(/\0/g, '');
+          else if (k.id === 0x22B59C) t.lang = embUtf8(u.subarray(x, y)).replace(/\0/g, '');
+          else if (k.id === 0x22B59D) t.bcp = embUtf8(u.subarray(x, y)).replace(/\0/g, '');
+          else if (k.id === 0x536E) t.name = embUtf8(u.subarray(x, y)).replace(/\0/g, '');
+          else if (k.id === 0x88) t.def = embUint(u, x, y) !== 0;
+          else if (k.id === 0x55AA) t.forced = embUint(u, x, y) === 1;
+          q = y;
+        }
+        if (t.type === 17) out.push(t);
+      }
+      p = b;
+    }
+    return out;
+  };
+  const e0 = await need(0, 16), h0 = e0 && hdr(e0, 0);
+  if (!h0 || h0.id !== 0x1A45DFA3 || h0.size < 0) return null;
+  let p = h0.hl + h0.size;
+  const sb = await need(p, 16), sh = sb && hdr(sb, 0);
+  if (!sh || sh.id !== 0x18538067) return null;
+  const segA = p + sh.hl, segB = sh.size < 0 ? size : Math.min(size, segA + sh.size);
+  let scale = 1000000, raw = null, firstCl = -1; const seek = {};
+  const readTracksAt = async pos => {
+    const b = await need(pos, 16), h = b && hdr(b, 0); if (!h || h.id !== 0x1654AE6B || h.size < 0 || h.size > 16 * 1048576) return null;
+    return parseTracks(new Uint8Array(await blob.slice(pos + h.hl, pos + h.hl + h.size).arrayBuffer()));
+  };
+  p = segA;
+  while (p < segB) {
+    const b = await need(p, 16), h = b && hdr(b, 0); if (!h) break;
+    const a = p + h.hl, e = h.size < 0 ? segB : Math.min(segB, a + h.size);
+    if (h.id === 0x1F43B675) { firstCl = p; break; }
+    if (h.id === 0x1654AE6B && e - a <= 16 * 1048576) raw = parseTracks(new Uint8Array(await blob.slice(a, e).arrayBuffer()));
+    else if ((h.id === 0x1549A966 || h.id === 0x114D9B74) && e - a <= 1048576) {
+      const u = new Uint8Array(await blob.slice(a, e).arrayBuffer());
+      if (h.id === 0x1549A966) { for (let q = 0; q < u.length;) { const k = hdr(u, q); if (!k || k.size < 0) break; if (k.id === 0x2AD7B1) scale = embUint(u, q + k.hl, q + k.hl + k.size) || scale; q += k.hl + k.size; } }
+      else {
+        for (let q = 0; q < u.length;) {
+          const k = hdr(u, q); if (!k || k.size < 0) break;
+          if (k.id === 0x4DBB) {
+            let sid = 0, spos = -1;
+            for (let r = q + k.hl, re = q + k.hl + k.size; r < re;) { const s = hdr(u, r); if (!s || s.size < 0) break; if (s.id === 0x53AB) sid = embUint(u, r + s.hl, r + s.hl + s.size); else if (s.id === 0x53AC) spos = embUint(u, r + s.hl, r + s.hl + s.size); r += s.hl + s.size; }
+            if (sid && spos >= 0) seek[sid] = segA + spos;
+          }
+          q += k.hl + k.size;
+        }
+      }
+    }
+    p = e;
+  }
+  if (!raw && seek[0x1654AE6B] != null) raw = await readTracksAt(seek[0x1654AE6B]);
+  if (!raw) return null;
+  const kindOf = c => /^S_TEXT\/(UTF8|ASCII)$/.test(c) ? 'srt' : /^S_TEXT\/(ASS|SSA)$|^S_(ASS|SSA)$/.test(c) ? 'ass' : /^S_TEXT\/WEBVTT$|^D_WEBVTT\//.test(c) ? 'vtt' : '';
+  const CODEC = { srt: 'SRT', ass: 'ASS', vtt: 'WebVTT' };
+  const tracks = raw.map((t, i) => {
+    const kind = kindOf(t.codec), lang = t.bcp || t.lang;
+    const codecLabel = kind ? CODEC[kind] : /PGS/.test(t.codec) ? 'PGS (gambar)' : /VOBSUB/.test(t.codec) ? 'VobSub (gambar)' : /DVB/.test(t.codec) ? 'DVB (gambar)' : (t.codec || 'tak dikenal') + (kind ? '' : ' (tak didukung)');
+    const o = { key: 'mkv:' + t.num, num: t.num, kind, lang, def: t.def, forced: t.forced, text: !!kind, cues: null };
+    Object.assign(o, embLabel({ name: t.name, lang, codecLabel, def: t.def, forced: t.forced }, i));
+    return o;
+  });
+  const wanted = tracks.filter(t => t.text);
+  const scan = async (prog, stop) => {
+    const by = new Map(wanted.map(t => [t.num, { t, cues: [] }]));
+    const L1 = new Set([0x1F43B675, 0x1C53BB6B, 0x1254C367, 0x1941A469, 0x1043A770, 0x114D9B74, 0x1549A966, 0x1654AE6B]);
+    const sec = x => x * scale / 1e9;
+    const block = async (x, y, dur, ctime) => {
+      if (y - x < 4 || y - x > 1048576) return;
+      const hb = await need(x, y - x); if (!hb) return;
+      let l = 1, m = 0x80; while (l <= 8 && !(hb[0] & m)) { l++; m >>= 1; }
+      let tn = hb[0] & (m - 1); for (let i = 1; i < l; i++) tn = tn * 256 + hb[i];
+      const rec = by.get(tn); if (!rec) return;
+      const rel = ((hb[l] << 8) | hb[l + 1]) << 16 >> 16, flags = hb[l + 2];
+      if (flags & 6) return;                    // lacing tidak dipakai trek subtitle
+      let txt = embUtf8(hb.subarray(l + 3)).replace(/\r/g, '');
+      if (rec.t.kind === 'ass') {
+        const f = txt.split(','); txt = f.slice(8).join(',');
+        if (/\{[^}]*\\p[1-9]/.test(txt)) return; // gambar vektor (bukan dialog)
+      }
+      txt = clean(txt); if (!txt) return;
+      const s = sec(ctime + rel), e = s + (dur > 0 ? sec(dur) : 3);
+      if (e > s) rec.cues.push({ s, e, t: txt });
+    };
+    let p = firstCl, lastP = 0;
+    while (firstCl >= 0 && p < segB) {
+      if (stop && stop()) throw embStop();
+      const b = await need(p, 16), h = b && hdr(b, 0); if (!h) break;
+      const a = p + h.hl;
+      if (h.id !== 0x1F43B675) { if (h.size < 0) break; p = a + h.size; continue; }
+      const ce = h.size < 0 ? segB : Math.min(segB, a + h.size);
+      let ctime = 0, q = a;
+      while (q < ce) {
+        const c = await need(q, 16), k = c && hdr(c, 0); if (!k) { q = ce; break; }
+        if (h.size < 0 && L1.has(k.id)) break;  // cluster tanpa ukuran berakhir di elemen tingkat atas berikutnya
+        if (k.size < 0) { q = ce; break; }
+        const x = q + k.hl, y = x + k.size;
+        if (k.id === 0xE7) { const v = await need(x, k.size); if (v) ctime = embUint(v, 0, v.length); }
+        else if (k.id === 0xA3) await block(x, y, 0, ctime);
+        else if (k.id === 0xA0) {
+          let bx = -1, by2 = -1, dur = 0;
+          for (let r = x; r < y;) {
+            const g = await need(r, 16), j = g && hdr(g, 0); if (!j || j.size < 0) break;
+            const gx = r + j.hl, gy = gx + j.size;
+            if (j.id === 0xA1) { bx = gx; by2 = gy; } else if (j.id === 0x9B) { const v = await need(gx, j.size); if (v) dur = embUint(v, 0, v.length); }
+            r = gy;
+          }
+          if (bx >= 0) await block(bx, by2, dur, ctime);
+        }
+        q = y;
+      }
+      p = q;
+      const now = Date.now(); if (prog && now - lastP > 250) { lastP = now; prog(Math.min(1, (p - firstCl) / Math.max(1, segB - firstCl))); }
+    }
+    for (const r of by.values()) r.t.cues = embDedupe(r.cues);
+    if (prog) prog(1);
+  };
+  let job = null;
+  wanted.forEach(t => { t.load = (prog, stop) => (job = job || scan(prog, stop).catch(e => { job = null; throw e; })); });
+  return { tracks };
+}
+
+/* ===== MP4 / MOV (tx3g = mov_text, wvtt = WebVTT) ===== */
+async function embMp4(blob, clean) {
+  const rd = async (a, b) => new Uint8Array(await blob.slice(a, b).arrayBuffer());
+  const u32 = (u, p) => ((u[p] << 24) >>> 0) + (u[p + 1] << 16) + (u[p + 2] << 8) + u[p + 3];
+  const u64 = (u, p) => u32(u, p) * 4294967296 + u32(u, p + 4);
+  const i32 = (u, p) => u32(u, p) | 0;
+  const u16 = (u, p) => (u[p] << 8) | u[p + 1];
+  const str = (u, p) => String.fromCharCode(u[p], u[p + 1], u[p + 2], u[p + 3]);
+  let moov = null;
+  for (let pos = 0, n = 0; pos + 8 <= blob.size && n < 4000; n++) {
+    const h = await rd(pos, pos + 16); if (h.length < 8) break;
+    let size = u32(h, 0), hl = 8; const type = str(h, 4);
+    if (!n && !/^(ftyp|moov|mdat|wide|free|skip|pnot)$/.test(type)) return null;
+    if (size === 1) { size = u64(h, 8); hl = 16; } else if (!size) size = blob.size - pos;
+    if (size < hl) break;
+    if (type === 'moov') { if (size > 64 * 1048576 || pos + size > blob.size) return null; moov = await rd(pos + hl, pos + size); break; }
+    pos += size;
+  }
+  if (!moov) return null;
+  const kids = (u, a, b) => {
+    const out = [];
+    while (a + 8 <= b) {
+      let size = u32(u, a), hl = 8; if (size === 1) { size = u64(u, a + 8); hl = 16; } else if (!size) size = b - a;
+      if (size < hl || a + size > b) break;
+      out.push({ t: str(u, a + 4), a: a + hl, b: a + size }); a += size;
+    }
+    return out;
+  };
+  const kid = (box, t) => box && kids(moov, box.a, box.b).find(x => x.t === t);
+  const root = { a: 0, b: moov.length };
+  if (kid(root, 'mvex')) return null;           // MP4 terpecah (fragmented): belum didukung
+  const mvhd = kid(root, 'mvhd');
+  const movieScale = mvhd ? u32(moov, mvhd.a + (moov[mvhd.a] === 1 ? 20 : 12)) : 0;
+  const tracks = [];
+  kids(moov, 0, moov.length).filter(x => x.t === 'trak').forEach((trak, ti) => {
+    const mdia = kid(trak, 'mdia'), hdlr = kid(mdia, 'hdlr'), mdhd = kid(mdia, 'mdhd'), stbl = kid(kid(mdia, 'minf'), 'stbl');
+    if (!hdlr || !mdhd || !stbl || !/^(sbtl|subt|text)$/.test(str(moov, hdlr.a + 8))) return;
+    const stsd = kid(stbl, 'stsd'), entry = stsd && kids(moov, stsd.a + 8, stsd.b)[0];
+    if (!entry || !/^(tx3g|wvtt)$/.test(entry.t)) return;
+    const scale = u32(moov, mdhd.a + (moov[mdhd.a] === 1 ? 20 : 12));
+    const lv = u16(moov, mdhd.a + (moov[mdhd.a] === 1 ? 28 : 20));
+    const lang = lv >= 0x400 ? String.fromCharCode(((lv >> 10) & 31) + 96, ((lv >> 5) & 31) + 96, (lv & 31) + 96) : '';
+    let name = embUtf8(moov.subarray(hdlr.a + 24, hdlr.b)).replace(/\0/g, '').replace(/^[\x00-\x1f]/, '').trim();
+    if (/handler|media|gpac|lavf|mp4box|l-smash|isom|^sub|^text/i.test(name)) name = '';
+    const tkhd = kid(trak, 'tkhd'), def = !!tkhd && (moov[tkhd.a + 3] & 1) === 1;
+    const t = { key: 'mp4:' + ti, lang, def, forced: false, text: true, cues: null };
+    Object.assign(t, embLabel({ name, lang, codecLabel: entry.t === 'wvtt' ? 'WebVTT' : 'Teks (mov_text)', def, forced: false }, tracks.length));
+    t.load = async (prog, stop) => {
+      const stts = kid(stbl, 'stts'), stsc = kid(stbl, 'stsc'), stsz = kid(stbl, 'stsz'), stco = kid(stbl, 'stco'), co64 = kid(stbl, 'co64');
+      if (!scale || !stts || !stsc || !stsz || !(stco || co64)) { t.cues = []; return; }
+      const fixed = u32(moov, stsz.a + 4), count = u32(moov, stsz.a + 8);
+      if (!count || count > 400000 || (!fixed && stsz.a + 12 + count * 4 > stsz.b)) { t.cues = []; return; }
+      const size = new Uint32Array(count), off = new Float64Array(count), time = new Float64Array(count + 1);
+      for (let i = 0; i < count; i++) size[i] = fixed || u32(moov, stsz.a + 12 + i * 4);
+      const co = stco || co64, chunks = u32(moov, co.a + 4), runs = u32(moov, stsc.a + 4);
+      let s = 0;
+      for (let r = 0; r < runs && s < count; r++) {
+        const q = stsc.a + 8 + r * 12, first = u32(moov, q), per = u32(moov, q + 4), next = r + 1 < runs ? u32(moov, q + 12) : chunks + 1;
+        for (let c = first; c < next && c <= chunks && s < count; c++) {
+          let o = stco ? u32(moov, co.a + 8 + (c - 1) * 4) : u64(moov, co.a + 8 + (c - 1) * 8);
+          for (let k = 0; k < per && s < count; k++, s++) { off[s] = o; o += size[s]; }
+        }
+      }
+      let shift = 0;                            // edit list: jeda awal & sampel pembuka yang dilewati
+      const elst = kid(kid(trak, 'edts'), 'elst');
+      if (elst && movieScale) {
+        const v1 = moov[elst.a] === 1, n = u32(moov, elst.a + 4), w = v1 ? 20 : 12; let delay = 0, skip = 0;
+        for (let i = 0; i < n; i++) {
+          const q = elst.a + 8 + i * w, dur = v1 ? u64(moov, q) : u32(moov, q), mt = v1 ? (i32(moov, q + 8) < 0 ? -1 : u64(moov, q + 8)) : i32(moov, q + 4);
+          if (mt === -1) delay += dur / movieScale; else { skip = mt / scale; break; }
+        }
+        shift = delay - skip;
+      }
+      let tt = 0; s = 0;
+      const tn = u32(moov, stts.a + 4);
+      for (let r = 0; r < tn && s < count; r++) { const c = u32(moov, stts.a + 8 + r * 8), d = u32(moov, stts.a + 12 + r * 8); for (let k = 0; k < c && s < count; k++, s++) { time[s] = shift + tt / scale; tt += d; } }
+      time[count] = shift + tt / scale;
+      const todo = [];                          // hanya sampel berisi teks (ukuran > 2 bila tx3g)
+      for (let i = 0; i < count; i++) if (size[i] > (entry.t === 'tx3g' ? 2 : 8) && size[i] < 65536 && off[i] + size[i] <= blob.size) todo.push(i);
+      const cues = [];
+      for (let n = 0; n < todo.length; n += 24) {
+        if (stop && stop()) throw embStop();
+        const part = todo.slice(n, n + 24), data = await Promise.all(part.map(i => rd(off[i], off[i] + size[i])));
+        part.forEach((i, m) => {
+          const u = data[m]; let txt = '';
+          if (entry.t === 'tx3g') {
+            const len = Math.min(u16(u, 0), u.length - 2), b = u.subarray(2, 2 + len);
+            txt = (b[0] === 0xFE && b[1] === 0xFF) ? new TextDecoder('utf-16be').decode(b.subarray(2)) : (b[0] === 0xFF && b[1] === 0xFE) ? new TextDecoder('utf-16le').decode(b.subarray(2)) : embUtf8(b);
+          } else {
+            const parts = [];
+            kids(u, 0, u.length).forEach(bx => { if (bx.t !== 'vttc') return; kids(u, bx.a, bx.b).forEach(y => { if (y.t === 'payl') parts.push(embUtf8(u.subarray(y.a, y.b))); }); });
+            txt = parts.join('\n');
+          }
+          txt = clean(txt.replace(/\r/g, '')); if (txt && time[i + 1] > time[i]) cues.push({ s: time[i], e: time[i + 1], t: txt });
+        });
+        if (prog) prog(Math.min(1, (n + 24) / todo.length));
+      }
+      t.cues = embDedupe(cues);
+    };
+    tracks.push(t);
+  });
+  return { tracks };
+}
+
+async function embOpen(blob, clean) {
+  const h = new Uint8Array(await blob.slice(0, 16).arrayBuffer());
+  if (h.length >= 8 && h[0] === 0x1A && h[1] === 0x45 && h[2] === 0xDF && h[3] === 0xA3) return embMkv(blob, clean);
+  if (h.length >= 8 && /^(ftyp|moov|mdat|wide|free|skip)$/.test(String.fromCharCode(h[4], h[5], h[6], h[7]))) return embMp4(blob, clean);
+  return null;
+}
+/*SUBTRAK-SELESAI*/
+/* ---------- Pilih subtitle bawaan video (daftar trek, pilih, ingat per video) ----------
+   Teks trek dibaca sekali (MKV: semua trek teks sekaligus, MP4: per trek) lalu disimpan di memori selama video terbuka.
+   subs.emb = { key, label } bila trek bawaan sedang tampil. Selama itu subSave() tidak menulis apa pun, supaya subtitle
+   buatan/muatan milik pengguna yang sudah tersimpan tidak tertimpa. */
+function trkBtn(on, main, sub, dis) {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'trk' + (on ? ' on' : '');
+  b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(!!on)); if (dis) b.disabled = true;
+  const ck = document.createElement('i'); ck.className = 'ck'; ck.setAttribute('aria-hidden', 'true');
+  const tx = document.createElement('span'), m = document.createElement('b'); m.textContent = main; tx.append(m);
+  if (sub) { const s = document.createElement('small'); s.textContent = sub; tx.append(s); }
+  b.append(ck, tx); return b;
+}
+const embSelKey = () => (!subs.on || !subs.cues.length) ? 'off' : subs.emb ? subs.emb.key : 'own';
+function embOwnCount() {
+  if (!subs.emb) return subs.cues.length;
+  const e = store.get('subc', {})[posKey()], p = partGet(subs.vkey);
+  return e && e.c ? e.c.length : p ? p.c.length : 0;
+}
+function embRows(box) {
+  if (!box) return;
+  const sel = embSelKey(), frag = document.createDocumentFragment();
+  const add = (key, main, sub, dis) => { const b = trkBtn(sel === key, main, sub, dis); b.dataset.k = key; frag.append(b); };
+  add('off', 'Mati', '');
+  emb.tracks.forEach(t => add(t.key, t.label, emb.busy === t.key ? 'Membaca subtitle… ' + Math.round(emb.prog * 100) + '%' : t.sub, !t.text));
+  const n = embOwnCount();
+  if (n) add('own', 'Subtitle dimuat / buatan sendiri', n + ' baris');
+  box.replaceChildren(frag);
+}
+function embPaint() {
+  const box = document.getElementById('subTrkBox');
+  if (box) {
+    box.hidden = !emb.tracks.length;
+    const n = document.getElementById('subTrkN'); if (n) n.textContent = emb.tracks.length ? String(emb.tracks.length) : '';
+    embRows(document.getElementById('subTrkList'));
+  }
+  if (ctx.open) ctxSync();
+}
+function embReset() {
+  emb.tok++; emb.tracks = []; emb.src = null; emb.busy = ''; emb.prog = 0; emb.ready = Promise.resolve(); subs.emb = null; embPaint();
+}
+function embSaveSel(k) {
+  if (!subs.vkey) return;
+  const m = store.get('embSel', {}); m[subs.vkey] = { k, at: Date.now() };
+  const ks = Object.keys(m).sort((a, b) => m[a].at - m[b].at); while (ks.length > 40) delete m[ks.shift()];
+  store.set('embSel', m);
+}
+/* Trek bawaan peramban (mis. Safari/HLS) dipakai hanya bila pembaca di atas tidak menemukan apa pun */
+function embNativeList() {
+  const out = [];
+  try {
+    [...video.textTracks].forEach((tr, i) => {
+      if (tr === nTrack || !/^(subtitles|captions|forced)$/.test(tr.kind)) return;
+      const ln = ISO_LANG[isoBase(tr.language)] || '';
+      out.push({ key: 'nat:' + i, label: tr.label || ln || ('Trek ' + (out.length + 1)), sub: 'dari peramban', lang: tr.language || '', def: tr.mode === 'showing', forced: tr.kind === 'forced', text: true, cues: null, volatile: true,
+        load: async () => {
+          tr.mode = 'hidden';
+          for (let k = 0; k < 30 && !(tr.cues && tr.cues.length); k++) await new Promise(r => setTimeout(r, 100));
+          const cues = []; for (const c of (tr.cues || [])) { const t = subClean(String(c.text || '').replace(/\r/g, '')); if (t && c.endTime > c.startTime) cues.push({ s: c.startTime, e: c.endTime, t }); }
+          out.forEach(o => { if (o.key === 'nat:' + i) o.cues = cues; });
+        } });
+    });
+  } catch {}
+  return out;
+}
+/* Trek bawaan yang dibaca & digambar sendiri oleh aplikasi: matikan tampilan bawaan peramban agar tidak dobel */
+function embSilenceNative() {
+  if (!emb.tracks.length || emb.tracks[0].volatile) return;
+  try { for (const tr of video.textTracks) { if (tr === nTrack) continue; if (tr.mode !== 'disabled') tr.mode = 'disabled'; } } catch {}
+}
+try { video.textTracks.addEventListener('addtrack', embSilenceNative); } catch {}
+function embDefault() {
+  const tx = emb.tracks.filter(t => t.text), id = t => ['ind', 'id'].includes(isoBase(t.lang));
+  return (tx.find(t => id(t) && !t.forced) || tx.find(t => t.def && !t.forced) || null);
+}
+async function embPick(key, o = {}) {
+  if (key === 'off') {
+    if (!subs.cues.length) { embPaint(); return; }
+    subs.on = false; subShown = '\0'; embSaveSel('off'); subPaint(); subRender(); return;
+  }
+  if (subs.job) { toast('Subtitle otomatis sedang dibuat. Batalkan dulu untuk memakai subtitle lain', true, 3400); embPaint(); return; }
+  if (key === 'own') {
+    subs.emb = null;
+    const pe = partGet(subs.vkey); if (pe) partApply(subs.vkey, pe); else subcApply();
+    if (!subs.cues.length) { toast('Tidak ada subtitle buatan atau muatan untuk video ini', true, 2600); subPaint(); return; }
+    subs.on = true; subShown = '\0'; embSaveSel('own'); subPaint(); subRender(); toast('Subtitle: dimuat / buatan sendiri', false, 1800); return;
+  }
+  const t = emb.tracks.find(x => x.key === key); if (!t || !t.text) return;
+  if (o.auto && (subs.cues.length || subs.part || subs.job)) return;
+  if (emb.busy) { toast('Masih membaca subtitle. Tunggu sebentar', false, 1800); return; }
+  const tok = emb.tok, stop = () => tok !== emb.tok;
+  if (!t.cues || t.volatile) {
+    emb.busy = key; emb.prog = 0; embPaint();
+    if (!o.quiet) toast('Membaca subtitle ' + t.label + '…', false, 2200);
+    try { await t.load(p => { emb.prog = p; if (!stop()) embPaint(); }, stop); }
+    catch (e) {
+      if (emb.busy === key) emb.busy = ''; if (stop() || (e && e.code === 'stop')) { embPaint(); return; }
+      embPaint(); reportError('SUB-BAWAAN', 'Subtitle bawaan tidak bisa dibaca dari berkas ini. Coba trek lain, atau muat file subtitle (.srt) secara manual.', { detail: (e && e.name || '') + ': ' + (e && e.message || e), toast: 'Subtitle bawaan gagal dibaca. Penjelasan ada di menu CC' }); return;
+    }
+    if (emb.busy === key) emb.busy = '';
+    if (stop()) return;
+  }
+  if (!t.cues || !t.cues.length) { embPaint(); toast('Trek "' + t.label + '" tidak berisi teks', true, 2600); return; }
+  if (subs.job) { embPaint(); return; }
+  subs.emb = { key, label: t.label };
+  subs.cues = t.cues.map(c => ({ s: c.s, e: c.e, t: c.t }));      // salinan: edit/terjemahan tidak merusak data asli
+  subs.on = true; subs.delay = 0; subs.detected = ISO_WHISPER[isoBase(t.lang)] || ''; subShown = '\0';
+  embSaveSel(key); errClear('SUB');
+  subPaint(); subRender(); subStat('Memakai subtitle bawaan video: ' + t.label + ' · ' + subs.cues.length + ' baris.');
+  if (!o.quiet) toast('Subtitle: ' + t.label + ' · ' + subs.cues.length + ' baris', false, 2200);
+}
+function embInit() {
+  const tok = ++emb.tok; emb.tracks = []; emb.src = null; emb.busy = ''; embPaint();
+  const run = async () => {
+    let tracks = [];
+    if (S.blob) { try { const r = await embOpen(S.blob, subClean); if (r) tracks = r.tracks; } catch {} }
+    if (tok !== emb.tok) return;
+    if (!tracks.length) tracks = embNativeList();
+    emb.tracks = tracks; embSilenceNative(); embPaint();
+    if (!tracks.length) return;
+    const sv = (store.get('embSel', {})[subs.vkey] || {}).k;
+    if (sv === 'off') { if (subs.cues.length) { subs.on = false; subShown = '\0'; subPaint(); subRender(); } return; }
+    if (sv === 'own' && subs.cues.length) return;
+    let want = null, auto = false;
+    if (sv && tracks.some(t => t.key === sv && t.text)) want = sv;
+    else if (emb.auto && !subs.cues.length && !subs.part && !subs.job && !subs.pending) { const d = embDefault(); if (d) { want = d.key; auto = true; } }
+    if (want) { await embPick(want, { auto }); return; }
+    if (!subs.cues.length && !subs.part && !subs.job && emb.hinted !== subs.vkey) {
+      emb.hinted = subs.vkey;
+      toast('Video ini punya ' + tracks.filter(t => t.text).length + ' subtitle bawaan. ' + (isTouch() ? 'Tekan lama di tengah layar' : 'Klik kanan di layar') + ' atau ketuk CC untuk memilih', false, 4600);
+    }
+  };
+  emb.ready = run().catch(() => {});
+  return emb.ready;
+}
+function ctxHintOnce() {
+  if (!isTouch() || store.get('ctxHint', false)) return;
+  store.set('ctxHint', true);
+  setTimeout(() => toast('Tip: tekan lama di tengah layar untuk membuka pengaturan cepat', false, 4400), 3600);
+}
 /* ---------- Pembaca audio MP4/MOV per bagian (agar video besar tidak disalin utuh ke memori) ----------
    Hanya daftar isi ("moov") dan potongan suara AAC yang dibaca lewat Blob.slice; tiap paket diberi kepala ADTS
    supaya bisa diurai decodeAudioData. Hasil null = bukan MP4/AAC yang didukung (pakai cara baca utuh). */
@@ -1962,8 +2492,9 @@ async function subAuto(resume) {
   /* Bebaskan memori model terjemahan sebelum Whisper dimuat (dua model sekaligus membuat iPad/ponsel kehabisan memori) */
   if (typeof trW !== 'undefined' && trW) { try { trW.terminate(); } catch {} trW = null; trBusy = false; trJob = null; }
   const k = subs.vkey;
+  const wasEmb = !!subs.emb; subs.emb = null;
   if (resume) {
-    subSave(); const e = partGet(k);
+    if (!wasEmb) subSave(); const e = partGet(k);
     if (!e) { subs.part = null; recRelease(); subPaint(); subStat('Data lanjutan tidak ditemukan. Ketuk "Otomatis" untuk mulai dari awal.'); return; }
     partApply(k, e);
   } else subs.part = { k, t: 0, n: 0 };                 // data sementara lama baru ditimpa setelah potongan pertama selesai
@@ -1981,7 +2512,7 @@ async function subAuto(resume) {
   const SR = 16000, BLOCK = 60 * SR, TOTAL = source.total;
   subs.prog = { p: 0, t0: 0, a0: 0, tot: TOTAL / SR, done: 0, blocks: 0 };
   if (!resume) subs.cues = [];
-  subs.on = true;
+  subs.on = true; embSaveSel('own');
   let saveWarn = '';
   const fail = (msg, w, detail, code) => { try { w && w.terminate(); } catch {} subs.job = null; source = null; jobMark(null); recRelease(); partBack(k); subPaint(); reportError(code || 'SUB-ASR', msg.replace(/\.?$/, '.') + again(), { detail: detail || msg, toast: 'Subtitle otomatis gagal. Penjelasan ada di menu CC' }); };
   const finish = () => { subs.job = null; source = null; jobMark(null); recRelease(); partFinish(); subPaint(); subRender(); subStat('Selesai · ' + subs.cues.length + ' baris' + (subs.detected ? ' · bahasa ' + langName(subs.detected) : '') + '. Tersimpan untuk video ini.'); toast('Subtitle otomatis selesai', false, 2200); };
@@ -2341,6 +2872,8 @@ el.subSzP.onclick = () => { subs.size = clamp(subs.size + 10, 60, 250); store.se
 el.subDlM.onclick = () => { subs.delay = Math.round((subs.delay - 0.5) * 10) / 10; subShown = '\0'; subPaint(); subRender(); };
 el.subDlP.onclick = () => { subs.delay = Math.round((subs.delay + 0.5) * 10) / 10; subShown = '\0'; subPaint(); subRender(); };
 bindSwitch(el.subAutoStart, () => subs.auto, v => { subs.auto = v; store.set('subAuto', v); });
+bindSwitch(document.getElementById('embAutoSw'), () => emb.auto, v => { emb.auto = v; store.set('embAuto', v); });
+document.getElementById('subTrkList').addEventListener('click', e => { const b = e.target.closest('.trk'); if (b && !b.disabled) embPick(b.dataset.k); });
 el.subExpSrt.onclick = () => subExport('srt'); el.subExpVtt.onclick = () => subExport('vtt');
 
 addEventListener('keydown', e => {
@@ -2370,7 +2903,7 @@ video.addEventListener('loadedmetadata', () => {
   el.player.classList.add('has-video'); el.player.classList.remove('waiting');
   setPS('play'); updateTime(); drawAmbient(); setThumbSize();
   video.playbackRate = S.rate;
-  subRestore();
+  subRestore(); embInit(); ctxHintOnce();
   if (locked) lockSet(false, true);
   mkLoad();
   const sp = posGet();
@@ -2472,7 +3005,7 @@ setInterval(() => {
 el.player.addEventListener('pointerdown', e => { S.lastPtr = e.pointerType || 'mouse'; });
 let clickT = 0, sideT = 0;
 el.player.addEventListener('click', e => {
-  if (e.target.closest('.controls,.bubble,.hud,.big-play,.empty,.prep,.plist,.pop,.lockov')) return;
+  if (e.target.closest('.controls,.bubble,.hud,.big-play,.empty,.prep,.plist,.pop,.lockov,.ctxm,.ctxbd')) return;
   if (!S.hasVideo || locked) return;
   if (performance.now() - gestEnd < 350) return;
   const now = performance.now();
@@ -2488,7 +3021,7 @@ el.player.addEventListener('click', e => {
   togglePlay().then(() => { flashPulse(); });
 });
 el.player.addEventListener('dblclick', e => {
-  if (e.target.closest('.controls,.bubble,.hud,.big-play,.empty,.prep,.plist')) return;
+  if (e.target.closest('.controls,.bubble,.hud,.big-play,.empty,.prep,.plist,.ctxm,.ctxbd')) return;
   if (S.lastPtr !== 'touch' && S.hasVideo) toggleFs();
 });
 
@@ -2544,7 +3077,7 @@ function gShow(kind, v) {
   el.gInd.classList.add('show'); clearTimeout(gHideT);
 }
 const gHide = () => { clearTimeout(gHideT); gHideT = setTimeout(() => el.gInd.classList.remove('show'), 900); };
-const GEST_SKIP = '.controls,.bubble,.hud,.big-play,.empty,.prep,.plist,.pop,.lockov';
+const GEST_SKIP = '.controls,.bubble,.hud,.big-play,.empty,.prep,.plist,.pop,.lockov,.ctxm,.ctxbd';
 el.player.addEventListener('pointerdown', e => {
   if (e.pointerType !== 'touch' || locked || !S.hasVideo || !el.player.classList.contains('fs')) return;
   if (gs.id !== -1 || e.target.closest(GEST_SKIP)) return;
@@ -2577,6 +3110,156 @@ const gEnd = e => {
   gs.id = -1; gs.on = false;
 };
 el.player.addEventListener('pointerup', gEnd); el.player.addEventListener('pointercancel', gEnd);
+
+/* ============================================================
+   MENU CEPAT: klik kanan (mouse) atau tekan lama di tengah layar (sentuh / pena)
+   Isi: kontrol dasar, pilihan subtitle (bawaan video, file, otomatis), ukuran & waktu subtitle, trek suara bila ada,
+   kecepatan, bingkai gambar, kecerahan, ulangi, PiP, penanda, lompat waktu, playlist, pengaturan lengkap.
+   ============================================================ */
+const cxM = document.getElementById('ctxM'), cxBd = document.getElementById('ctxBd');
+const cxq = id => document.getElementById(id);
+const CTX_SKIP = '.controls,.bubble,.hud,.empty,.prep,.plist,.pop,.lockov,.ctxm,.ctxbd';   // tombol putar besar di tengah ikut boleh ditekan lama
+el.player.addEventListener('click', e => { if (performance.now() - gestEnd < 350 && e.target.closest('.big-play')) { e.stopPropagation(); e.preventDefault(); } }, true);
+const CX_RATES = [0.5, 0.75, 1, 1.25, 1.5, 2], CX_HOLD = 520, CX_MOVE = 12;
+let fitMode = ['contain', 'cover', 'fill'].includes(store.get('fit', 'contain')) ? store.get('fit', 'contain') : 'contain';
+const fitApply = () => { video.style.objectFit = fitMode === 'contain' ? '' : fitMode; };
+fitApply();
+cxq('cxRates').replaceChildren(...CX_RATES.map(r => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.dataset.r = r; b.textContent = fmtRate(r); return b; }));
+
+function audList() { const out = []; try { const a = video.audioTracks; if (a && a.length > 1) for (let i = 0; i < a.length; i++) out.push(a[i]); } catch {} return out; }
+function audPick(i) {
+  try { const a = video.audioTracks; for (let k = 0; k < a.length; k++) a[k].enabled = k === i; } catch {}
+  ctxSync(); const t = audList()[i]; if (t) toast('Suara: ' + (t.label || ISO_LANG[isoBase(t.language)] || 'Trek ' + (i + 1)), false, 1800);
+}
+try { video.audioTracks.addEventListener('change', () => { if (ctx.open) ctxSync(); }); video.audioTracks.addEventListener('addtrack', () => { if (ctx.open) ctxSync(); }); } catch {}
+
+function ctxSync() {
+  if (!ctx.open) return;
+  const paused = video.paused || video.ended, fs = !!fsEl();
+  cxq('cxTitle').textContent = S.title || 'Pengaturan cepat';
+  cxq('cxPlayU').setAttribute('href', paused ? '#i-play' : '#i-pause'); cxq('cxPlayT').textContent = paused ? 'Putar' : 'Jeda';
+  cxq('cxFsU').setAttribute('href', fs ? '#i-fsx' : '#i-fs'); cxq('cxFsT').textContent = fs ? 'Keluar' : 'Layar penuh';
+  cxq('cxSubLbl').textContent = el.subLbl.textContent;
+  embRows(cxq('cxSubRows'));
+  cxq('cxSubAuto').textContent = subs.job ? 'Batalkan pembuatan' : 'Buat otomatis';
+  cxq('cxSzV').textContent = subs.size + '%'; cxq('cxDlV').textContent = el.subDlV.textContent;
+  const au = audList(), ab = cxq('cxAudBox'); ab.hidden = !au.length;
+  if (au.length) {
+    const frag = document.createDocumentFragment();
+    au.forEach((t, i) => { const ln = ISO_LANG[isoBase(t.language)] || '', label = t.label || ln || ('Suara ' + (i + 1)); const b = trkBtn(!!t.enabled, label, ln && ln !== label ? ln : '', false); b.dataset.i = i; frag.append(b); });
+    cxq('cxAudRows').replaceChildren(frag);
+  }
+  cxq('cxRateLbl').textContent = fmtRate(S.rate);
+  $$('#cxRates .chip').forEach(c => c.classList.toggle('on', Math.abs(+c.dataset.r - S.rate) < .001));
+  $$('#cxFit .chip').forEach(c => c.classList.toggle('on', c.dataset.fit === fitMode));
+  const br = cxq('cxBr'); if (document.activeElement !== br) br.value = bright;
+  cxq('cxBrV').textContent = Math.round(bright * 100) + '%';
+  cxq('cxLoop').setAttribute('aria-checked', String(!!cfg.loop));
+  cxq('cxPip').hidden = el.btnPip.hidden;
+  cxq('cxList').hidden = !PL.items.length;
+}
+function ctxPlace() {
+  const r = el.player.getBoundingClientRect(), W = r.width, H = r.height, pad = 10;
+  const w = cxM.offsetWidth, h = cxM.offsetHeight; let L, T;
+  if (ctx.touch || ctx.x == null) { L = (W - w) / 2; T = (H - h) / 2; }
+  else {
+    L = ctx.x - r.left + 4; T = ctx.y - r.top + 4;
+    if (L + w > W - pad) L = ctx.x - r.left - w - 4;
+    if (T + h > H - pad) T = ctx.y - r.top - h - 4;
+  }
+  L = clamp(L, pad, Math.max(pad, W - w - pad)); T = clamp(T, pad, Math.max(pad, H - h - pad));
+  cxM.style.left = Math.round(L) + 'px'; cxM.style.top = Math.round(T) + 'px';
+}
+function ctxOpen(x, y, touch) {
+  if (!S.hasVideo || locked) return;
+  mkOpen(false); goOpen(false); el.popSub.classList.remove('open'); el.popRate.classList.remove('open');
+  clearTimeout(sideT); clickT = 0;
+  ctx.x = x; ctx.y = y; ctx.touch = !!touch;
+  if (ctx.open) { ctxPlace(); return; }
+  ctx.open = true; cxBd.hidden = false; cxM.hidden = false; cxM.scrollTop = 0;
+  ctxSync(); ctxPlace(); hideControls();
+  try { cxM.focus({ preventScroll: true }); } catch {}
+}
+function ctxClose() {
+  if (!ctx.open) return;
+  ctx.open = false; cxM.hidden = true; cxBd.hidden = true; gestEnd = performance.now();
+}
+addEventListener('resize', () => { if (ctx.open) ctxPlace(); });
+document.addEventListener('fullscreenchange', () => { if (ctx.open) setTimeout(() => { ctxSync(); ctxPlace(); }, 120); });
+['play', 'pause', 'ratechange', 'ended'].forEach(ev => video.addEventListener(ev, () => { if (ctx.open) ctxSync(); }));
+
+/* Klik kanan (mouse). Pada layar sentuh, menu hanya dibuka dari tengah layar. */
+el.player.addEventListener('contextmenu', e => {
+  if (e.target.closest('.ctxm,.ctxbd')) { e.preventDefault(); return; }
+  if (!S.hasVideo || e.target.closest(CTX_SKIP)) return;
+  e.preventDefault();
+  if (locked) return;
+  const touch = S.lastPtr === 'touch' || S.lastPtr === 'pen';
+  if (touch) {
+    const r = el.player.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+    if (fx < .22 || fx > .78 || fy < .12 || fy > .88) return;
+  }
+  ctx.fired = true; ctxOpen(e.clientX, e.clientY, touch);
+  gestEnd = performance.now();
+});
+/* Tekan lama (sentuh / pena) di tengah layar */
+const ctxCancel = () => { clearTimeout(ctx.t); ctx.t = 0; ctx.id = -1; };
+el.player.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'mouse' || !e.isPrimary) return;
+  ctxCancel();
+  if (!S.hasVideo || locked || ctx.open || e.target.closest(CTX_SKIP)) return;
+  const r = el.player.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+  if (fx < .22 || fx > .78 || fy < .12 || fy > .88) return;
+  ctx.id = e.pointerId; ctx.sx = e.clientX; ctx.sy = e.clientY;
+  ctx.t = setTimeout(() => {
+    ctx.t = 0; if (ctx.id === -1) return;
+    ctx.fired = true; gestEnd = performance.now() + 800; ctxOpen(ctx.sx, ctx.sy, true);
+    if (navigator.vibrate) { try { navigator.vibrate(12); } catch {} }
+  }, CX_HOLD);
+});
+el.player.addEventListener('pointermove', e => { if (ctx.t && e.pointerId === ctx.id && Math.hypot(e.clientX - ctx.sx, e.clientY - ctx.sy) > CX_MOVE) ctxCancel(); });
+const ctxUp = e => { if (e.pointerId !== ctx.id && e.type !== 'pointercancel') return; if (ctx.fired) gestEnd = performance.now(); ctx.fired = false; ctxCancel(); };
+el.player.addEventListener('pointerup', ctxUp); el.player.addEventListener('pointercancel', ctxUp);
+
+/* Klik di dalam menu */
+cxBd.addEventListener('click', e => { e.stopPropagation(); if (performance.now() - gestEnd < 400) return; ctxClose(); });   // abaikan ketukan susulan dari tekan lama yang baru dilepas
+cxBd.addEventListener('contextmenu', e => { e.preventDefault(); e.stopPropagation(); ctxClose(); });
+cxM.addEventListener('click', e => {
+  e.stopPropagation();
+  if (performance.now() - gestEnd < 400) return;       // ketukan susulan saat jari baru dilepas dari tekan lama: abaikan
+  const b = e.target.closest('button'); if (!b || !cxM.contains(b) || b.disabled) return;
+  if (b.classList.contains('trk')) {
+    if (b.parentElement.id === 'cxSubRows') { embPick(b.dataset.k); ctxClose(); } else audPick(+b.dataset.i);
+    return;
+  }
+  if (b.dataset.r) { setRate(+b.dataset.r, false); ctxSync(); return; }
+  if (b.dataset.fit) { fitMode = b.dataset.fit; fitApply(); store.set('fit', fitMode); ctxSync(); return; }
+  switch (b.id) {
+    case 'cxClose': ctxClose(); break;
+    case 'cxPlay': ctxClose(); togglePlay().then(flashPulse); break;
+    case 'cxBack': ctxClose(); skip(-10); break;
+    case 'cxFwd': ctxClose(); skip(10); break;
+    case 'cxFs': ctxClose(); toggleFs(); break;
+    case 'cxLock': ctxClose(); lockSet(true); break;
+    case 'cxSubFile': ctxClose(); el.subFile.click(); break;
+    case 'cxSubAuto': ctxClose(); subAuto(); break;
+    case 'cxSzM': el.subSzM.onclick(); break;
+    case 'cxSzP': el.subSzP.onclick(); break;
+    case 'cxDlM': el.subDlM.onclick(); break;
+    case 'cxDlP': el.subDlP.onclick(); break;
+    case 'cxBrReset': setBright(1, true); ctxSync(); break;
+    case 'cxLoop': el.btnLoop.click(); ctxSync(); break;
+    case 'cxPip': ctxClose(); el.btnPip.click(); break;
+    case 'cxMark': ctxClose(); showControls(); mkOpen(true); break;
+    case 'cxGo': ctxClose(); goOpen(); break;
+    case 'cxList': ctxClose(); plToggle(); break;
+    case 'cxSet': ctxClose(); openModal(el.mSet); break;
+  }
+});
+cxq('cxBr').addEventListener('input', e => { setBright(+e.target.value, false); cxq('cxBrV').textContent = Math.round(bright * 100) + '%'; });
+cxq('cxBr').addEventListener('change', () => setBright(bright, true));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && ctx.open) { e.preventDefault(); e.stopImmediatePropagation(); ctxClose(); } }, true);
+
 
 /* ---------- Penanda waktu ---------- */
 const MK_MAX = 50, MK_VIDS = 200;

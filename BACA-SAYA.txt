@@ -19,3 +19,17 @@ FITUR v31 (khusus layar sentuh/iPad):
 - Saat subtitle otomatis dibuat: lencana kinerja (perkiraan panas dari penurunan kecepatan), baterai bila peramban mendukung, dan tombol "Jeda, lanjutkan nanti".
 
 LEWATI OTOMATIS (v32): buka menu penanda (ikon bendera) > "Lewati otomatis". Ketuk "Mulai lewati" di awal bagian, putar atau geser ke akhir bagian, ketuk lagi. Saat video diputar dan sampai di bagian itu, pemutar langsung melompat ke akhirnya. Bagian bisa dimatikan sementara (Aktif/Mati) atau dihapus. Pintasan: Y. Disimpan per video.
+
+SUBTITLE BAWAAN VIDEO (v35):
+- Subtitle yang tertanam di dalam video (softcoded) dibaca otomatis dari MKV, WebM, dan MP4/MOV (SRT, ASS/SSA, WebVTT, mov_text). Daftar trek tampil di menu CC bagian "Subtitle bawaan video", lengkap dengan bahasa dan penanda Bawaan/Paksa. Ketuk satu trek untuk menampilkannya, atau "Mati" untuk menyembunyikan.
+- Saat video dibuka, trek berbahasa Indonesia dipilih otomatis; bila tidak ada, trek yang ditandai bawaan. Bisa dimatikan lewat saklar "Pilih otomatis saat video dibuka". Pilihan diingat per video.
+- Pertama kali memilih trek, teks dibaca dari berkas (video besar butuh beberapa detik, ada persennya). Setelah itu pindah trek langsung. Video tidak dimuat utuh ke memori.
+- Subtitle berbentuk gambar (PGS, VobSub, DVB) dicantumkan tetapi tidak bisa ditampilkan. Untuk itu, ubah ke SRT dengan alat lain atau muat file subtitle.
+- Trek bawaan yang tampil tetap bisa diedit, diterjemahkan, dan disimpan ke SRT/VTT ("Simpan SRT"). Subtitle buatan sendiri yang sudah tersimpan tidak tertimpa; kembali ke sana lewat baris "Subtitle dimuat / buatan sendiri".
+- Subtitle otomatis (Whisper) tidak dimulai sendiri bila video sudah punya subtitle bawaan.
+
+MENU PENGATURAN CEPAT (v35):
+- Mouse: klik kanan di layar pemutar. Layar sentuh / iPad: tekan lama (±0,5 detik) di tengah layar. Tombol putar besar di tengah ikut bisa ditekan lama.
+- Isi: putar/jeda, mundur/maju 10 dtk, layar penuh, kunci layar; pilihan subtitle (bawaan, file, otomatis) beserta ukuran dan waktu; pilihan trek suara bila peramban mendukung (Safari); kecepatan; bingkai gambar (Muat/Penuhi/Regang); kecerahan; ulangi; gambar dalam gambar; penanda waktu; lompat ke waktu; playlist; pengaturan lengkap.
+- Tutup dengan Esc, ketuk di luar menu, atau tombol X. Menu juga tampil di layar penuh.
+- Ganti VERSION di sw.js sudah dinaikkan ke bioskop-v42; unggah seluruh isi folder lagi.
