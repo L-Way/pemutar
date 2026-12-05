@@ -418,14 +418,14 @@ kbd{font:600 11.5px var(--font);padding:1px 7px;border-radius:6px;background:rgb
 
 /* Subtitle */
 .subs{position:absolute;left:50%;transform:translateX(-50%);bottom:7%;width:min(88%,1000px);text-align:center;z-index:9;pointer-events:none;
-  font-family:"Helvetica Neue",Helvetica,Arial,"Segoe UI",Roboto,"Noto Sans","Hiragino Sans","Yu Gothic UI","Meiryo","Noto Sans JP",sans-serif;line-break:strict;font-weight:500;letter-spacing:.012em;line-height:1.32;text-wrap:balance;
+  font-family:"Helvetica Neue",Helvetica,Arial,"Segoe UI",Roboto,"Noto Sans","Hiragino Sans","Yu Gothic UI","Meiryo","Noto Sans JP",sans-serif;line-break:strict;font-weight:var(--subw,800);letter-spacing:.012em;line-height:1.32;text-wrap:balance;
   font-size:calc(clamp(17px,3vw,38px)*var(--subz,1));color:#fff;-webkit-font-smoothing:antialiased;
-  text-shadow:-.045em -.045em 0 #000,.045em -.045em 0 #000,-.045em .045em 0 #000,.045em .045em 0 #000,0 .02em .22em rgba(0,0,0,.95),0 .08em .5em rgba(0,0,0,.65);
+  text-shadow:-.055em -.055em 0 #000,.055em -.055em 0 #000,-.055em .055em 0 #000,.055em .055em 0 #000,0 .02em .22em rgba(0,0,0,.95),0 .08em .5em rgba(0,0,0,.65);
   transition:bottom .3s var(--ease)}
 .subs span{display:table;margin:.04em auto;animation:subIn .22s ease-out both}
 @keyframes subIn{from{opacity:0;transform:translateY(.25em)}to{opacity:1;transform:none}}
 .subs[data-st="kuning"]{color:#ffe36a}
-.subs[data-st="kotak"]{text-shadow:none;font-weight:600}
+.subs[data-st="kotak"]{text-shadow:none}
 .subs[data-st="kotak"] span{background:rgba(8,9,14,.78);padding:.08em .55em .12em;border-radius:.22em;margin:.1em auto;box-shadow:0 .1em .6em rgba(0,0,0,.5)}
 @media (prefers-reduced-motion:reduce){.subs span{animation:none}}
 .subs[hidden]{display:none}
@@ -484,7 +484,7 @@ kbd{font:600 11.5px var(--font);padding:1px 7px;border-radius:6px;background:rgb
 .foot.stack{flex-direction:column;align-items:stretch}
 .foot.stack .btn{justify-content:center;min-height:44px;height:auto;padding:8px 14px;flex:none;text-align:center}
 #popSub{max-height:min(74vh,560px);overflow:auto;overscroll-behavior:contain;z-index:20}
-.subs span.o{font-size:.72em;opacity:.82;font-weight:400;margin-top:.12em}
+.subs span.o{font-size:.72em;opacity:.85;font-weight:600;margin-top:.12em}
  .jobp{display:grid;gap:8px;margin-top:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
 .jobp[hidden]{display:none}
 .jobt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px}.jobt b{font-size:18px;font-variant-numeric:tabular-nums}.jobt span{color:var(--muted);font-size:12px;text-align:right}
@@ -701,6 +701,7 @@ kbd{font:600 11.5px var(--font);padding:1px 7px;border-radius:6px;background:rgb
             <div class="trklist" id="cxSubRows" role="radiogroup" aria-label="Pilih subtitle"></div>
             <div class="cx-g"><button type="button" class="chip" id="cxSubFile">Muat file…</button><button type="button" class="chip" id="cxSubAuto">Buat otomatis</button></div>
             <div class="fine"><span class="sl">Ukuran</span><button type="button" id="cxSzM" aria-label="Perkecil subtitle">−</button><b id="cxSzV">100%</b><button type="button" id="cxSzP" aria-label="Perbesar subtitle">+</button></div>
+            <div class="fine"><span class="sl">Tebal</span><button type="button" id="cxWtM" aria-label="Kurangi ketebalan subtitle">−</button><b id="cxWtV">Sangat tebal</b><button type="button" id="cxWtP" aria-label="Tambah ketebalan subtitle">+</button></div>
             <div class="fine"><span class="sl">Waktu</span><button type="button" id="cxDlM" aria-label="Subtitle lebih cepat">−</button><b id="cxDlV">0,0 dtk</b><button type="button" id="cxDlP" aria-label="Subtitle lebih lambat">+</button></div>
           </div>
           <div class="cx-s" id="cxAudBox" hidden>
@@ -784,6 +785,7 @@ kbd{font:600 11.5px var(--font);padding:1px 7px;border-radius:6px;background:rgb
               <button type="button" class="chip" id="subResumeX">Jangan lanjutkan</button>
             </div>
             <div class="fine"><span class="sl">Ukuran</span><button type="button" id="subSzM" aria-label="Perkecil">−</button><b id="subSzV">100%</b><button type="button" id="subSzP" aria-label="Perbesar">+</button></div>
+            <div class="fine"><span class="sl">Tebal</span><button type="button" id="subWtM" aria-label="Kurangi ketebalan">−</button><b id="subWtV">Sangat tebal</b><button type="button" id="subWtP" aria-label="Tambah ketebalan">+</button></div>
             <div class="fine"><span class="sl">Waktu</span><button type="button" id="subDlM" aria-label="Lebih cepat">−</button><b id="subDlV">0,0 dtk</b><button type="button" id="subDlP" aria-label="Lebih lambat">+</button></div>
             <div class="subgrid" id="subShow" style="margin-top:12px"><button type="button" class="chip" data-sh="id">Indonesia</button><button type="button" class="chip" data-sh="both">Dua bahasa</button><button type="button" class="chip" data-sh="orig">Asli</button></div>
             <small class="substat" id="subTrStat" style="margin-top:6px"></small>
@@ -1262,6 +1264,8 @@ const subs = { prog: null, modelAuto: !MODEL_SAVED, cues: [], on: true, size: st
   style: store.get('subStyle', 'bioskop'), model: MODEL_SAVED || MODEL_DEFAULT, lang: 'auto', auto: store.get('subAuto', false), detected: '', want: false, show: ['id', 'both', 'orig'].includes(store.get('subShow', 'id')) ? store.get('subShow', 'id') : 'id' };
 ['popSub','jobPerf','jobBat','subProgPause','btnSub','subs','subFile','subLbl','subOpen','subAutoB','subOnB','subSzM','subSzV','subSzP','subDlM','subDlV','subDlP','subModels','subAutoStart','subTrStat','mSubEd','edN','edList','edDone','edAdd','edNow','edHint','subEdit','subExpSrt','subExpVtt','subExpHint','subStat','subErr','subErrT','subErrM','subErrC','subErrX','subResume','subResumeT','subResumeB','subResumeX','subProg','subProgP','subProgE','subProgBar','subProgX','subProgN','subDevNote'].forEach(id => el[id] = document.getElementById(id));
 subs.emb = null;
+subs.weight = clamp(+store.get('subWeight', 800) || 800, 400, 900);
+const SUBW = { 400: 'Normal', 500: 'Sedang', 600: 'Agak tebal', 700: 'Tebal', 800: 'Sangat tebal', 900: 'Maksimal' };
 const emb = { tracks: [], src: null, busy: '', prog: 0, tok: 0, ready: Promise.resolve(), auto: store.get('embAuto', true), hinted: '' };
 const ctx = { open: false, t: 0, id: -1, sx: 0, sy: 0, x: null, y: null, touch: false, fired: false };
 const tcode = t => { const m = /^(?:(\d+):)?(\d+):(\d+)(?:[.,](\d+))?$/.exec((t || '').trim()); return m ? (+(m[1] || 0)) * 3600 + (+m[2]) * 60 + (+m[3]) + (m[4] ? +('0.' + m[4]) : 0) : NaN; };
@@ -1325,7 +1329,7 @@ function subPaint() {
   if (!subs.job) subs.prog = null;
   jobPaint();
   el.subSzV.textContent = subs.size + '%'; el.subDlV.textContent = subs.delay.toFixed(1).replace('.', ',') + ' dtk';
-  el.player.style.setProperty('--subz', subs.size / 100); el.subs.dataset.st = subs.style;
+  el.player.style.setProperty('--subz', subs.size / 100); el.player.style.setProperty('--subw', subs.weight); document.getElementById('subWtV').textContent = SUBW[subs.weight]; el.subs.dataset.st = subs.style;
   $$('#subStyles .chip').forEach(b => b.classList.toggle('on', b.dataset.st === subs.style));
   $$('#subShow .chip').forEach(b => b.classList.toggle('on', b.dataset.sh === subs.show));
   subExpPaint();
@@ -2868,6 +2872,8 @@ el.subResumeX.onclick = () => {
 };
 el.subOnB.onclick = () => { subs.on = !subs.on; subShown = '\0'; subPaint(); subRender(); };
 el.subSzM.onclick = () => { subs.size = clamp(subs.size - 10, 60, 250); store.set('subSize', subs.size); subPaint(); };
+function subWeightStep(d) { subs.weight = clamp(subs.weight + d, 400, 900); store.set('subWeight', subs.weight); subPaint(); subSample(); }
+document.getElementById('subWtM').onclick = () => subWeightStep(-100); document.getElementById('subWtP').onclick = () => subWeightStep(100);
 el.subSzP.onclick = () => { subs.size = clamp(subs.size + 10, 60, 250); store.set('subSize', subs.size); subPaint(); };
 el.subDlM.onclick = () => { subs.delay = Math.round((subs.delay - 0.5) * 10) / 10; subShown = '\0'; subPaint(); subRender(); };
 el.subDlP.onclick = () => { subs.delay = Math.round((subs.delay + 0.5) * 10) / 10; subShown = '\0'; subPaint(); subRender(); };
@@ -3142,7 +3148,7 @@ function ctxSync() {
   cxq('cxSubLbl').textContent = el.subLbl.textContent;
   embRows(cxq('cxSubRows'));
   cxq('cxSubAuto').textContent = subs.job ? 'Batalkan pembuatan' : 'Buat otomatis';
-  cxq('cxSzV').textContent = subs.size + '%'; cxq('cxDlV').textContent = el.subDlV.textContent;
+  cxq('cxSzV').textContent = subs.size + '%'; cxq('cxWtV').textContent = SUBW[subs.weight]; cxq('cxDlV').textContent = el.subDlV.textContent;
   const au = audList(), ab = cxq('cxAudBox'); ab.hidden = !au.length;
   if (au.length) {
     const frag = document.createDocumentFragment();
@@ -3245,6 +3251,8 @@ cxM.addEventListener('click', e => {
     case 'cxSubAuto': ctxClose(); subAuto(); break;
     case 'cxSzM': el.subSzM.onclick(); break;
     case 'cxSzP': el.subSzP.onclick(); break;
+    case 'cxWtM': subWeightStep(-100); break;
+    case 'cxWtP': subWeightStep(100); break;
     case 'cxDlM': el.subDlM.onclick(); break;
     case 'cxDlP': el.subDlP.onclick(); break;
     case 'cxBrReset': setBright(1, true); ctxSync(); break;
