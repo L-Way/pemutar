@@ -1,5 +1,5 @@
 /* Pemutar Video — service worker: cache-first untuk aplikasi, jaringan untuk sisanya */
-const VERSION = 'cermin-v14';
+const VERSION = 'cermin-v19';
 const CORE = [
   './', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png',

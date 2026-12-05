@@ -1,9 +1,23 @@
 /* Pemutar Video — pekerja subtitle (Whisper di perangkat): unduh model & kenali suara */
-/* Pustaka dimuat dari CDN (jsDelivr "+esm" otomatis menyertakan onnxruntime yang cocok).
-   Pertama kali butuh internet; file pustaka lalu disimpan oleh service worker (sw.js) untuk offline. */
-const LIB = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/+esm';
-let pipeline, env;
-const libReady = import(LIB).then(m => { pipeline = m.pipeline; env = m.env; env.allowLocalModels = false; });
+/* Pustaka: coba berkas lokal vendor/ dulu (mandiri & offline penuh). Bila belum ada/rusak, otomatis pakai jsDelivr (+esm).
+   Berkas lokal dibuat dengan "node build-vendor.mjs" (lihat PANDUAN-BUILD-VENDOR.md). */
+const LOCAL = './vendor/transformers.web.min.js';
+const CDN = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/+esm';
+let pipeline, env, libSrc = '';
+const libReady = (async () => {
+  let m, why = '';
+  try { m = await import(LOCAL); libSrc = 'lokal'; }
+  catch (e) {
+    why = (e && e.message) || String(e);
+    try { m = await import(CDN); libSrc = 'cdn'; }
+    catch (x) { throw new Error('lokal: ' + why + ' | jsDelivr: ' + ((x && x.message) || x)); }
+  }
+  pipeline = m.pipeline; env = m.env; env.allowLocalModels = false;
+  if (libSrc === 'lokal') env.backends.onnx.wasm.wasmPaths = {
+    mjs: new URL('./vendor/ort-wasm-simd-threaded.mjs', import.meta.url).href,
+    wasm: new URL('./vendor/ort-wasm-simd-threaded.wasm', import.meta.url).href
+  };
+})();
 libReady.catch(() => {});
 let asr = null, cur = '', tr = null, trCur = '';
 async function load(model) {
@@ -26,7 +40,7 @@ const guess = tx => { const c = (tx.match(/[\u0400-\u04FF]/g) || []).length, l =
 onmessage = async e => {
   const d = e.data, SR = 16000, SEG = 30 * SR;
   try {
-    try { await libReady; } catch (x) { throw new Error('Pustaka subtitle gagal dimuat dari jsDelivr: ' + ((x && x.message) || x)); }
+    try { await libReady; } catch (x) { throw new Error('Pustaka subtitle gagal dimuat (' + ((x && x.message) || x) + ')'); }
     if (d.cmd === 'download') { if (d.kind === 'tr') await loadTr(d.model); else await load(d.model); postMessage({ t: 'dldone' }); return; }
     if (d.cmd === 'translate') {
       await loadTr(d.model);
@@ -34,7 +48,7 @@ onmessage = async e => {
       postMessage({ t: 'tpart', id: d.id, out: (Array.isArray(out) ? out : [out]).map(o => o.translation_text) });
       return;
     }
-    await load(d.model); postMessage({ t: 'ready' });
+    await load(d.model); postMessage({ t: 'ready', lib: libSrc });
     const audio = d.audio; let lang = d.lang;
     for (let i = 0; i < audio.length; i += SEG) {
       const seg = audio.subarray(i, Math.min(audio.length, i + SEG));

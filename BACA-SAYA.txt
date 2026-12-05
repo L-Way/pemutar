@@ -6,3 +6,5 @@ Saat ada versi baru, ubah VERSION di sw.js (mis. cermin-v12) agar pengguna dapat
 
 SUBTITLE OTOMATIS (offline): tombol CC > Otomatis. Pertama kali butuh internet untuk mengunduh model (±40 MB / ±80 MB), lalu tersimpan di peramban dan bisa dipakai offline. Folder vendor/ dan sub-worker.js harus ikut diunggah.
 TERJEMAHAN INDONESIA (offline): model NLLB ±900 MB diunduh sekali dari menu CC (lisensi model CC-BY-NC, untuk pemakaian non-komersial).
+
+PUSTAKA SUBTITLE (vendor/): aplikasi mencoba berkas lokal vendor/transformers.web.min.js lebih dulu; bila belum ada atau rusak, otomatis memakai jsDelivr (butuh internet saat pertama kali). Untuk membuat berkas lokal (sekali saja, di komputer/Codespaces dengan Node.js 18+ dan internet): jalankan  node build-vendor.mjs  lalu unggah folder vendor/ yang baru ke hosting. Jangan hapus folder vendor/ di hosting bila sudah dibuat.

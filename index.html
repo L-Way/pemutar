@@ -397,6 +397,9 @@ kbd{font:600 11.5px var(--font);padding:1px 7px;border-radius:6px;background:rgb
 .mdl .mb{grid-row:1/3;grid-column:2;height:32px;padding:0 12px;border-radius:9px;font-weight:700;font-size:12px;background:linear-gradient(135deg,var(--a1),var(--a2));color:#0a0b10;white-space:nowrap}
 .mdl.ok .mb{background:rgba(126,226,168,.14);color:#7ee2a8}
 .mdl.dl .mb{background:rgba(255,255,255,.14);color:#fff}
+.mdl .rm{grid-column:1/3;justify-self:start;margin-top:7px;height:26px;padding:0 10px;border-radius:8px;font-size:11px;font-weight:600;background:rgba(255,107,107,.12);color:#ff9a9a}
+.mdl:not(.ok) .rm{display:none}
+.mdl .rm.sure{background:#ff6b6b;color:#1a0a0a}
 .mdl .bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,var(--a1),var(--a2));transition:width .3s}
 #popSub{max-height:min(74vh,560px);overflow:auto}
 .subs span.o{font-size:.72em;opacity:.82;font-weight:400;margin-top:.12em}
@@ -1014,25 +1017,40 @@ async function subAuto() {
     for (let c = 0; c < buf.numberOfChannels; c++) { const d = buf.getChannelData(c); for (let i = 0; i < d.length; i++) audio[i] += d[i] / buf.numberOfChannels; }
   } catch { if (tok === subs.tok) { subs.job = null; jobMark(null); subPaint(); subStat('Audio video tidak bisa dibaca (format/tautan tidak didukung, atau file terlalu besar).'); toast('Gagal membaca audio video', true, 2800); } return; }
   if (tok !== subs.tok) return;
-  const w = new Worker('sub-worker.js', { type: 'module' }); subs.job = w; subs.cues = []; subs.on = true;
-  w.onmessage = ev => {
-    const d = ev.data; if (tok !== subs.tok) return;
-    if (d.t === 'lang') { subs.detected = d.lang; subStat('Bahasa terdeteksi: ' + langName(d.lang)); subPaint(); }
-    else if (d.t === 'dl') subStat('Mengunduh model ' + d.p + '%…');
-    else if (d.t === 'ready') { subStat('Mengenali suara… 0%'); jobMark({ m: subs.model, st: 'asr', p: 0 }); }
-    else if (d.t === 'part') {
-      for (const c of d.chunks) { const tx = subTidy(c.text); if (!tx) continue; const a = d.off + (c.timestamp[0] || 0); let b = c.timestamp[1] != null ? d.off + c.timestamp[1] : Math.min(d.off + d.len, a + 3); if (b <= a) b = a + 2; subs.cues.push({ s: a, e: b, t: tx }); }
-      subStat('Mengenali suara… ' + Math.round(d.prog * 100) + '%'); jobMark({ m: subs.model, st: 'asr', p: Math.round(d.prog * 100) }); subPaint(); subRender();
-    } else if (d.t === 'done') { w.terminate(); subs.job = null; jobMark(null); subSave(); subPaint(); subStat('Selesai · ' + subs.cues.length + ' baris' + (subs.detected ? ' · bahasa ' + langName(subs.detected) : '') + '. Tersimpan untuk video ini.'); toast('Subtitle otomatis selesai', false, 2200); }
-    else if (d.t === 'err') {
-      w.terminate(); subs.job = null; jobMark(null); subPaint();
-      subStat(!navigator.onLine || /fetch|network|load failed|Failed to/i.test(d.m) ? 'Model belum ada di perangkat. Hubungkan internet sekali untuk mengunduhnya, setelah itu bisa offline.' : 'Gagal: ' + d.m);
-      toast('Subtitle otomatis gagal', true, 2800);
-    }
+  /* Proses per potongan ±2 menit. Setiap potongan memakai worker baru (lalu dimatikan) agar memori
+     tidak menumpuk — penyebab halaman dimuat ulang di iPad/ponsel pada video yang panjang. */
+  const SR = 16000, BLOCK = 120 * SR, TOTAL = audio.length;
+  subs.cues = []; subs.on = true;
+  const fail = (msg, w) => { try { w && w.terminate(); } catch {} subs.job = null; audio = null; jobMark(null); subPaint(); subStat(msg); toast('Subtitle otomatis gagal', true, 2800); };
+  const runBlock = start => {
+    if (tok !== subs.tok) return;
+    const end = TOTAL - (start + BLOCK) < 5 * SR ? TOTAL : start + BLOCK;
+    const base = start / SR, span = (end - start) / TOTAL, from = start / TOTAL;
+    const lang = subs.lang === 'auto' && subs.detected ? subs.detected : subs.lang;
+    const chunk = audio.slice(start, end);
+    const w = new Worker('sub-worker.js', { type: 'module' }); subs.job = w;
+    const pct = prog => Math.min(100, Math.round((from + span * prog) * 100));
+    w.onmessage = ev => {
+      const d = ev.data; if (tok !== subs.tok) return;
+      if (d.t === 'lang') { subs.detected = d.lang; subStat('Bahasa terdeteksi: ' + langName(d.lang)); subPaint(); }
+      else if (d.t === 'dl') subStat('Mengunduh model ' + d.p + '%…');
+      else if (d.t === 'ready') { subStat('Mengenali suara… ' + pct(0) + '%' + (d.lib ? ' · pustaka ' + (d.lib === 'lokal' ? 'lokal' : 'CDN') : '')); jobMark({ m: subs.model, st: 'asr', p: pct(0) }); }
+      else if (d.t === 'part') {
+        const off = base + d.off;
+        for (const c of d.chunks) { const tx = subTidy(c.text); if (!tx) continue; const a = off + (c.timestamp[0] || 0); let b = c.timestamp[1] != null ? off + c.timestamp[1] : Math.min(off + d.len, a + 3); if (b <= a) b = a + 2; subs.cues.push({ s: a, e: b, t: tx }); }
+        subStat('Mengenali suara… ' + pct(d.prog) + '%'); jobMark({ m: subs.model, st: 'asr', p: pct(d.prog) }); subPaint(); subRender();
+      } else if (d.t === 'done') {
+        w.terminate();
+        if (end < TOTAL) { subSave(); runBlock(end); return; }
+        subs.job = null; audio = null; jobMark(null); subSave(); subPaint(); subStat('Selesai · ' + subs.cues.length + ' baris' + (subs.detected ? ' · bahasa ' + langName(subs.detected) : '') + '. Tersimpan untuk video ini.'); toast('Subtitle otomatis selesai', false, 2200);
+      }
+      else if (d.t === 'err') fail(!navigator.onLine || /fetch|network|load failed|Failed to/i.test(d.m) ? 'Model belum ada di perangkat. Hubungkan internet sekali untuk mengunduhnya, setelah itu bisa offline.' : 'Gagal: ' + d.m, w);
+    };
+    w.onerror = () => { if (tok !== subs.tok) return; fail('Pembuat subtitle tidak bisa dimulai di peramban ini.', w); };
+    w.postMessage({ model: subs.model, lang, audio: chunk }, [chunk.buffer]);
   };
-  w.onerror = () => { if (tok !== subs.tok) return; w.terminate(); subs.job = null; jobMark(null); subPaint(); subStat('Pembuat subtitle tidak bisa dimulai di peramban ini.'); };
-  w.postMessage({ model: subs.model, lang: subs.lang, audio }, [audio.buffer]);
   subPaint(); subStat('Menyiapkan model…');
+  runBlock(0);
 }
 /* ---------- Pusat unduhan model (agar subtitle otomatis bisa offline) ---------- */
 const LANGS = { english: 'Inggris', russian: 'Rusia', indonesian: 'Indonesia', german: 'Jerman', french: 'Prancis', spanish: 'Spanyol', arabic: 'Arab', japanese: 'Jepang', korean: 'Korea', chinese: 'Mandarin', malay: 'Melayu', turkish: 'Turki', portuguese: 'Portugis', italian: 'Italia', dutch: 'Belanda', hindi: 'Hindi', ukrainian: 'Ukraina' };
@@ -1041,7 +1059,7 @@ const MODELS = [
   { id: 'Xenova/whisper-tiny', n: 'Cepat', mb: '±40 MB', d: 'Inggris, Rusia, Jepang (kurang tepat)' },
   { id: 'Xenova/whisper-base', n: 'Akurat', mb: '±80 MB', d: 'Lebih tepat untuk Rusia & Jepang' },
   { id: 'Xenova/whisper-small', n: 'Sangat akurat', mb: '±250 MB', d: 'Terbaik untuk Jepang & Rusia, lebih lambat' },
-  { id: 'Xenova/nllb-200-distilled-600M', kind: 'tr', n: 'Terjemahan ke Indonesia', mb: '±900 MB', d: 'Inggris, Rusia, Jepang → Indonesia' }
+  { id: 'Xenova/nllb-200-distilled-600M', kind: 'tr', n: 'Terjemahan offline (opsional)', mb: '±900 MB', d: 'Tidak wajib: terjemahan online dipakai saat ada internet. Butuh memori besar' }
 ];
 const mdl = { ok: {}, dl: null, rows: {} };
 const mbOf = b => (b / 1048576).toFixed(b > 1e8 ? 0 : 1).replace('.', ',');
@@ -1053,9 +1071,25 @@ async function modelCached(m) {
 }
 MODELS.forEach(m => {
   const r = document.createElement('div'); r.className = 'mdl'; r.setAttribute('role', 'button'); r.tabIndex = 0;
-  r.innerHTML = '<b></b><button type="button" class="mb"></button><small></small><i class="bar"></i>';
-  r.onclick = e => { if (e.target.closest('.mb') || m.kind === 'tr') return; subs.model = m.id; store.set('subModel', m.id); mdlPaint(); };
+  r.innerHTML = '<b></b><button type="button" class="mb"></button><small></small><button type="button" class="rm">Hapus dari perangkat</button><i class="bar"></i>';
+  r.onclick = e => { if (e.target.closest('.mb,.rm') || m.kind === 'tr') return; subs.model = m.id; store.set('subModel', m.id); mdlPaint(); };
   r.querySelector('.mb').onclick = e => { e.stopPropagation(); if (mdl.ok[m.id] && !mdl.dl) { if (m.kind !== 'tr') { subs.model = m.id; store.set('subModel', m.id); mdlPaint(); } } else subDownload(m.id); };
+  const rm = r.querySelector('.rm'); let rmT = 0;
+  rm.onclick = async e => {
+    e.stopPropagation();
+    if (!rm.classList.contains('sure')) { rm.classList.add('sure'); rm.textContent = 'Ketuk lagi untuk menghapus'; clearTimeout(rmT); rmT = setTimeout(() => { rm.classList.remove('sure'); rm.textContent = 'Hapus dari perangkat'; }, 3500); return; }
+    clearTimeout(rmT); rm.classList.remove('sure'); rm.textContent = 'Hapus dari perangkat';
+    if (mdl.dl) { toast('Tunggu unduhan selesai atau batalkan dulu', true, 2600); return; }
+    if (m.kind !== 'tr' && subs.job && subs.model === m.id) { toast('Model sedang dipakai. Batalkan pembuatan subtitle dulu', true, 2800); return; }
+    if (m.kind === 'tr' && trW) { try { trW.terminate(); } catch {} trW = null; trBusy = false; trJob = null; }
+    try {
+      const c = await caches.open('transformers-cache');
+      const ks = (await c.keys()).filter(q => q.url.includes('/' + m.id + '/'));
+      await Promise.all(ks.map(q => c.delete(q)));
+      await mdlRefresh();
+      subStat('Model "' + m.n + '" dihapus dari perangkat. Ruang penyimpanan dibebaskan.'); toast('Model dihapus', false, 2200);
+    } catch { toast('Model gagal dihapus', true, 2600); }
+  };
   el.subModels.appendChild(r); mdl.rows[m.id] = r;
 });
 function mdlPaint() {
@@ -1099,7 +1133,18 @@ addEventListener('online', () => { if (!mdl.dl) mdlPaint(); });
 /* ---------- Terjemahan ke Indonesia (offline, NLLB) ---------- */
 const TR = MODELS.find(m => m.kind === 'tr');
 const NLLB = { english: 'eng_Latn', russian: 'rus_Cyrl', japanese: 'jpn_Jpan', german: 'deu_Latn', french: 'fra_Latn', spanish: 'spa_Latn', arabic: 'arb_Arab', korean: 'kor_Hang', chinese: 'zho_Hans', malay: 'zsm_Latn', turkish: 'tur_Latn', portuguese: 'por_Latn', italian: 'ita_Latn', dutch: 'nld_Latn', hindi: 'hin_Deva', ukrainian: 'ukr_Cyrl' };
-let trW = null, trBusy = false, trFail = false, trHint = false, trSeq = 0, trSaved = 0, trJob = null;
+let trW = null, trBusy = false, trFail = false, trHint = false, trSeq = 0, trSaved = 0, trJob = null, trOnlineBad = false;
+/* Terjemahan online (ringan, tanpa model di perangkat). Teks subtitle dikirim ke layanan terjemahan Google. */
+async function trOnline(t) {
+  const ac = new AbortController(), to = setTimeout(() => ac.abort(), 9000);
+  try {
+    const r = await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=id&dt=t&q=' + encodeURIComponent(t), { signal: ac.signal });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json();
+    return (j[0] || []).map(x => x[0] || '').join('').trim();
+  } finally { clearTimeout(to); }
+}
+addEventListener('online', () => { trOnlineBad = false; trFail = false; });
 const trStat = m => { el.subTrStat.textContent = m; };
 function trLang() {
   let l = subs.detected || (subs.lang !== 'auto' ? subs.lang : '');
@@ -1113,20 +1158,34 @@ function trLang() {
 function trPump() {
   const c = subs.cues;
   if (trBusy || trFail || subs.show === 'orig' || !c.length || !mdl.checked) return;
-  if (subs.job) { trStat('Terjemahan menunggu pengenalan suara selesai (agar memori perangkat cukup)…'); return; }
-  if (!mdl.ok[TR.id]) {
+  const useOnline = navigator.onLine && !trOnlineBad;
+  if (!useOnline && subs.job) { trStat('Terjemahan menunggu pengenalan suara selesai (agar memori perangkat cukup)…'); return; }
+  if (!useOnline && !mdl.ok[TR.id]) {
     if (mdl.dl) return;
-    trStat('Terjemahan ke Indonesia butuh model ' + TR.mb + ' (sekali unduh, lalu offline). Unduh di bawah.');
+    trStat((navigator.onLine ? 'Terjemahan online sedang bermasalah. ' : 'Anda sedang offline. ') + 'Terjemahan offline butuh model ' + TR.mb + ' (sekali unduh). Unduh di bawah, atau hubungkan internet.');
     if (!trHint) { trHint = true; el.popSub.classList.add('open'); showControls(); }
     return;
   }
   const src = trLang();
   if (src === 'indonesian') { trStat('Video sudah berbahasa Indonesia, tidak perlu diterjemahkan.'); return; }
-  if (!NLLB[src]) { trStat('Bahasa ' + langName(src) + ' belum didukung untuk terjemahan.'); return; }
+  if (!useOnline && !NLLB[src]) { trStat('Bahasa ' + langName(src) + ' belum didukung untuk terjemahan.'); return; }
   const now = video.currentTime - subs.delay; let k = 0; while (k < c.length && c[k].e < now - 3) k++;
   const pick = []; for (let n = 0; n < c.length && pick.length < 6; n++) { const j = (k + n) % c.length; if (c[j].id == null) pick.push(c[j]); }
   const done = c.filter(x => x.id != null).length;
   if (!pick.length) { trStat('Terjemahan Indonesia selesai · ' + done + ' baris'); return; }
+  if (useOnline) {
+    trBusy = true; trJob = { id: ++trSeq, cues: pick };
+    trStat('Menerjemahkan ke Indonesia (online)… ' + done + '/' + c.length);
+    Promise.all(pick.map(x => trOnline(x.t))).then(out => {
+      pick.forEach((cu, i) => { cu.id = (out[i] || cu.t).trim(); });
+      subShown = '\0'; subRender(); if (Date.now() - trSaved > 15000) { trSaved = Date.now(); subSave(); }
+    }).catch(() => {
+      trOnlineBad = true;
+      if (mdl.ok[TR.id]) trStat('Terjemahan online gagal, beralih ke model di perangkat…');
+      else { trFail = true; trStat('Terjemahan online gagal. Periksa koneksi, lalu ketuk salah satu tombol tampilan untuk mencoba lagi.'); }
+    }).finally(() => { trBusy = false; trJob = null; });
+    return;
+  }
   if (!trW) {
     trW = new Worker('sub-worker.js', { type: 'module' });
     trW.onmessage = ev => {
@@ -1143,7 +1202,7 @@ function trPump() {
   trW.postMessage({ cmd: 'translate', model: TR.id, src: NLLB[src], texts: pick.map(x => x.t), id: trJob.id });
 }
 setInterval(trPump, 1200);
-$$('#subShow .chip').forEach(b => b.onclick = () => { subs.show = b.dataset.sh; store.set('subShow', subs.show); trFail = false; trHint = false; subShown = '\0'; subPaint(); mdlPaint(); subRender(); if (subs.show === 'orig') trStat(''); else trPump(); });
+$$('#subShow .chip').forEach(b => b.onclick = () => { subs.show = b.dataset.sh; store.set('subShow', subs.show); trFail = false; trOnlineBad = false; trHint = false; subShown = '\0'; subPaint(); mdlPaint(); subRender(); if (subs.show === 'orig') trStat(''); else trPump(); });
 
 
 el.btnSub.addEventListener('click', e => { mdlRefresh(); e.stopPropagation(); el.popRate.classList.remove('open'); el.popSub.classList.toggle('open'); showControls(); });
