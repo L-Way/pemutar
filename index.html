@@ -239,6 +239,13 @@ body.dragging .drop{opacity:1;visibility:visible}
 .cb svg{width:26px;height:26px}
 .cb.play svg{grid-area:1/1;transition:opacity .2s,transform .3s var(--spring)}
 .time{font-size:13.5px;font-variant-numeric:tabular-nums;color:#e6e9f5;padding:0 10px;white-space:nowrap;font-weight:500}
+.time{min-height:44px;border-radius:10px}.time:hover{background:rgba(255,255,255,.08)}
+.pop.go .goRow{display:flex;gap:8px}.pop.go input{flex:1;min-width:0;height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:#fff;font-size:16px;font-variant-numeric:tabular-nums}
+.pop.go .chip{min-height:44px;padding:0 16px}
+.pop.go small{display:block;margin-top:8px;font-size:12px;color:var(--muted);line-height:1.4}
+.pop.go small.bad{color:#ff9a9a}
+.player{touch-action:manipulation}
+@media (pointer:coarse){.cb{width:44px;height:44px}.rate-btn{min-width:44px}}
 .time em{font-style:normal;color:#9aa0b6}
 .sp{flex:1}
 .vol{display:flex;align-items:center}
@@ -350,6 +357,7 @@ kbd{font:600 11.5px var(--font);padding:1px 7px;border-radius:6px;background:rgb
   .tb-actions .switch{flex:1;justify-content:flex-start}
   .vol input{display:none}
   .cb{width:38px;height:38px}.cb svg{width:24px;height:24px}
+  @media (pointer:coarse){.cb{width:40px;height:44px}.rate-btn{min-width:40px}}
   .time{padding:0 4px;font-size:12.5px}
   .hide-s{display:none}
   .big-play{width:70px;height:70px;margin:-35px 0 0 -35px}.big-play svg{width:32px;height:32px}
@@ -400,9 +408,57 @@ kbd{font:600 11.5px var(--font);padding:1px 7px;border-radius:6px;background:rgb
 .mdl .rm{grid-column:1/3;justify-self:start;margin-top:7px;height:26px;padding:0 10px;border-radius:8px;font-size:11px;font-weight:600;background:rgba(255,107,107,.12);color:#ff9a9a}
 .mdl:not(.ok) .rm{display:none}
 .mdl .rm.sure{background:#ff6b6b;color:#1a0a0a}
+.svl{display:flex;flex-direction:column;gap:8px}
+.svr{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;padding:10px 12px;border:1px solid var(--line,rgba(255,255,255,.12));border-radius:12px;background:rgba(255,255,255,.04)}
+.svr b{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.svr small{grid-column:1;font-size:11px;color:var(--muted);line-height:1.35}
+.svr .sx{grid-row:1/3;grid-column:2;min-width:64px;height:44px;padding:0 12px;border-radius:10px;font-size:12px;font-weight:700;background:rgba(255,107,107,.12);color:#ff9a9a}
+.svr .sx.sure{background:#ff6b6b;color:#1a0a0a}
 .mdl .bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,var(--a1),var(--a2));transition:width .3s}
-#popSub{max-height:min(74vh,560px);overflow:auto}
+.foot.stack{flex-direction:column;align-items:stretch}
+.foot.stack .btn{justify-content:center;min-height:44px;height:auto;padding:8px 14px;flex:none;text-align:center}
+#popSub{max-height:min(74vh,560px);overflow:auto;overscroll-behavior:contain;z-index:20}
 .subs span.o{font-size:.72em;opacity:.82;font-weight:400;margin-top:.12em}
+ .jobp{display:grid;gap:8px;margin-top:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.jobp[hidden]{display:none}
+.jobt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px}.jobt b{font-size:18px;font-variant-numeric:tabular-nums}.jobt span{color:var(--muted);font-size:12px;text-align:right}
+.jobbar{height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}.jobbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a1),var(--a2));transition:width .4s}
+.jobp .jobx{min-height:44px;height:auto;padding:6px 10px;background:rgba(255,107,107,.14);color:#ff9a9a}
+.jobp.sure .jobx{background:#ff6b6b;color:#1a0a0a}
+.jobp small{font-size:11px;color:var(--muted);line-height:1.4}
+.resume{display:grid;gap:6px;margin-top:10px;padding:10px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.resume small{font-size:12px;line-height:1.4;color:var(--muted)}
+.resume .chip{min-height:44px;height:auto;padding:6px 10px}
+.suberr{display:none;margin-top:10px;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,77,106,.55);background:rgba(255,77,106,.09);font-size:13.5px;line-height:1.5;color:var(--text)}
+.suberr.show{display:block}
+.suberr b{display:block;font-size:13px;margin-bottom:2px;color:#ff8da0}
+.suberr small{display:block;margin-top:6px;font-size:11.5px;color:var(--muted)}
+.suberr .chip{margin-top:8px;min-height:44px;height:auto;padding:6px 12px}
+/* Edit subtitle: lembar di bawah layar, video tetap terlihat dan bisa dikendalikan */
+.modal.edit{place-items:end center;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+.modal.edit .sheet{pointer-events:auto;display:flex;flex-direction:column;padding:14px;height:min(60dvh,560px);overflow:hidden;border-radius:18px;width:min(720px,100%);transform:translateY(24px)}
+.modal.edit.open .sheet{transform:none}
+.edhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.edhead h3{font-size:17px;margin:0}.edhead h3 small{font-size:12px;color:var(--muted);font-weight:500;margin-left:6px}
+.edhead .btn{min-height:44px}
+.edbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.edbar .chip,.er .acts .chip{min-height:44px;height:auto;padding:6px 12px}
+.edlist{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:6px}
+.er{flex:none;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.04)}
+.er.cur{border-color:rgba(124,156,255,.55)}.er.sel{background:rgba(124,156,255,.1);border-color:rgba(124,156,255,.8)}
+.er .top{display:flex;gap:10px;align-items:flex-start;width:100%;min-height:44px;padding:8px 10px;text-align:left;font-size:13.5px}
+.er .tm{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12px;white-space:nowrap;padding-top:2px}
+.er .tx{flex:1;min-width:0;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
+.er .tx i{display:block;font-style:normal;color:#9fb4ff;font-size:12.5px}
+.er .tx em{font-style:normal;color:var(--muted)}
+.er .body{padding:0 10px 10px;display:grid;gap:8px}
+.tmrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.tmrow .sl{width:54px;font-size:12.5px;color:var(--muted)}
+.tmrow button{width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,.09);font-size:20px;font-weight:700;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.tmrow b{min-width:84px;text-align:center;font-variant-numeric:tabular-nums;font-size:14px}
+.er .fl{display:grid;gap:4px;font-size:12px;color:var(--muted)}
+.er textarea{width:100%;min-height:64px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.28);color:var(--text);padding:8px 10px;font:inherit;font-size:16px;line-height:1.35;resize:vertical}
+.er .acts{display:flex;gap:8px;flex-wrap:wrap}
+.er .acts .del{color:#ff8da0}
 .substat{display:block;margin-top:10px;font-size:12px;color:var(--muted);line-height:1.4;min-height:16px}
 </style>
 </head>
@@ -509,6 +565,11 @@ kbd{font:600 11.5px var(--font);padding:1px 7px;border-radius:6px;background:rgb
 
         <div class="shade"></div>
         <div class="controls" id="controls">
+          <div class="pop go" id="popGo" role="dialog" aria-label="Lompat ke waktu">
+            <h4>Lompat ke waktu <b id="goDur"></b></h4>
+            <div class="goRow"><input type="text" id="goIn" inputmode="text" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="12:30" aria-label="Waktu tujuan"><button type="button" class="chip on" id="goBtn">Lompat</button></div>
+            <small id="goHint">Tulis menit dan detik (12:30) atau jam (1:05:00). Angka saja dianggap menit.</small>
+          </div>
           <div class="pop" id="popRate" role="dialog" aria-label="Kecepatan putar">
             <h4>Kecepatan putar <b id="rateLbl">1×</b></h4>
             <div class="chips" id="chips"></div>
@@ -526,15 +587,25 @@ kbd{font:600 11.5px var(--font);padding:1px 7px;border-radius:6px;background:rgb
               <button type="button" class="chip" id="subAutoB">Otomatis</button>
               <button type="button" class="chip" id="subOnB">Sembunyikan</button>
             </div>
+            <div class="jobp" id="subProg" hidden role="group" aria-label="Kemajuan subtitle"><div class="jobt"><b id="subProgP">0%</b><span id="subProgE"></span></div><div class="jobbar"><i id="subProgBar"></i></div><button type="button" class="chip jobx" id="subProgX">Batalkan pembuatan subtitle</button><small id="subProgN"></small></div>
+            <div class="resume" id="subResume" hidden>
+              <small id="subResumeT"></small>
+              <button type="button" class="chip on" id="subResumeB">Lanjutkan</button>
+              <button type="button" class="chip" id="subResumeX">Jangan lanjutkan</button>
+            </div>
             <div class="fine"><span class="sl">Ukuran</span><button type="button" id="subSzM" aria-label="Perkecil">−</button><b id="subSzV">100%</b><button type="button" id="subSzP" aria-label="Perbesar">+</button></div>
             <div class="fine"><span class="sl">Waktu</span><button type="button" id="subDlM" aria-label="Lebih cepat">−</button><b id="subDlV">0,0 dtk</b><button type="button" id="subDlP" aria-label="Lebih lambat">+</button></div>
             <div class="subgrid" id="subShow" style="margin-top:12px"><button type="button" class="chip" data-sh="id">Indonesia</button><button type="button" class="chip" data-sh="both">Dua bahasa</button><button type="button" class="chip" data-sh="orig">Asli</button></div>
             <small class="substat" id="subTrStat" style="margin-top:6px"></small>
+            <div class="subgrid" style="margin-top:12px"><button type="button" class="chip" id="subEdit">Edit subtitle</button><button type="button" class="chip" id="subExpSrt">Simpan SRT</button><button type="button" class="chip" id="subExpVtt">Simpan VTT</button></div>
+            <small class="substat" id="subExpHint" style="margin-top:6px"></small>
             <div class="subgrid" id="subStyles" style="margin-top:12px"><button type="button" class="chip" data-st="bioskop">Bioskop</button><button type="button" class="chip" data-st="kuning">Kuning</button><button type="button" class="chip" data-st="kotak">Kotak</button></div>
+            <small class="substat" id="subDevNote" hidden></small>
             <div class="mdls" id="subModels"></div>
             <div class="fine" style="margin-top:12px"><span class="sl">Bahasa</span><select id="subLang" aria-label="Bahasa suara"><option value="auto">Otomatis (deteksi)</option><option value="english">Inggris</option><option value="russian">Rusia</option><option value="japanese">Jepang</option></select></div>
             <div class="fine"><span class="sl" style="width:auto;flex:1">Mulai otomatis saat video dibuka</span><div class="switch" id="subAutoStart" role="switch" tabindex="0" aria-checked="false"><span class="sw"></span></div></div>
             <small class="substat" id="subStat">Subtitle otomatis berjalan di perangkat. Model diunduh sekali, lalu bisa offline.</small>
+            <div class="suberr" id="subErr" role="alert"><b id="subErrT"></b><span id="subErrM"></span><small id="subErrC"></small><button type="button" class="chip" id="subErrX">Tutup</button></div>
           </div>
 
           <div class="timeline" id="tl" role="slider" tabindex="0" aria-label="Posisi video" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0:00">
@@ -554,10 +625,10 @@ kbd{font:600 11.5px var(--font);padding:1px 7px;border-radius:6px;background:rgb
             <button class="cb hide-s" id="btnBack" type="button" aria-label="Mundur 10 detik" title="Mundur 10 detik (J)"><svg class="i"><use href="#i-back"/></svg></button>
             <button class="cb hide-s" id="btnFwd" type="button" aria-label="Maju 10 detik" title="Maju 10 detik (L)"><svg class="i"><use href="#i-fwd"/></svg></button>
             <div class="vol">
-              <button class="cb" id="btnMute" type="button" aria-label="Bisukan" title="Bisukan (M)"><svg class="i" id="volIco"><use href="#i-vol"/></svg></button>
+              <button class="cb hide-s" id="btnMute" type="button" aria-label="Bisukan" title="Bisukan (M)"><svg class="i" id="volIco"><use href="#i-vol"/></svg></button>
               <input type="range" id="vol" min="0" max="1" step="0.01" value="1" aria-label="Volume">
             </div>
-            <div class="time" id="time">0:00 <em>/ 0:00</em></div>
+            <button class="time" id="time" type="button" aria-label="Lompat ke waktu tertentu" title="Lompat ke waktu (G)">0:00 <em>/ 0:00</em></button>
             <div class="sp"></div>
             <button class="cb" id="btnClose" type="button" aria-label="Tutup video" title="Tutup video (X)"><svg class="i"><use href="#i-x"/></svg></button>
             <button class="cb" id="btnList" type="button" aria-label="Tampilkan playlist" aria-pressed="false" title="Playlist (Q)" hidden><svg class="i"><use href="#i-list"/></svg></button>
@@ -606,6 +677,55 @@ kbd{font:600 11.5px var(--font);padding:1px 7px;border-radius:6px;background:rgb
   </div>
 </div>
 
+<!-- Rekaman saat subtitle dibuat -->
+<div class="modal" id="mSubRec" role="dialog" aria-modal="true" aria-labelledby="srT">
+  <div class="sheet">
+    <div class="ico"><svg class="i"><use href="#i-cam"/></svg></div>
+    <h3 id="srT">Subtitle dibuat sambil merekam?</h3>
+    <p class="lead">Kamera, perekam reaksi, dan pembuat subtitle yang berjalan bersamaan memakai banyak memori. Disarankan menjeda perekaman. Rekaman yang sudah ada tetap aman, lalu dilanjutkan ke file yang sama setelah subtitle selesai atau dibatalkan.</p>
+    <div class="foot stack">
+      <button class="btn primary" type="button" id="srPause">Jeda perekaman selama subtitle dibuat</button>
+      <button class="btn" type="button" id="srKeep">Tetap merekam</button>
+      <button class="btn" type="button" data-close>Batal</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit subtitle -->
+<div class="modal edit" id="mSubEd" role="dialog" aria-modal="true" aria-labelledby="edT">
+  <div class="sheet">
+    <div class="edhead"><h3 id="edT">Edit subtitle <small id="edN"></small></h3><button class="btn primary" type="button" id="edDone">Selesai</button></div>
+    <div class="edbar"><button type="button" class="chip" id="edAdd">+ Tambah baris di posisi video</button><button type="button" class="chip" id="edNow">Ke baris saat ini</button></div>
+    <div class="edlist" id="edList" role="list"></div>
+    <small class="substat" id="edHint" style="margin-top:8px">Ketuk baris untuk melompat ke waktunya dan mengeditnya. Perubahan tersimpan otomatis.</small>
+  </div>
+</div>
+
+<!-- Video besar -->
+<div class="modal" id="mRisk" role="dialog" aria-modal="true" aria-labelledby="rkT">
+  <div class="sheet">
+    <h3 id="rkT">Model "Sangat akurat" berat untuk perangkat ini</h3>
+    <p class="lead">Model ini ±250 MB dan butuh memori besar. Di iPad atau ponsel, halaman bisa mati sendiri saat membuat subtitle, terutama pada video panjang. Saran: pakai model <b>Akurat</b> (±80 MB). Anda tetap boleh melanjutkan.</p>
+    <div class="foot stack">
+      <button class="btn primary" type="button" id="rkSafe">Pakai model Akurat saja</button>
+      <button class="btn" type="button" id="rkGo">Tetap unduh Sangat akurat</button>
+      <button class="btn" type="button" data-close id="rkNo">Batal</button>
+    </div>
+  </div>
+</div>
+<div class="modal" id="mBig" role="dialog" aria-modal="true" aria-labelledby="bgT">
+  <div class="sheet">
+    <h3 id="bgT">Video ini besar untuk dibuatkan subtitle</h3>
+    <p class="lead" id="bgWhy"></p>
+    <p class="lead">Format video ini membuat seluruh suara harus dibaca ke memori sekaligus, sehingga halaman bisa mati. Saran: pakai model <b>Cepat</b> (lebih hemat memori), tutup aplikasi lain, atau ubah video ke <b>MP4</b> bersuara AAC yang bisa dibaca sedikit demi sedikit.</p>
+    <div class="foot stack">
+      <button class="btn" type="button" id="bgFast">Lanjutkan dengan model Cepat</button>
+      <button class="btn" type="button" id="bgGo">Lanjutkan</button>
+      <button class="btn" type="button" data-close id="bgNo">Batal</button>
+    </div>
+  </div>
+</div>
+
 <!-- Tautan -->
 <div class="modal" id="mUrl" role="dialog" aria-modal="true" aria-labelledby="uT">
   <div class="sheet">
@@ -648,9 +768,15 @@ kbd{font:600 11.5px var(--font);padding:1px 7px;border-radius:6px;background:rgb
       <select id="selCam"><option value="">Otomatis</option></select></div>
     <div class="field"><div><div class="lb">Pasang aplikasi</div><small id="pwaHint">Pasang Pemutar Video di perangkat agar bisa dibuka seperti aplikasi dan berjalan offline</small></div>
       <button class="btn" id="btnInstall2" type="button"><span>Pasang</span></button></div>
+    <div class="field"><div><div class="lb">Laporan galat</div><small id="errHint">Belum ada galat tercatat</small></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><button class="btn" id="btnErrCopy" type="button"><span>Salin laporan galat</span></button><button class="btn danger" id="btnErrClear" type="button" hidden><span>Hapus</span></button></div></div>
     <div class="field"><div><div class="lb">Perbarui aplikasi</div><small id="refHint">Muat ulang dan ambil versi terbaru dari server. Model subtitle, terjemahan, dan rekaman Anda tidak dihapus</small></div>
       <button class="btn" id="btnRefresh" type="button"><svg class="i"><use href="#i-replay"/></svg><span>Segarkan</span></button></div>
-    <h4 class="sec">Rekaman reaksi <span class="count" id="count">0</span></h4>
+    <h4 class="sec">Subtitle tersimpan <span class="count" id="svCount">0</span></h4>
+    <p class="lead" style="margin-bottom:10px;font-size:13px" id="svHint">Belum ada subtitle tersimpan.</p>
+    <div class="svl" id="svList"></div>
+    <div style="margin-top:10px"><button class="btn danger" id="btnSvAll" type="button" hidden><span>Hapus semua subtitle</span></button></div>
+    <h4 class="sec" style="margin-top:22px">Rekaman reaksi <span class="count" id="count">0</span></h4>
     <p class="lead" style="margin-bottom:10px;font-size:13px">Tersimpan di peramban ini sampai Anda menghapusnya. Unduh dari sini untuk menyimpannya sebagai file.</p>
     <div class="list" id="list"></div>
     <div class="privacy"><svg class="i"><use href="#i-lock"/></svg><span>Rekaman tidak pernah diunggah ke server mana pun. Menghapus data situs di peramban akan ikut menghapus rekaman yang belum diunduh.</span></div>
@@ -662,6 +788,8 @@ kbd{font:600 11.5px var(--font);padding:1px 7px;border-radius:6px;background:rgb
       <div><span>Volume</span><span><kbd>↑</kbd> <kbd>↓</kbd></span></div>
       <div><span>Bisu</span><span><kbd>M</kbd></span></div>
       <div><span>Layar penuh</span><span><kbd>F</kbd></span></div>
+      <div><span>Lompat ke waktu</span><span><kbd>G</kbd></span></div>
+      <div><span>Layar sentuh: ketuk 2× kiri / kanan / tengah</span><span>−10 dtk / +10 dtk / putar-jeda</span></div>
       <div><span>Kecepatan</span><span><kbd>&lt;</kbd> <kbd>&gt;</kbd></span></div>
       <div><span>Per bingkai (saat jeda)</span><span><kbd>,</kbd> <kbd>.</kbd></span></div>
       <div><span>Lompat 0–90%</span><span><kbd>0</kbd>–<kbd>9</kbd></span></div>
@@ -716,7 +844,7 @@ const QUAL = {
 const el = {};
 ['stage','player','video','camVideo','bubble','bubbleHide','hud','hudT','hudLbl','hudStop','prep','prepT','toast','pulse','skipL','skipR','bigPlay',
  'tl','tBuf','tHov','tPro','tThumb','pv','pvC','pvT','btnPlay','btnBack','btnFwd','btnMute','vol','volIco','time','btnCam','camIco','btnLoop','btnRate','btnPip','btnFs','fsIco',
- 'popRate','chips','rateLbl','rateRange','rateMinus','ratePlus','controls','title','pillRec','pillRecT','list','count','amb','file',
+ 'popRate','popGo','goIn','goBtn','goHint','goDur','chips','rateLbl','rateRange','rateMinus','ratePlus','controls','title','pillRec','pillRecT','list','count','amb','file',
  'mainEl','swAfter','selMax','afterWarn','swPrev','swStat','swHud','swAudio','swAuto','swAmb','selQ','selFmt','selCam','camHint','mConsent','cOk','cSkip','mUrl','urlForm','urlIn','mSet','mRev','rv','rT','rMeta','rDl','rDel',
  'btnInstall','btnInstall2','pwaHint','btnFolder','btnFolder2','btnLast','lastT','dirIn','btnPrev','btnNext','btnList','btnList2','btnClose','btnClose2','list2T','plist','plName','plCount','plRescan','plClose','plQ','plList','swNext','btnOpen','btnOpen2','btnUrl','btnUrl2','btnSettings','dropBox'
 ].forEach(id => el[id] = document.getElementById(id));
@@ -778,13 +906,14 @@ $$('.modal').forEach(m => {
   });
 });
 function dismissModal(m) {
-  if (m === el.mConsent) { if (modalResolve) { modalResolve(null); modalResolve = null; } }
+  if (m === el.mConsent || m === el.mSubRec || m === el.mBig || m === el.mRisk) { if (modalResolve) { modalResolve(null); modalResolve = null; } }
+  if (m === el.mSubEd) { edClose(); return; }
   if (m === el.mRev) closeReview(); else closeModal(m);
 }
 document.addEventListener('keydown', e => {
   const m = anyModal();
   if (m && e.key === 'Tab') {
-    const f = $$('button:not([hidden]),input,select,[tabindex="0"]', m).filter(x => !x.disabled && x.offsetParent !== null);
+    const f = $$('button:not([hidden]),input,select,textarea,[tabindex="0"]', m).filter(x => !x.disabled && x.offsetParent !== null);
     if (!f.length) return;
     const first = f[0], last = f[f.length - 1];
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
@@ -813,14 +942,14 @@ function loadFile(f) {
   const looksVideo = f.type.startsWith('video/') || /\.(mp4|m4v|webm|mkv|mov|ogv|avi|3gp)$/i.test(f.name);
   if (!looksVideo) { toast('File ini bukan video', true, 2200); return; }
   plDetach();
-  loadSource(URL.createObjectURL(f), f.name.replace(/\.[^.]+$/, ''), true);
+  loadSource(URL.createObjectURL(f), f.name.replace(/\.[^.]+$/, ''), true, f);
 }
-function loadSource(src, name, isObj) {
+function loadSource(src, name, isObj, file) {
   endSession('silent'); subClear();
   if (S.objUrl) { URL.revokeObjectURL(S.objUrl); S.objUrl = null; }
   if (isObj) S.objUrl = src;
   S.hasVideo = false; S.dur = 0; S.skipRec = false; S.manualStop = false; S.thumbOK = false;
-  S.title = name; el.title.textContent = name; document.title = name + ' — Pemutar Video';
+  S.title = name; S.size = file ? file.size : 0; S.blob = file || null; el.title.textContent = name; document.title = name + ' — Pemutar Video';
   video.removeAttribute('src'); video.src = src; video.load();
   video.defaultPlaybackRate = S.rate; video.playbackRate = S.rate;
   el.pv.classList.add('nothumb');
@@ -839,7 +968,7 @@ async function closeVideo() {
   await endSession('silent'); subClear();
   if (S.objUrl) { URL.revokeObjectURL(S.objUrl); S.objUrl = null; }
   video.removeAttribute('src'); video.load(); tv.removeAttribute('src'); tv.load();
-  S.hasVideo = false; S.dur = 0; S.title = ''; S.plWant = false; S.skipRec = false; S.manualStop = false;
+  S.hasVideo = false; S.dur = 0; S.title = ''; S.size = 0; S.blob = null; S.plWant = false; S.skipRec = false; S.manualStop = false;
   el.title.textContent = 'Belum ada video'; document.title = 'Pemutar Video';
   el.player.classList.remove('has-video', 'waiting', 'idle');
   wlOff(); setPS('play'); setProgress(0); updateTime(); updatePill();
@@ -908,9 +1037,20 @@ document.addEventListener('visibilitychange', () => {
 
 /* ---------- Subtitle: muat file (SRT/VTT/ASS/SSA/SBV) & buat otomatis offline ---------- */
 const SUBX = /\.(srt|vtt|ass|ssa|sbv|txt)$/i;
-const subs = { cues: [], on: true, size: store.get('subSize', 100), delay: 0, job: null, tok: 0, pending: null,
-  style: store.get('subStyle', 'bioskop'), model: store.get('subModel', 'Xenova/whisper-tiny'), lang: ['english', 'russian', 'japanese', 'auto'].includes(store.get('subLang', 'auto')) ? store.get('subLang', 'auto') : 'auto', auto: store.get('subAuto', false), detected: '', want: false, show: ['id', 'both', 'orig'].includes(store.get('subShow', 'id')) ? store.get('subShow', 'id') : 'id' };
-['popSub','btnSub','subs','subFile','subLbl','subOpen','subAutoB','subOnB','subSzM','subSzV','subSzP','subDlM','subDlV','subDlP','subModels','subAutoStart','subTrStat','subLang','subStat'].forEach(id => el[id] = document.getElementById(id));
+/* ---------- Perangkat berisiko (hemat memori) ----------
+   Sentuh/iPad (iPadOS menyamar sebagai Mac: platform MacIntel + maxTouchPoints > 1) atau RAM <= 4 GB (navigator.deviceMemory; tidak ada di Safari). */
+function devRisky() {
+  const ua = navigator.userAgent || '', tp = navigator.maxTouchPoints || 0;
+  const ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && tp > 1);
+  const touch = tp > 1 || (window.matchMedia && matchMedia('(pointer:coarse)').matches);
+  const lowMem = typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 4;
+  return ios || touch || lowMem;
+}
+const MODEL_SAVED = store.get('subModel', null);
+const MODEL_DEFAULT = devRisky() ? 'Xenova/whisper-tiny' : 'Xenova/whisper-base';
+const subs = { prog: null, modelAuto: !MODEL_SAVED, cues: [], on: true, size: store.get('subSize', 100), delay: 0, job: null, tok: 0, pending: null,
+  style: store.get('subStyle', 'bioskop'), model: MODEL_SAVED || MODEL_DEFAULT, lang: ['english', 'russian', 'japanese', 'auto'].includes(store.get('subLang', 'auto')) ? store.get('subLang', 'auto') : 'auto', auto: store.get('subAuto', false), detected: '', want: false, show: ['id', 'both', 'orig'].includes(store.get('subShow', 'id')) ? store.get('subShow', 'id') : 'id' };
+['popSub','btnSub','subs','subFile','subLbl','subOpen','subAutoB','subOnB','subSzM','subSzV','subSzP','subDlM','subDlV','subDlP','subModels','subAutoStart','subTrStat','mSubEd','edN','edList','edDone','edAdd','edNow','edHint','subEdit','subExpSrt','subExpVtt','subExpHint','subLang','subStat','subErr','subErrT','subErrM','subErrC','subErrX','subResume','subResumeT','subResumeB','subResumeX','subProg','subProgP','subProgE','subProgBar','subProgX','subProgN','subDevNote'].forEach(id => el[id] = document.getElementById(id));
 const tcode = t => { const m = /^(?:(\d+):)?(\d+):(\d+)(?:[.,](\d+))?$/.exec((t || '').trim()); return m ? (+(m[1] || 0)) * 3600 + (+m[2]) * 60 + (+m[3]) + (m[4] ? +('0.' + m[4]) : 0) : NaN; };
 const subClean = t => t.replace(/\{[^}]*\}/g, '').replace(/<[^>]+>/g, '').replace(/\\[Nn]/g, '\n').replace(/\\h/g, ' ').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
 function subParse(txt) {
@@ -963,29 +1103,436 @@ video.addEventListener('playing', () => { if (!subRaf) subRaf = requestAnimation
 function subPaint() {
   const has = subs.cues.length > 0;
   el.btnSub.setAttribute('aria-pressed', String(has && subs.on));
-  el.subLbl.textContent = subs.job ? 'Membuat…' : has ? (subs.on ? 'Aktif · ' + subs.cues.length + ' baris' : 'Disembunyikan') + (subs.detected ? ' · ' + langName(subs.detected) : '') : 'Belum ada';
+  const pend = !subs.job && subs.part && subs.part.t > 0;
+  el.subResume.hidden = !pend;
+  if (pend) { el.subResumeT.textContent = 'Subtitle video ini belum selesai: sudah jadi sampai menit ' + fmt(subs.part.t) + ' (' + subs.part.n + ' baris).'; el.subResumeB.textContent = 'Lanjutkan dari menit ' + fmt(subs.part.t); }
+  el.subLbl.textContent = subs.job ? 'Membuat…' : pend ? 'Belum lengkap' : has ? (subs.on ? 'Aktif · ' + subs.cues.length + ' baris' : 'Disembunyikan') + (subs.detected ? ' · ' + langName(subs.detected) : '') : 'Belum ada';
   el.subOnB.textContent = subs.on ? 'Sembunyikan' : 'Tampilkan';
-  el.subAutoB.textContent = subs.job ? 'Batalkan' : 'Otomatis';
+  el.subAutoB.textContent = subs.job ? 'Batalkan' : pend ? 'Dari awal' : 'Otomatis';
+  if (!subs.job) subs.prog = null;
+  jobPaint();
   el.subSzV.textContent = subs.size + '%'; el.subDlV.textContent = subs.delay.toFixed(1).replace('.', ',') + ' dtk';
   el.player.style.setProperty('--subz', subs.size / 100); el.subs.dataset.st = subs.style;
   $$('#subStyles .chip').forEach(b => b.classList.toggle('on', b.dataset.st === subs.style));
   $$('#subShow .chip').forEach(b => b.classList.toggle('on', b.dataset.sh === subs.show));
+  subExpPaint();
+  if (edOpen && subs.job) edClose();
 }
 const subStat = m => { el.subStat.textContent = m; };
+/* ---------- Kemajuan subtitle: bilah, persen, perkiraan sisa waktu, tombol Batalkan ----------
+   subs.prog = { p: persen keseluruhan, t0: waktu mulai potongan pertama (ms), a0: detik audio awal, tot: total detik audio, done: detik audio terproses, blocks: potongan selesai }
+   Perkiraan sisa waktu baru tampil setelah satu potongan selesai (kecepatan nyata, termasuk waktu memuat model tiap potongan). */
+function etaText(sec) {
+  if (!isFinite(sec) || sec < 0) return '';
+  if (sec < 60) return 'sisa kurang dari 1 menit';
+  const m = Math.round(sec / 60);
+  if (m < 60) return 'sisa ±' + m + ' menit';
+  const h = Math.floor(m / 60), mm = m % 60; return 'sisa ±' + h + ' jam' + (mm ? ' ' + mm + ' menit' : '');
+}
+function jobEta() {
+  const g = subs.prog; if (!g || g.blocks < 1) return '';
+  const el_ = (Date.now() - g.t0) / 1000, done = g.done - g.a0; if (el_ < 3 || done <= 0) return '';
+  return etaText((g.tot - g.done) / (done / el_));
+}
+let jobSureT = 0;
+function jobPaint() {
+  const on = !!subs.job; el.subProg.hidden = !on; if (!on) { el.subProg.classList.remove('sure'); el.subProgX.textContent = 'Batalkan pembuatan subtitle'; return; }
+  const g = subs.prog, p = g ? g.p : 0, e = jobEta();
+  el.subProgP.textContent = p + '%'; el.subProgBar.style.width = p + '%';
+  el.subProgE.textContent = e || (g && g.p > 0 ? 'memperkirakan sisa waktu…' : 'menyiapkan…');
+  el.subProgN.textContent = 'Bila dibatalkan, baris yang sudah jadi tetap tersimpan' + (subs.part && subs.part.t > 0 ? ' dan bisa dilanjutkan.' : '.');
+}
+function jobCancelTap() {
+  if (!subs.job) return;
+  if (!el.subProg.classList.contains('sure')) { el.subProg.classList.add('sure'); el.subProgX.textContent = 'Ketuk lagi untuk membatalkan'; clearTimeout(jobSureT); jobSureT = setTimeout(() => { el.subProg.classList.remove('sure'); el.subProgX.textContent = 'Batalkan pembuatan subtitle'; }, 3500); return; }
+  clearTimeout(jobSureT); subUserCancel();
+}
+/* ---------- Simpan subtitle (SRT / VTT) ----------
+   Isi mengikuti tampilan terpilih (subs.show), sama dengan yang tampil di layar: Indonesia = terjemahan (baris yang belum
+   diterjemahkan memakai teks asli), Dua bahasa = terjemahan lalu asli, Asli = teks asli. Pergeseran waktu (subs.delay) ikut diterapkan. */
+function subTxt(c, mode) {
+  const tr = mode !== 'orig' && c.id != null;
+  const a = tr ? c.id : c.t, o = (mode === 'both' && tr && c.t !== c.id) ? c.t : '';
+  return [a, o].filter(Boolean).join('\n');
+}
+function subStamp(sec, comma) {
+  const ms = Math.max(0, Math.round(sec * 1000));
+  const h = Math.floor(ms / 3600000), m = Math.floor(ms / 60000) % 60, sc = Math.floor(ms / 1000) % 60, r = ms % 1000;
+  return pad2(h) + ':' + pad2(m) + ':' + pad2(sc) + (comma ? ',' : '.') + String(r).padStart(3, '0');
+}
+function subExportCues(cues, mode, delay) {
+  const out = [];
+  for (const c of cues) {
+    let s0 = c.s + (delay || 0), e0 = c.e + (delay || 0);
+    if (e0 <= 0) continue;                          // seluruhnya sebelum detik 0 setelah digeser
+    s0 = Math.max(0, s0); if (e0 - s0 < 0.2) e0 = s0 + 0.5;
+    const t = subTxt(c, mode).replace(/-->/g, '–>').split('\n').map(x => x.trim()).filter(Boolean).join('\n');
+    if (t) out.push({ s: s0, e: e0, t });
+  }
+  return out;
+}
+function subToSrt(cues, mode, delay) {
+  const L = subExportCues(cues, mode, delay).map((c, i) => (i + 1) + '\r\n' + subStamp(c.s, true) + ' --> ' + subStamp(c.e, true) + '\r\n' + c.t.replace(/\n/g, '\r\n') + '\r\n');
+  return '\uFEFF' + L.join('\r\n');
+}
+function subToVtt(cues, mode, delay) {
+  const esc = x => x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const L = subExportCues(cues, mode, delay).map(c => subStamp(c.s, false) + ' --> ' + subStamp(c.e, false) + '\n' + esc(c.t) + '\n');
+  return 'WEBVTT\n\n' + L.join('\n');
+}
+function subFileName(ext) {
+  let n = (S.title || '').replace(/\.[A-Za-z0-9]{1,5}$/, '').replace(/[^\p{L}\p{N} ._-]+/gu, '_').replace(/\s*_[\s_]*/g, '_').replace(/\s+/g, ' ').replace(/^[ ._]+|[ ._]+$/g, '').slice(0, 80);
+  return (n || 'subtitle') + '.' + ext;
+}
+async function subExport(ext) {
+  if (!subs.cues.length || subs.job) return;
+  const txt = ext === 'srt' ? subToSrt(subs.cues, subs.show, subs.delay) : subToVtt(subs.cues, subs.show, subs.delay);
+  const name = subFileName(ext), mime = ext === 'srt' ? 'application/x-subrip' : 'text/vtt';
+  try {
+    // iPad/ponsel dalam aplikasi terpasang: lembar bagikan ("Simpan ke Berkas"); selain itu unduhan biasa
+    if (isTouch() && navigator.canShare && matchMedia('(display-mode: standalone)').matches) {
+      const f = [new File([txt], name, { type: mime }), new File([txt], name, { type: 'text/plain' })].find(x => { try { return navigator.canShare({ files: [x] }); } catch { return false; } });
+      if (f) { try { await navigator.share({ files: [f] }); toast('Subtitle ' + ext.toUpperCase() + ' dibagikan', false, 2200); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+    }
+    const url = URL.createObjectURL(new Blob([txt], { type: 'application/octet-stream' }));
+    const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    toast('Menyimpan ' + name + (subs.part ? ' (subtitle belum lengkap)' : ''), false, 2800);
+  } catch (e) { reportError('SUB-EKSPOR', 'Subtitle tidak bisa disimpan sebagai berkas. Coba lagi, atau bila di iPad buka aplikasi lewat Safari.', { detail: (e && e.name || '') + ': ' + (e && e.message || e) }); }
+}
+
+/* ---------- Edit subtitle ----------
+   Lembar di bawah layar: daftar baris (mulai, selesai, teks). Ketuk baris = lompat ke waktunya + buka editor baris itu.
+   Waktu per 0,1 dtk (tahan tombol = berulang), hapus (dua ketukan), gabung dengan berikutnya, tambah baris di posisi video.
+   Teks asli diubah -> terjemahan baris itu dikosongkan (cu.id) agar diterjemahkan ulang. Disimpan lewat subSave() (±0,5 dtk setelah perubahan). */
+var edOpen = false, edTyping = false;
+let edSel = null, edSaveT = 0, edRows = [], edCurI = -2;
+const edT = sec => { const t = Math.max(0, Math.round(sec * 10)), h = Math.floor(t / 36000), m = Math.floor(t / 600) % 60, sc = Math.floor(t / 10) % 60;
+  return (h ? h + ':' + pad2(m) : m) + ':' + pad2(sc) + ',' + (t % 10); };
+const edShow = c => (c.id != null && c.id !== '' ? c.id : c.t);
+const edDirty = () => { clearTimeout(edSaveT); edSaveT = setTimeout(edFlush, 500); subShown = '\0'; subRender(); subExpPaint(); };
+function edFlush() {
+  clearTimeout(edSaveT); edSaveT = 0;
+  if (subs.cues.length) { subSave(); return; }
+  const k = posKey(); if (!k) return;                     // semua baris dihapus: buang juga salinan tersimpan
+  const m = store.get('subc', {}); if (m[k]) { delete m[k]; store.set('subc', m); }
+  if (subs.part) { partDel(subs.part.k); subs.part = null; }
+}
+function edSort() { const before = subs.cues.slice(); subs.cues.sort((a, b) => a.s - b.s); return subs.cues.some((c, i) => c !== before[i]); }
+function edUpdateRow(i) {
+  const c = subs.cues[i], r = edRows[i]; if (!r) return;
+  r.tm.textContent = edT(c.s) + ' → ' + edT(c.e);
+  r.tx.replaceChildren(...edPreview(c));
+  if (r.vs) { r.vs.textContent = edT(c.s); r.ve.textContent = edT(c.e); }
+}
+function edPreview(c) {
+  const a = document.createElement('span'), out = [a];
+  a.textContent = c.t || ''; if (!c.t) { const e = document.createElement('em'); e.textContent = '(kosong)'; a.replaceChildren(e); }
+  if (c.id != null && c.id !== '' && c.id !== c.t) { const i = document.createElement('i'); i.textContent = c.id; out.push(i); }
+  return out;
+}
+function holdBtn(b, fn) {
+  let t = 0, iv = 0;
+  const stop = () => { clearTimeout(t); clearInterval(iv); t = iv = 0; };
+  b.addEventListener('pointerdown', e => { e.preventDefault(); stop(); fn(); t = setTimeout(() => { iv = setInterval(fn, 90); }, 450); });
+  ['pointerup', 'pointerleave', 'pointercancel', 'blur'].forEach(ev => b.addEventListener(ev, stop));
+  b.addEventListener('click', e => { if (e.detail === 0) fn(); });           // papan ketik (Enter/Spasi)
+  b.addEventListener('contextmenu', e => e.preventDefault());
+}
+function edStep(c, key, d) {
+  const i = subs.cues.indexOf(c); if (i < 0) return;
+  let v = Math.round((c[key] + d) * 100) / 100;
+  if (key === 's') v = Math.min(Math.max(0, v), c.e - 0.1); else v = Math.max(v, c.s + 0.1);
+  if (v === c[key]) return;
+  c[key] = v;
+  if (key === 's') { video.currentTime = Math.max(0, c.s + subs.delay); if (edSort()) { edRender(true, true); edDirty(); return; } }
+  edUpdateRow(i); edDirty();
+}
+function edSelect(c, seek) {
+  edSel = (edSel === c && !seek) ? null : c;
+  if (seek && c) video.currentTime = Math.max(0, c.s + subs.delay);
+  edRender(true);
+}
+function edRow(c, i) {
+  const row = document.createElement('div'); row.className = 'er' + (c === edSel ? ' sel' : ''); row.setAttribute('role', 'listitem');
+  const top = document.createElement('button'); top.type = 'button'; top.className = 'top'; top.setAttribute('aria-expanded', String(c === edSel));
+  const tm = document.createElement('span'); tm.className = 'tm'; const tx = document.createElement('span'); tx.className = 'tx';
+  top.append(tm, tx); row.appendChild(top);
+  const r = { row, tm, tx }; edRows[i] = r;
+  tm.textContent = edT(c.s) + ' → ' + edT(c.e); tx.replaceChildren(...edPreview(c));
+  top.onclick = () => { const was = edSel === c; edSel = was ? null : c; if (!was) video.currentTime = Math.max(0, c.s + subs.delay); edRender(true, !was); };
+  if (c !== edSel) return row;
+  const body = document.createElement('div'); body.className = 'body';
+  const trow = (lbl, key) => {
+    const d = document.createElement('div'); d.className = 'tmrow';
+    const l = document.createElement('span'); l.className = 'sl'; l.textContent = lbl;
+    const m = document.createElement('button'); m.type = 'button'; m.textContent = '−'; m.setAttribute('aria-label', lbl + ' lebih awal 0,1 detik');
+    const v = document.createElement('b'); v.textContent = edT(c[key]);
+    const p = document.createElement('button'); p.type = 'button'; p.textContent = '+'; p.setAttribute('aria-label', lbl + ' lebih lambat 0,1 detik');
+    holdBtn(m, () => edStep(c, key, -0.1)); holdBtn(p, () => edStep(c, key, 0.1));
+    d.append(l, m, v, p); body.appendChild(d); return v;
+  };
+  r.vs = trow('Mulai', 's'); r.ve = trow('Selesai', 'e');
+  const area = (lbl, get, set, commit) => {
+    const w = document.createElement('label'); w.className = 'fl'; w.append(lbl);
+    const ta = document.createElement('textarea'); ta.rows = 2; ta.value = get(); ta.setAttribute('autocapitalize', 'sentences');
+    let before = ta.value;
+    ta.addEventListener('focus', () => { before = ta.value; if (commit) edTyping = true; });
+    ta.addEventListener('input', () => { set(ta.value); edUpdateRow(subs.cues.indexOf(c)); edDirty(); });
+    ta.addEventListener('blur', () => { if (commit) { edTyping = false; if (ta.value !== before) commit(); } });
+    w.appendChild(ta); body.appendChild(w); return ta;
+  };
+  // Catatan: komit saat blur tidak boleh menggambar ulang daftar (ketukan pada baris lain akan hilang); kolom terjemahan dibuang di tempat.
+  const taO = area('Teks asli', () => c.t, v => { c.t = v; }, () => { c.id = undefined; if (trF) trF.remove(); edUpdateRow(subs.cues.indexOf(c)); edDirty(); });
+  const trF = (c.id != null && c.id !== '') ? (area('Terjemahan Indonesia', () => c.id, v => { c.id = v.trim() === '' ? undefined : v; }, null), body.lastChild) : null;
+  r.ta = taO;
+  const acts = document.createElement('div'); acts.className = 'acts';
+  const mk = (txt, cls, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip' + (cls ? ' ' + cls : ''); b.textContent = txt; b.onclick = fn; acts.appendChild(b); return b; };
+  const next = subs.cues[i + 1];
+  const g = mk('Gabung dengan berikutnya', '', () => edMerge(c)); if (!next) g.disabled = true;
+  let dt = 0; const del = mk('Hapus baris', 'del', () => {
+    if (Date.now() - dt > 3000) { dt = Date.now(); del.textContent = 'Ketuk lagi untuk menghapus'; setTimeout(() => { if (del.isConnected) del.textContent = 'Hapus baris'; }, 3000); return; }
+    edDelete(c);
+  });
+  body.appendChild(acts); row.appendChild(body); return row;
+}
+function edMerge(a) {
+  const i = subs.cues.indexOf(a), b = subs.cues[i + 1]; if (i < 0 || !b) return;
+  a.e = Math.max(a.e, b.e); a.t = [a.t, b.t].filter(Boolean).join(' ');
+  a.id = (a.id != null && a.id !== '' && b.id != null && b.id !== '') ? a.id + ' ' + b.id : undefined;   // belum lengkap -> diterjemahkan ulang
+  subs.cues.splice(i + 1, 1); edRender(true); edDirty(); toast('Dua baris digabung', false, 1600);
+}
+function edDelete(c) {
+  const i = subs.cues.indexOf(c); if (i < 0) return;
+  subs.cues.splice(i, 1); edSel = subs.cues[i] || subs.cues[i - 1] || null; edRender(true); edDirty(); toast('Baris dihapus', false, 1600);
+}
+function edAdd() {
+  const t = Math.max(0, Math.round((video.currentTime - subs.delay) * 10) / 10);
+  const c = { s: t, e: Math.round((t + 2) * 10) / 10, t: '', id: undefined };
+  subs.cues.push(c); edSort(); subs.on = true; edSel = c; edRender(true, true); edDirty();
+  const r = edRows[subs.cues.indexOf(c)]; if (r && r.ta) setTimeout(() => r.ta.focus(), 60);
+}
+function edCurIndex() {
+  const t = video.currentTime - subs.delay; let k = -1;
+  for (let i = 0; i < subs.cues.length; i++) { if (subs.cues[i].s <= t) k = i; else break; }
+  return (k >= 0 && subs.cues[k].e > t) ? k : -1;
+}
+function edTick() {
+  if (!edOpen) return; const k = edCurIndex(); if (k === edCurI) return;
+  if (edRows[edCurI]) edRows[edCurI].row.classList.remove('cur');
+  edCurI = k; if (edRows[k]) edRows[k].row.classList.add('cur');
+}
+video.addEventListener('timeupdate', edTick); video.addEventListener('seeked', edTick);
+function edRender(keepScroll, scrollSel) {
+  const sc = el.edList.scrollTop; edRows = []; edCurI = -2;
+  const f = document.createDocumentFragment(); subs.cues.forEach((c, i) => f.appendChild(edRow(c, i)));
+  el.edList.replaceChildren(f);
+  el.edN.textContent = '· ' + subs.cues.length + ' baris';
+  if (!subs.cues.length) { const p = document.createElement('small'); p.className = 'substat'; p.textContent = 'Belum ada baris. Ketuk "Tambah baris di posisi video".'; el.edList.appendChild(p); }
+  edTick();
+  if (scrollSel && edSel) { const r = edRows[subs.cues.indexOf(edSel)]; if (r) r.row.scrollIntoView({ block: 'nearest' }); }
+  else if (keepScroll) el.edList.scrollTop = sc;
+}
+function edGoNow() { const k = edCurIndex(); if (k < 0) { toast('Tidak ada baris di posisi video ini', false, 1800); return; } edSel = subs.cues[k]; edRender(true, true); }
+function edOpenUI() {
+  if (subs.job) { toast('Tunggu pembuatan subtitle selesai atau batalkan dulu', true, 2800); return; }
+  if (!S.hasVideo) { toast('Buka video dulu', true, 2200); return; }
+  el.popSub.classList.remove('open');
+  edOpen = true; edSel = null; hostAsk(el.mSubEd); openModal(el.mSubEd); edRender(); const k = edCurIndex();
+  if (k >= 0) { edSel = null; const r = edRows[k]; if (r) r.row.scrollIntoView({ block: 'center' }); }
+}
+function edClose(quiet) {
+  if (!edOpen) return;
+  try { if (document.activeElement && el.mSubEd.contains(document.activeElement)) document.activeElement.blur(); } catch {}
+  edOpen = false; edTyping = false; edSel = null;
+  const n = subs.cues.length; subs.cues = subs.cues.filter(c => (c.t || '').trim() || (c.id || '').trim());   // buang baris kosong
+  const gone = n - subs.cues.length;
+  edFlush(); closeModal(el.mSubEd);
+  subShown = '\0'; subPaint(); subRender();
+  if (!quiet && gone) toast(gone + ' baris kosong dibuang', false, 2200);
+}
+el.subEdit.onclick = edOpenUI; el.edDone.onclick = () => edClose(); el.edAdd.onclick = edAdd; el.edNow.onclick = edGoNow;
+function subExpPaint() {
+  const n = subs.cues.length, off = !n || !!subs.job;
+  el.subExpSrt.disabled = el.subExpVtt.disabled = off; el.subEdit.disabled = !!subs.job;
+  const un = subs.show !== 'orig' ? subs.cues.filter(c => c.id == null).length : 0;
+  el.subExpHint.textContent = !n ? 'Belum ada subtitle untuk disimpan.' : subs.job ? 'Tunggu pembuatan subtitle selesai, atau batalkan, lalu simpan.' :
+    'Yang disimpan sesuai tampilan: ' + (subs.show === 'both' ? 'dua bahasa' : subs.show === 'orig' ? 'bahasa asli' : 'Indonesia') + ' · ' + n + ' baris' +
+    (subs.delay ? ' · waktu bergeser ' + subs.delay.toFixed(1).replace('.', ',') + ' dtk' : '') + (un ? '. ' + un + ' baris belum diterjemahkan, disimpan dalam bahasa asli' : '') + '.';
+}
+/* ---------- Pusat pesan galat ----------
+   reportError(kode, pesan, {detail, toast, ms, quiet}): (1) simpan ke log 20 galat terakhir (localStorage `errLog`),
+   (2) toast singkat, (3) kotak merah berisi pesan lengkap di panel CC untuk tahap model/subtitle/terjemahan.
+   Kode: MODEL-*, SUB-*, TERJ-*, VIDEO-*. quiet = hanya dicatat (mis. terjemahan online gagal tapi model offline mengambil alih). */
+const ERR_MAX = 20;
+const errStage = k => /^MODEL/.test(k) ? 'Unduh model' : /^SUB/.test(k) ? 'Pembuatan subtitle' : /^TERJ/.test(k) ? 'Terjemahan' : /^VIDEO/.test(k) ? 'Pemuatan video' : 'Lainnya';
+function errPanel(show, kode, pesan) {
+  if (!el.subErr) return;
+  if (!show) { el.subErr.classList.remove('show'); el.subErr.dataset.k = ''; return; }
+  el.subErrT.textContent = 'Terjadi masalah: ' + errStage(kode).toLowerCase();
+  el.subErrM.textContent = pesan;
+  el.subErrC.textContent = 'Kode ' + kode + ' · ' + new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' · Salin laporan lengkap di Pengaturan > Laporan galat';
+  el.subErr.dataset.k = kode; el.subErr.classList.add('show');
+}
+const errClear = pre => { if (el.subErr && el.subErr.classList.contains('show') && (el.subErr.dataset.k || '').startsWith(pre || '')) errPanel(false); };
+function errPaint() {
+  const n = store.get('errLog', []).length, h = document.getElementById('errHint'), c = document.getElementById('btnErrClear');
+  if (h) h.textContent = n ? n + ' galat tercatat. Ketuk Salin, lalu tempel ke pesan untuk dikirim ke pembuat aplikasi.' : 'Belum ada galat tercatat';
+  if (c) c.hidden = !n;
+}
+function reportError(kode, pesan, o = {}) {
+  const now = Date.now(), log = store.get('errLog', []), last = log[log.length - 1];
+  const detail = String(o.detail == null ? '' : o.detail).slice(0, 300);
+  if (!(last && last.k === kode && last.m === pesan && now - last.t < 3000)) {
+    log.push({ t: now, k: kode, s: errStage(kode), m: String(pesan).slice(0, 600), d: detail });
+    while (log.length > ERR_MAX) log.shift();
+    store.set('errLog', log);
+  }
+  errPaint();
+  if (o.quiet) return;
+  const panel = /^(MODEL|SUB|TERJ)/.test(kode);
+  if (panel) {
+    errPanel(true, kode, pesan);
+    if (/^TERJ/.test(kode)) trStat('Terjemahan bermasalah. Lihat kotak merah di bawah.'); else subStat('Gagal. Lihat kotak merah di bawah untuk penjelasannya.');
+    if (!el.popSub.classList.contains('open')) { el.popSub.classList.add('open'); try { showControls(); } catch {} }
+  }
+  toast(o.toast || (panel ? errStage(kode) + ' gagal. Penjelasan ada di menu CC' : pesan), true, o.ms || 3600);
+}
+function errReport() {
+  const log = store.get('errLog', []);
+  const head = ['LAPORAN GALAT Pemutar Video', 'Dibuat: ' + new Date().toLocaleString('id-ID'), 'Alamat: ' + location.host + location.pathname,
+    'Peramban: ' + navigator.userAgent, 'Layar: ' + screen.width + 'x' + screen.height + ' · sentuh: ' + navigator.maxTouchPoints + ' · online: ' + navigator.onLine + (navigator.deviceMemory ? ' · RAM: ' + navigator.deviceMemory + ' GB' : ''),
+    'Model: ' + subs.model + ' · bahasa: ' + subs.lang + ' · tampilan: ' + subs.show, 'Jumlah galat: ' + log.length, ''];
+  const body = log.slice().reverse().map(e => new Date(e.t).toLocaleString('id-ID') + ' · ' + e.s + ' [' + e.k + ']\n  ' + e.m + (e.d ? '\n  Rincian teknis: ' + e.d : ''));
+  return head.concat(body.length ? body : ['(tidak ada galat tercatat)']).join('\n');
+}
+async function errCopy() {
+  const txt = errReport();
+  try { await navigator.clipboard.writeText(txt); return true; } catch {}
+  try {
+    const ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:0;top:0;opacity:0;font-size:16px';
+    document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, txt.length);
+    const ok = document.execCommand('copy'); ta.remove(); return ok;
+  } catch { return false; }
+}
 function jobMark(v) { try { store.set('subJob', v); } catch {} }
-function subCancel() { subs.tok++; if (subs.job) { try { subs.job.terminate(); } catch {} subs.job = null; } jobMark(null); }
-function subClear() { subCancel(); subs.cues = []; subs.delay = 0; subs.detected = ''; trJob = null; trBusy = false; trHint = false; trFail = false; trStat(''); subShown = ''; subDraw(''); subStat('Subtitle otomatis berjalan di perangkat. Model diunduh sekali, lalu bisa offline.'); subPaint(); }
+function subCancel() { subs.tok++; if (subs.job) { try { subs.job.terminate(); } catch {} subs.job = null; } jobMark(null); recRelease(); }
+function subClear() { if (edOpen) edClose(true); errClear('SUB'); errClear('TERJ'); subCancel(); subs.part = null; subs.vkey = ''; subs.cues = []; subs.delay = 0; subs.detected = ''; trJob = null; trBusy = false; trHint = false; trFail = false; trStat(''); subShown = ''; subDraw(''); subStat('Subtitle otomatis berjalan di perangkat. Model diunduh sekali, lalu bisa offline.'); subPaint(); }
+const cuePack = c => c.map(x => [Math.round(x.s * 100) / 100, Math.round(x.e * 100) / 100, x.t, x.id == null ? null : x.id]);
+const cueUnpack = c => c.map(a => ({ s: a[0], e: a[1], t: a[2], id: a[3] == null ? undefined : a[3] }));
+/* ---------- Subtitle belum selesai (agar bisa dilanjutkan bila halaman mati) ----------
+   localStorage "subPart": maks 5 video. Kunci = judul | ukuran berkas | durasi.
+   subs.part = { k: kunci, t: detik yang sudah selesai, n: jumlah baris sampai detik itu } */
+const PART_MAX = 5;
+const partGet = k => { const e = store.get('subPart', {})[k]; return e && e.t > 0 && Array.isArray(e.c) ? e : null; };
+function partDel(k) { const m = store.get('subPart', {}); if (k in m) { delete m[k]; store.set('subPart', m); } }
+function partWrite() {
+  const p = subs.part; if (!p || !(p.t > 0)) return true;
+  const m = store.get('subPart', {});
+  /* hanya baris dari potongan yang SUDAH selesai, supaya tidak ganda saat dilanjutkan */
+  m[p.k] = { t: p.t, at: Date.now(), l: subs.detected, c: cuePack(subs.cues.slice(0, p.n)) };
+  const ks = Object.keys(m).filter(x => x !== p.k).sort((a, b) => m[a].at - m[b].at); while (ks.length > PART_MAX - 1) delete m[ks.shift()];
+  store.set('subPart', m);
+  const w = store.get('subPart', {})[p.k]; return !!w && w.t === p.t;       // false bila penyimpanan penuh
+}
+function partApply(k, e) { subs.cues = cueUnpack(e.c); subs.part = { k, t: e.t, n: e.c.length }; subs.detected = e.l || ''; subs.on = true; subShown = '\0'; subPaint(); subRender(); }
+function subcApply() {
+  const e = store.get('subc', {})[posKey()]; if (!e || !e.c) return false;
+  subs.cues = cueUnpack(e.c); subs.on = true; subs.detected = e.l || ''; subShown = '\0'; subPaint(); subRender(); return true;
+}
+/* Setelah gagal/batal: kembalikan tampilan ke data yang benar-benar tersimpan */
+function partBack(k) {
+  const e = partGet(k); if (e) { partApply(k, e); return; }
+  const had = subs.part && subs.part.t > 0; subs.part = null; if (!had) subcApply();
+}
 function subSave() {
+  if (subs.part) { partWrite(); return; }       // belum selesai: disimpan sebagai data sementara
   const k = posKey(); if (!k || !subs.cues.length) return;
-  const m = store.get('subc', {}); m[k] = { l: subs.detected, at: Date.now(), c: subs.cues.map(c => [Math.round(c.s * 100) / 100, Math.round(c.e * 100) / 100, c.t, c.id == null ? null : c.id]) };
+  const m = store.get('subc', {}); m[k] = { l: subs.detected, at: Date.now(), c: cuePack(subs.cues) };
   let ks = Object.keys(m).sort((a, b) => m[a].at - m[b].at); while (ks.length > 12) delete m[ks.shift()];
   store.set('subc', m);
 }
+/* Akhiri status "belum selesai": hapus data sementara, simpan baris yang ada sebagai subtitle biasa */
+function partFinish() { const p = subs.part; subs.part = null; if (p) partDel(p.k); subSave(); }
+function subUserCancel() {
+  const p = subs.part; subCancel();
+  if (p && p.t > 0) { partFinish(); subStat('Dibatalkan.' + (subs.cues.length ? ' ' + subs.cues.length + ' baris yang sudah jadi tetap disimpan.' : '')); }
+  else {                                     // belum ada potongan selesai: data lama (bila ada) tidak diubah
+    subs.part = null; const e = p && partGet(p.k);
+    if (e) partApply(p.k, e); else subcApply();
+    subStat('Dibatalkan');
+  }
+  subPaint();
+}
+/* ---------- Daftar subtitle tersimpan (Pengaturan) ----------
+   Gabungan "subc" (selesai, kunci judul|durasi) dan "subPart" (belum selesai, kunci judul|ukuran|durasi).
+   Hapus per item (dua ketukan) dan Hapus semua. Bila yang dihapus sedang tampil di video, tampilan ikut dibersihkan. */
+function svItems() {
+  const out = [], seg = (k, n) => { const a = k.split('|'); return { dur: Number(a[a.length - 1]) || 0, title: a.slice(0, a.length - n).join('|') || '(tanpa judul)' }; };
+  const c = store.get('subc', {}), p = store.get('subPart', {});
+  for (const k in c) { const e = c[k]; if (!e || !Array.isArray(e.c)) continue; const g = seg(k, 1); out.push({ kind: 'subc', k, title: g.title, dur: g.dur, at: e.at || 0, n: e.c.length, bytes: (k.length + JSON.stringify(e).length) * 2, part: 0 }); }
+  for (const k in p) { const e = p[k]; if (!e || !Array.isArray(e.c)) continue; const g = seg(k, 2); out.push({ kind: 'subPart', k, title: g.title, dur: g.dur, at: e.at || 0, n: e.c.length, bytes: (k.length + JSON.stringify(e).length) * 2, part: e.t || 0 }); }
+  return out.sort((a, b) => b.at - a.at);
+}
+const svSize = b => b >= 1073741824 ? (b / 1073741824).toFixed(1).replace('.', ',') + ' GB' : b >= 1048576 ? (b / 1048576).toFixed(1).replace('.', ',') + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
+const svIsCur = it => !!S.title && (it.kind === 'subc' ? it.k === posKey() : (it.k === subs.vkey || (subs.part && it.k === subs.part.k)));
+function svDrop(it) {
+  const cur = svIsCur(it), vk = subs.vkey;
+  if (it.kind === 'subc') { const m = store.get('subc', {}); delete m[it.k]; store.set('subc', m); } else partDel(it.k);
+  if (cur) { subClear(); subs.vkey = vk; }
+}
+async function svPaint() {
+  const box = document.getElementById('svList'); if (!box) return;
+  const items = svItems(), tot = items.reduce((a, b) => a + b.bytes, 0);
+  document.getElementById('svCount').textContent = items.length;
+  const all = document.getElementById('btnSvAll'); all.hidden = !items.length;
+  const hint = document.getElementById('svHint');
+  hint.textContent = items.length ? 'Total ±' + svSize(tot) + ' dari batas penyimpanan teks peramban (±5 MB).' : 'Belum ada subtitle tersimpan.';
+  box.textContent = '';
+  for (const it of items) {
+    const r = document.createElement('div'); r.className = 'svr';
+    const b = document.createElement('b'); b.textContent = it.title; b.title = it.title;
+    const sm = document.createElement('small');
+    const d = it.at ? new Date(it.at).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+    sm.textContent = it.n + ' baris · ' + (it.part ? 'belum selesai (sampai menit ' + fmt(it.part) + ')' : 'selesai') + (it.dur ? ' · durasi ' + fmt(it.dur) : '') + (d ? ' · ' + d : '') + ' · ±' + svSize(it.bytes);
+    const x = document.createElement('button'); x.type = 'button'; x.className = 'sx'; x.textContent = 'Hapus'; let t = 0;
+    x.onclick = () => {
+      if (subs.job && (svIsCur(it))) { toast('Tunggu subtitle selesai dibuat dulu', true, 2400); return; }
+      if (!x.classList.contains('sure')) { x.classList.add('sure'); x.textContent = 'Ketuk lagi'; clearTimeout(t); t = setTimeout(() => { x.classList.remove('sure'); x.textContent = 'Hapus'; }, 3500); return; }
+      clearTimeout(t); svDrop(it); svPaint(); toast('Subtitle dihapus', false, 1800);
+    };
+    r.append(b, sm, x); box.append(r);
+  }
+  let est = '';
+  try { if (navigator.storage && navigator.storage.estimate) { const e = await navigator.storage.estimate(); if (e && e.usage != null) est = ' Ruang terpakai seluruh aplikasi (termasuk model dan cache): ' + svSize(e.usage) + (e.quota ? ' dari ±' + svSize(e.quota) : '') + '.'; } } catch (_) {}
+  if (est) hint.textContent += est;
+}
+(() => {
+  const all = document.getElementById('btnSvAll'); if (!all) return; let t = 0, tm = 0;
+  all.onclick = () => {
+    if (subs.job) { toast('Tunggu subtitle selesai dibuat dulu', true, 2400); return; }
+    const span = all.querySelector('span');
+    if (!t) { t = 1; span.textContent = 'Ketuk lagi untuk menghapus semua'; tm = setTimeout(() => { t = 0; span.textContent = 'Hapus semua subtitle'; }, 3500); return; }
+    clearTimeout(tm); t = 0; span.textContent = 'Hapus semua subtitle';
+    const items = svItems(), vk = subs.vkey, cur = items.some(svIsCur);
+    store.set('subc', {}); store.set('subPart', {});
+    if (cur) { subClear(); subs.vkey = vk; }
+    svPaint(); toast('Semua subtitle dihapus', false, 2000);
+  };
+})();
 function subRestore() {
-  const e = store.get('subc', {})[posKey()];
-  if (e && e.c && !subs.cues.length) { subs.cues = e.c.map(a => ({ s: a[0], e: a[1], t: a[2], id: a[3] == null ? undefined : a[3] })); subs.on = true; subs.detected = e.l || ''; subPaint(); subRender(); }
+  subs.vkey = S.title + '|' + (S.size || 0) + '|' + Math.round(video.duration || 0);
+  if (!subs.job && !subs.cues.length && !subs.part) {
+    const pe = partGet(subs.vkey);
+    if (pe) {
+      partApply(subs.vkey, pe);
+      const at = fmt(pe.t), p = subs.part;
+      subStat('Pembuatan subtitle terhenti sebelum selesai. Ketuk "Lanjutkan" untuk meneruskan dari menit ' + at + '.');
+      setTimeout(() => { if (subs.part === p && !subs.job) toast('Subtitle belum selesai. Ketuk CC untuk lanjutkan dari menit ' + at, false, 4200); }, 2700);
+    } else subcApply();
+  }
   if (subs.pending) { const f = subs.pending; subs.pending = null; subLoadFile(f); }
-  else if (!subs.cues.length && subs.auto && !subs.job) modelCached(subs.model).then(ok => { if (!subs.cues.length && !subs.job) { if (ok) subAuto(); else toast('Model subtitle belum diunduh. Ketuk CC untuk mengunduh', false, 3200); } });
+  else if (!subs.cues.length && !subs.part && subs.auto && !subs.job) modelCached(subs.model).then(ok => { if (!subs.cues.length && !subs.part && !subs.job) { if (ok) subAuto(); else toast('Model subtitle belum diunduh. Ketuk CC untuk mengunduh', false, 3200); } });
 }
 async function subLoadFile(f) {
   if (!S.hasVideo) { toast('Buka video dulu, lalu muat subtitle', true, 2400); return; }
@@ -994,42 +1541,272 @@ async function subLoadFile(f) {
   if (txt.includes('\uFFFD')) txt = new TextDecoder('windows-1252').decode(buf);
   const cues = subParse(txt);
   if (!cues.length) { toast('Subtitle tidak terbaca. Format didukung: SRT, VTT, ASS, SSA, SBV', true, 3400); return; }
-  subCancel(); subs.cues = cues; subs.on = true; subs.delay = 0; subSave(); subPaint(); subRender(); subStat('Dimuat: ' + f.name); toast('Subtitle dimuat · ' + cues.length + ' baris', false, 2000);
+  subCancel(); if (subs.part) partDel(subs.part.k); partDel(subs.vkey); subs.part = null; subs.cues = cues; subs.on = true; subs.delay = 0; subSave(); subPaint(); subRender(); subStat('Dimuat: ' + f.name); toast('Subtitle dimuat · ' + cues.length + ' baris', false, 2000);
 }
 function subTidy(t) { t = (t || '').trim(); return /^[\[(]?(blank_audio|musik|music|silence)[\])]?$/i.test(t) ? '' : t; }
-async function subAuto() {
-  if (subs.job) { subCancel(); subPaint(); subStat('Dibatalkan'); return; }
-  if (!S.hasVideo) { toast('Buka video dulu', true); return; }
-  if (!(await modelCached(subs.model))) {
-    subs.want = true; await mdlRefresh(); el.popSub.classList.add('open'); showControls();
-    subStat(navigator.onLine ? 'Model suara belum ada di perangkat. Ketuk Unduh. Cukup sekali, lalu bisa dipakai offline.' : 'Model suara belum ada di perangkat dan Anda sedang offline. Hubungkan internet lalu ketuk Unduh.');
-    return;
+/* ---------- Pembaca audio MP4/MOV per bagian (agar video besar tidak disalin utuh ke memori) ----------
+   Hanya daftar isi ("moov") dan potongan suara AAC yang dibaca lewat Blob.slice; tiap paket diberi kepala ADTS
+   supaya bisa diurai decodeAudioData. Hasil null = bukan MP4/AAC yang didukung (pakai cara baca utuh). */
+/*MP4-MULAI*/
+async function mp4Audio(blob) {
+  const rd = async (a, b) => new Uint8Array(await blob.slice(a, b).arrayBuffer());
+  const u32 = (u, p) => ((u[p] << 24) >>> 0) + (u[p + 1] << 16) + (u[p + 2] << 8) + u[p + 3];
+  const u64 = (u, p) => u32(u, p) * 4294967296 + u32(u, p + 4);
+  const i32 = (u, p) => u32(u, p) | 0;
+  const str = (u, p) => String.fromCharCode(u[p], u[p + 1], u[p + 2], u[p + 3]);
+  let moov = null;
+  for (let pos = 0, n = 0; pos + 8 <= blob.size && n < 4000; n++) {
+    const h = await rd(pos, pos + 16); if (h.length < 8) break;
+    let size = u32(h, 0), hl = 8; const type = str(h, 4);
+    if (!n && !/^(ftyp|moov|mdat|wide|free|skip|pnot)$/.test(type)) return null;
+    if (size === 1) { size = u64(h, 8); hl = 16; } else if (!size) size = blob.size - pos;
+    if (size < hl) break;
+    if (type === 'moov') { if (size > 64 * 1048576 || pos + size > blob.size) return null; moov = await rd(pos + hl, pos + size); break; }
+    pos += size;
   }
+  if (!moov) return null;
+  const kids = (u, a, b) => {
+    const out = [];
+    while (a + 8 <= b) {
+      let size = u32(u, a), hl = 8; if (size === 1) { size = u64(u, a + 8); hl = 16; } else if (!size) size = b - a;
+      if (size < hl || a + size > b) break;
+      out.push({ t: str(u, a + 4), a: a + hl, b: a + size }); a += size;
+    }
+    return out;
+  };
+  const kid = (box, t) => box && kids(moov, box.a, box.b).find(x => x.t === t);
+  const root = { a: 0, b: moov.length };
+  if (kid(root, 'mvex')) return null;                         // MP4 terpecah (fragmented): belum didukung
+  const mvhd = kid(root, 'mvhd'); if (!mvhd) return null;
+  const movieScale = u32(moov, mvhd.a + (moov[mvhd.a] === 1 ? 20 : 12));
+  const trak = kids(moov, 0, moov.length).filter(x => x.t === 'trak').find(t => {
+    const h = kid(kid(t, 'mdia'), 'hdlr'); return h && str(moov, h.a + 8) === 'soun';
+  });
+  if (!trak) { if (kid(root, 'trak')) throw Object.assign(new Error('tidak ada trek suara'), { code: 'noaudio' }); return null; }
+  const mdia = kid(trak, 'mdia'), mdhd = kid(mdia, 'mdhd'), stbl = kid(kid(mdia, 'minf'), 'stbl');
+  if (!mdhd || !stbl) return null;
+  const scale = u32(moov, mdhd.a + (moov[mdhd.a] === 1 ? 20 : 12));
+  const stsd = kid(stbl, 'stsd'), stts = kid(stbl, 'stts'), stsc = kid(stbl, 'stsc'), stsz = kid(stbl, 'stsz'), stco = kid(stbl, 'stco'), co64 = kid(stbl, 'co64');
+  if (!scale || !movieScale || !stsd || !stts || !stsc || !stsz || !(stco || co64) || u32(moov, stsd.a + 4) !== 1) return null;
+  const entry = kids(moov, stsd.a + 8, stsd.b)[0]; if (!entry || entry.t !== 'mp4a') return null;
+  const ver = (moov[entry.a + 8] << 8) | moov[entry.a + 9];
+  const inner = kids(moov, entry.a + 28 + (ver === 1 ? 16 : ver === 2 ? 36 : 0), entry.b);
+  let esds = inner.find(x => x.t === 'esds');
+  if (!esds) { const w = inner.find(x => x.t === 'wave'); esds = w && kid(w, 'esds'); }
+  if (!esds) return null;
+  let p = esds.a + 4;
+  const desc = () => { const tag = moov[p++]; let len = 0, c, n = 0; do { c = moov[p++]; len = (len << 7) | (c & 127); } while (c & 128 && ++n < 4); return { tag, len }; };
+  if (desc().tag !== 3) return null;
+  const fl = moov[p + 2]; p += 3; if (fl & 128) p += 2; if (fl & 64) p += 1 + moov[p]; if (fl & 32) p += 2;
+  if (desc().tag !== 4) return null;
+  const oti = moov[p]; p += 13; if (![0x40, 0x66, 0x67, 0x68].includes(oti)) return null;
+  const dsi = desc(); if (dsi.tag !== 5) return null;
+  let bit = p * 8; const bits = n => { let v = 0; while (n--) { v = v * 2 + ((moov[bit >> 3] >> (7 - (bit & 7))) & 1); bit++; } return v; };
+  const getAot = () => { const a = bits(5); return a === 31 ? 32 + bits(6) : a; };
+  let aot = getAot(); const sfi = bits(4); if (sfi > 12) return null; const ch = bits(4);
+  if (aot === 5 || aot === 29) { if (bits(4) === 15) bits(24); aot = getAot(); }     // HE-AAC: kepala ADTS memakai AAC inti
+  if (aot < 1 || aot > 4 || ch < 1 || ch > 7) return null;
+  /* tabel paket: ukuran, posisi di berkas, waktu */
+  const fixed = u32(moov, stsz.a + 4), count = u32(moov, stsz.a + 8);
+  if (!count || count > 3000000 || (!fixed && stsz.a + 12 + count * 4 > stsz.b)) return null;
+  const size = new Uint32Array(count), off = new Float64Array(count), time = new Float64Array(count + 1);
+  for (let i = 0; i < count; i++) { size[i] = fixed || u32(moov, stsz.a + 12 + i * 4); if (size[i] > 8184) return null; }
+  const co = stco || co64, chunks = u32(moov, co.a + 4), runs = u32(moov, stsc.a + 4);
+  let s = 0;
+  for (let r = 0; r < runs && s < count; r++) {
+    const q = stsc.a + 8 + r * 12, first = u32(moov, q), per = u32(moov, q + 4), next = r + 1 < runs ? u32(moov, q + 12) : chunks + 1;
+    for (let c = first; c < next && c <= chunks && s < count; c++) {
+      let o = stco ? u32(moov, co.a + 8 + (c - 1) * 4) : u64(moov, co.a + 8 + (c - 1) * 8);
+      for (let k = 0; k < per && s < count; k++, s++) { off[s] = o; o += size[s]; }
+    }
+  }
+  if (s !== count || off[count - 1] + size[count - 1] > blob.size) return null;
+  /* edit list: jeda awal suara & sampel pembuka yang dilewati, agar waktu subtitle pas dengan video */
+  let delay = 0, skip = 0;
+  const elst = kid(kid(trak, 'edts'), 'elst');
+  if (elst) {
+    const v1 = moov[elst.a] === 1, n = u32(moov, elst.a + 4), w = v1 ? 20 : 12;
+    for (let i = 0; i < n; i++) {
+      const q = elst.a + 8 + i * w, dur = v1 ? u64(moov, q) : u32(moov, q);
+      const mt = v1 ? (i32(moov, q + 8) < 0 ? -1 : u64(moov, q + 8)) : i32(moov, q + 4);
+      if (mt === -1) delay += dur / movieScale; else { skip = mt / scale; break; }
+    }
+  }
+  let t = 0; s = 0;
+  const tn = u32(moov, stts.a + 4);
+  for (let r = 0; r < tn && s < count; r++) {
+    const c = u32(moov, stts.a + 8 + r * 8), d = u32(moov, stts.a + 12 + r * 8);
+    for (let k = 0; k < c && s < count; k++, s++) { time[s] = delay - skip + t / scale; t += d; }
+  }
+  if (s !== count) return null;
+  time[count] = delay - skip + t / scale;
+  const find = x => { let lo = 0, hi = count; while (lo < hi) { const m = (lo + hi) >> 1; if (time[m + 1] <= x) lo = m + 1; else hi = m; } return lo; };
+  return {
+    end: time[count],
+    /* Aliran ADTS berisi paket antara detik a dan b (ditambah beberapa paket pemanasan sebelum a) */
+    async adts(a, b) {
+      let i = find(a); if (i >= count || time[i] >= b) return null;
+      i = Math.max(0, i - 3);
+      let j = i, bytes = 0; while (j < count && time[j] < b) bytes += size[j++] + 7;
+      const out = new Uint8Array(bytes), groups = [];
+      for (let k = i; k < j; k++) {
+        const g = groups[groups.length - 1];
+        if (g && off[k] >= g.b && off[k] - g.b <= 512 && off[k] + size[k] - g.a <= 1048576) { g.b = off[k] + size[k]; g.to = k + 1; }
+        else groups.push({ a: off[k], b: off[k] + size[k], from: k, to: k + 1 });
+      }
+      let w = 0;
+      for (let n = 0; n < groups.length; n += 16) {
+        const part = groups.slice(n, n + 16), data = await Promise.all(part.map(g => rd(g.a, g.b)));
+        part.forEach((g, m) => {
+          for (let k = g.from; k < g.to; k++) {
+            const len = size[k] + 7, at = off[k] - g.a;
+            if (at + size[k] > data[m].length) throw Object.assign(new Error('berkas terpotong'), { name: 'NotReadableError' });
+            out.set([0xFF, 0xF1, ((aot - 1) << 6) | (sfi << 2) | (ch >> 2), ((ch & 3) << 6) | (len >> 11), (len >> 3) & 255, ((len & 7) << 5) | 31, 0xFC], w);
+            out.set(data[m].subarray(at, at + size[k]), w + 7); w += len;
+          }
+        });
+      }
+      return { data: out.buffer, start: time[i], dur: time[j] - time[i] };
+    }
+  };
+}
+/*MP4-SELESAI*/
+const decodeMono = async ab => {
+  const buf = await new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 16000, 16000).decodeAudioData(ab);
+  const a = new Float32Array(buf.length);
+  for (let c = 0; c < buf.numberOfChannels; c++) { const d = buf.getChannelData(c); for (let i = 0; i < d.length; i++) a[i] += d[i] / buf.numberOfChannels; }
+  return a;
+};
+/* Sumber audio per bagian untuk video yang sedang dibuka, atau null bila formatnya harus dibaca utuh */
+async function audioPart() {
+  if (!S.blob) return null;
+  let m;
+  try { m = await mp4Audio(S.blob); } catch (e) { if (e.code === 'noaudio') throw e; return null; }
+  if (!m || !(m.end > 0)) return null;
+  const SR = 16000, total = Math.floor(m.end * SR);
+  const read = async (a, b) => {
+    const out = new Float32Array(b - a), r = await m.adts(a / SR, b / SR);
+    if (!r) return out;
+    const pcm = await decodeMono(r.data);
+    if (pcm.length / SR < r.dur * 0.9 - 0.2) throw Object.assign(new Error('hasil urai suara terlalu pendek'), { name: 'EncodingError' });
+    const shift = Math.round((a / SR - r.start) * SR);
+    const from = Math.max(0, -shift), to = Math.min(out.length, pcm.length - shift);
+    if (to > from) out.set(pcm.subarray(from + shift, to + shift), from);
+    return out;
+  };
+  try { await read(0, Math.min(total, 10 * SR)); } catch { return null; }      // uji dulu: peramban ini sanggup mengurainya?
+  return { total, read };
+}
+/* Cara lama: seluruh berkas dibaca lalu diurai sekaligus */
+async function audioFull() {
+  const ab = S.blob ? await S.blob.arrayBuffer() : await (await fetch(video.currentSrc || video.src).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r; })).arrayBuffer();
+  let a = await decodeMono(ab);
+  return { total: a.length, read: async (x, y) => a.slice(x, y) };
+}
+function audioErr(e) {
+  const n = (e && e.name) || '', m = String((e && e.message) || e || '');
+  const tail = ' [' + (n || 'galat') + (m ? ': ' + m.slice(0, 120) : '') + ']';
+  if (e && e.code === 'noaudio') return 'Video ini tidak punya suara, jadi subtitle tidak bisa dibuat.';
+  if (n === 'RangeError' || /memory|allocation/i.test(m)) return 'Memori perangkat tidak cukup untuk membaca suara video ini. Coba video yang lebih pendek atau berformat MP4.' + tail;
+  if (n === 'NotReadableError' || n === 'NotFoundError') return 'Berkas video tidak bisa dibaca (terlalu besar, dipindah, atau izinnya berakhir). Pilih ulang videonya.' + tail;
+  if (n === 'EncodingError' || /decod/i.test(m)) return 'Suara video tidak bisa diurai: formatnya tidak didukung peramban ini, tidak ada suara, atau terlalu besar. Coba ubah ke MP4 (suara AAC).' + tail;
+  if (!S.blob) return 'Video dari tautan tidak bisa diunduh (internet putus atau server melarang). Unduh videonya, lalu buka sebagai berkas.' + tail;
+  return 'Audio video tidak bisa dibaca.' + tail;
+}
+/* Batas untuk cara baca utuh. Perkiraan memori: ukuran berkas + suara terurai (±11 MB per menit untuk stereo,
+   16 kHz, ditambah ±4 MB per menit versi mono). Di perangkat sentuh 30 menit saja sudah ±450 MB. */
+const isTouch = () => navigator.maxTouchPoints > 1 || matchMedia('(pointer:coarse)').matches;
+function bigVideo() {
+  const lim = isTouch() ? { mb: 300, min: 30 } : { mb: 1024, min: 120 };
+  const dur = isFinite(S.dur) ? S.dur : 0, why = [];
+  if (S.size > lim.mb * 1048576) why.push('ukurannya ' + Math.round(S.size / 1048576) + ' MB (batas aman ±' + lim.mb + ' MB)');
+  if (dur > lim.min * 60) why.push('durasinya ' + Math.round(dur / 60) + ' menit (batas aman ±' + lim.min + ' menit)');
+  return why.join(' dan ');
+}
+function needModel(resume) {
+  return (async () => {
+    subs.want = true; subs.wantResume = resume; await mdlRefresh(); el.popSub.classList.add('open'); showControls();
+    subStat(navigator.onLine ? 'Model suara belum ada di perangkat. Ketuk Unduh. Cukup sekali, lalu bisa dipakai offline.' : 'Model suara belum ada di perangkat dan Anda sedang offline. Hubungkan internet lalu ketuk Unduh.');
+  })();
+}
+/* Pemeriksaan sebelum mulai. Hasil: undefined = tidak jadi; selain itu sumber audio per bagian atau null (baca utuh) */
+async function subPreflight(srcNow, resume) {
+  const gone = () => video.src !== srcNow || !!subs.job;
+  let source;
+  subStat('Memeriksa video…'); errClear('SUB');
+  try { source = await audioPart(); }
+  catch (e) { if (!gone()) reportError('SUB-AUDIO', audioErr(e), { detail: (e && e.name || '') + ': ' + (e && e.message || e), toast: 'Subtitle tidak bisa dibuat. Penjelasan ada di menu CC' }); return; }
+  if (gone()) return;
+  const why = source ? '' : bigVideo();
+  if (why) {
+    const c = await askBig(why);
+    if (gone()) return;
+    if (!c) { subStat('Subtitle tidak dibuat (video besar). Ketuk "' + el.subAutoB.textContent + '" bila ingin mencoba lagi.'); return; }
+    if (c === 'fast') {
+      subs.model = MODELS[0].id; store.set('subModel', subs.model); subs.modelAuto = false; mdlPaint();
+      if (!(await modelCached(subs.model))) { if (!gone()) await needModel(resume); return; }
+      if (gone()) return;
+    }
+  }
+  if (S.rec.recorder && !S.hold) {
+    const c = await askSubRec();
+    if (c === null || gone()) { if (!gone()) subStat('Subtitle tidak dibuat.'); return; }
+    if (c === 'keep') S.recKeep = true;
+    else { await recPause(); if (gone()) { recRelease(); return; } }
+  }
+  return source;
+}
+async function subAuto(resume) {
+  resume = resume === true;
+  if (subs.job) { subUserCancel(); return; }
+  if (!S.hasVideo) { toast('Buka video dulu', true); return; }
+  const srcNow = video.src; if (subs.prep === srcNow) return;      // ketukan ganda
+  subs.prep = srcNow;
+  let source;
+  try {
+    const cached = await modelCached(subs.model);
+    if (video.src !== srcNow || subs.job) return;
+    if (!cached) { await needModel(resume); return; }
+    source = await subPreflight(srcNow, resume);
+  } finally { if (subs.prep === srcNow) subs.prep = null; }
+  if (source === undefined || video.src !== srcNow || subs.job) return;
   /* Bebaskan memori model terjemahan sebelum Whisper dimuat (dua model sekaligus membuat iPad/ponsel kehabisan memori) */
   if (typeof trW !== 'undefined' && trW) { try { trW.terminate(); } catch {} trW = null; trBusy = false; trJob = null; }
-  const tok = ++subs.tok; subStat('Membaca audio video…'); subs.job = {}; subPaint();
+  const k = subs.vkey;
+  if (resume) {
+    subSave(); const e = partGet(k);
+    if (!e) { subs.part = null; recRelease(); subPaint(); subStat('Data lanjutan tidak ditemukan. Ketuk "Otomatis" untuk mulai dari awal.'); return; }
+    partApply(k, e);
+  } else subs.part = { k, t: 0, n: 0 };                 // data sementara lama baru ditimpa setelah potongan pertama selesai
+  subs.prog = null; errClear('SUB'); const tok = ++subs.tok; subStat(source ? 'Menyiapkan audio (dibaca per bagian)…' : 'Membaca audio video…'); subs.job = {}; subPaint();
+  const again = () => subs.part && subs.part.t > 0 ? ' Hasil sampai menit ' + fmt(subs.part.t) + ' tersimpan, bisa dilanjutkan.' : '';
   jobMark({ m: subs.model, st: 'audio', p: 0 });
-  let audio;
-  try {
-    const ab = await (await fetch(video.currentSrc || video.src)).arrayBuffer();
-    const buf = await new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 16000, 16000).decodeAudioData(ab);
-    audio = new Float32Array(buf.length);
-    for (let c = 0; c < buf.numberOfChannels; c++) { const d = buf.getChannelData(c); for (let i = 0; i < d.length; i++) audio[i] += d[i] / buf.numberOfChannels; }
-  } catch { if (tok === subs.tok) { subs.job = null; jobMark(null); subPaint(); subStat('Audio video tidak bisa dibaca (format/tautan tidak didukung, atau file terlalu besar).'); toast('Gagal membaca audio video', true, 2800); } return; }
+  const audioFail = e => { subs.job = null; source = null; jobMark(null); recRelease(); partBack(k); subPaint(); reportError('SUB-AUDIO', audioErr(e) + again(), { detail: (e && e.name || '') + ': ' + (e && e.message || e), toast: 'Gagal membaca audio. Penjelasan ada di menu CC' }); };
+  if (!source) {
+    try { source = await audioFull(); }
+    catch (e) { if (tok === subs.tok) audioFail(e); return; }
+  }
   if (tok !== subs.tok) return;
   /* Proses per potongan ±2 menit. Setiap potongan memakai worker baru (lalu dimatikan) agar memori
      tidak menumpuk — penyebab halaman dimuat ulang di iPad/ponsel pada video yang panjang. */
-  const SR = 16000, BLOCK = 120 * SR, TOTAL = audio.length;
-  subs.cues = []; subs.on = true;
-  const fail = (msg, w) => { try { w && w.terminate(); } catch {} subs.job = null; audio = null; jobMark(null); subPaint(); subStat(msg); toast('Subtitle otomatis gagal', true, 2800); };
-  const runBlock = start => {
+  const SR = 16000, BLOCK = 120 * SR, TOTAL = source.total;
+  subs.prog = { p: 0, t0: 0, a0: 0, tot: TOTAL / SR, done: 0, blocks: 0 };
+  if (!resume) subs.cues = [];
+  subs.on = true;
+  let saveWarn = '';
+  const fail = (msg, w, detail, code) => { try { w && w.terminate(); } catch {} subs.job = null; source = null; jobMark(null); recRelease(); partBack(k); subPaint(); reportError(code || 'SUB-ASR', msg.replace(/\.?$/, '.') + again(), { detail: detail || msg, toast: 'Subtitle otomatis gagal. Penjelasan ada di menu CC' }); };
+  const finish = () => { subs.job = null; source = null; jobMark(null); recRelease(); partFinish(); subPaint(); subRender(); subStat('Selesai · ' + subs.cues.length + ' baris' + (subs.detected ? ' · bahasa ' + langName(subs.detected) : '') + '. Tersimpan untuk video ini.'); toast('Subtitle otomatis selesai', false, 2200); };
+  const runBlock = async start => {
     if (tok !== subs.tok) return;
     const end = TOTAL - (start + BLOCK) < 5 * SR ? TOTAL : start + BLOCK;
     const base = start / SR, span = (end - start) / TOTAL, from = start / TOTAL;
     const lang = subs.lang === 'auto' && subs.detected ? subs.detected : subs.lang;
-    const chunk = audio.slice(start, end);
+    let chunk;
+    try { chunk = await source.read(start, end); } catch (e) { if (tok === subs.tok) audioFail(e); return; }
+    if (tok !== subs.tok) return;
     const w = new Worker('sub-worker.js', { type: 'module' }); subs.job = w;
-    const pct = prog => Math.min(100, Math.round((from + span * prog) * 100));
+    const pct = prog => { const v = Math.min(100, Math.round((from + span * prog) * 100)), g = subs.prog; if (g) { g.p = v; g.done = Math.min(g.tot, (from + span * prog) * TOTAL / SR); } return v; };
+    if (subs.prog && !subs.prog.t0) { subs.prog.t0 = Date.now(); subs.prog.a0 = start / SR; subs.prog.done = start / SR; subs.prog.p = Math.round(from * 100); }
     w.onmessage = ev => {
       const d = ev.data; if (tok !== subs.tok) return;
       if (d.t === 'lang') { subs.detected = d.lang; subStat('Bahasa terdeteksi: ' + langName(d.lang)); subPaint(); }
@@ -1038,19 +1815,25 @@ async function subAuto() {
       else if (d.t === 'part') {
         const off = base + d.off;
         for (const c of d.chunks) { const tx = subTidy(c.text); if (!tx) continue; const a = off + (c.timestamp[0] || 0); let b = c.timestamp[1] != null ? off + c.timestamp[1] : Math.min(off + d.len, a + 3); if (b <= a) b = a + 2; subs.cues.push({ s: a, e: b, t: tx }); }
-        subStat('Mengenali suara… ' + pct(d.prog) + '%'); jobMark({ m: subs.model, st: 'asr', p: pct(d.prog) }); subPaint(); subRender();
+        const pp = pct(d.prog); subStat('Mengenali suara… ' + pp + '%' + saveWarn); jobMark({ m: subs.model, st: 'asr', p: pp }); subPaint(); subRender();
       } else if (d.t === 'done') {
         w.terminate();
-        if (end < TOTAL) { subSave(); runBlock(end); return; }
-        subs.job = null; audio = null; jobMark(null); subSave(); subPaint(); subStat('Selesai · ' + subs.cues.length + ' baris' + (subs.detected ? ' · bahasa ' + langName(subs.detected) : '') + '. Tersimpan untuk video ini.'); toast('Subtitle otomatis selesai', false, 2200);
+        if (end < TOTAL) {
+          subs.part.t = end / SR; subs.part.n = subs.cues.length; if (subs.prog) { subs.prog.blocks++; subs.prog.done = end / SR; subs.prog.p = Math.round(end / TOTAL * 100); } jobPaint();
+          saveWarn = partWrite() ? '' : ' · penyimpanan penuh, hasil sementara tidak tersimpan';
+          runBlock(end); return;
+        }
+        finish();
       }
-      else if (d.t === 'err') fail(!navigator.onLine || /fetch|network|load failed|Failed to/i.test(d.m) ? 'Model belum ada di perangkat. Hubungkan internet sekali untuk mengunduhnya, setelah itu bisa offline.' : 'Gagal: ' + d.m, w);
+      else if (d.t === 'err') fail(!navigator.onLine || /fetch|network|load failed|Failed to/i.test(d.m) ? 'Model belum ada di perangkat. Hubungkan internet sekali untuk mengunduhnya, setelah itu bisa offline.' : 'Subtitle gagal dibuat. Coba lagi; bila terulang, pakai model "Cepat" atau video yang lebih pendek.', w, d.m);
     };
-    w.onerror = () => { if (tok !== subs.tok) return; fail('Pembuat subtitle tidak bisa dimulai di peramban ini.', w); };
+    w.onerror = () => { if (tok !== subs.tok) return; fail('Pembuat subtitle tidak bisa dimulai di peramban ini.', w, 'Worker onerror', 'SUB-WORKER'); };
     w.postMessage({ model: subs.model, lang, audio: chunk }, [chunk.buffer]);
   };
-  subPaint(); subStat('Menyiapkan model…');
-  runBlock(0);
+  const first = resume ? Math.round(subs.part.t * SR) : 0;
+  if (first >= TOTAL) { finish(); return; }
+  subPaint(); subStat(resume ? 'Melanjutkan dari menit ' + fmt(first / SR) + '…' : 'Menyiapkan model…');
+  runBlock(first);
 }
 /* ---------- Pusat unduhan model (agar subtitle otomatis bisa offline) ---------- */
 const LANGS = { english: 'Inggris', russian: 'Rusia', indonesian: 'Indonesia', german: 'Jerman', french: 'Prancis', spanish: 'Spanyol', arabic: 'Arab', japanese: 'Jepang', korean: 'Korea', chinese: 'Mandarin', malay: 'Melayu', turkish: 'Turki', portuguese: 'Portugis', italian: 'Italia', dutch: 'Belanda', hindi: 'Hindi', ukrainian: 'Ukraina' };
@@ -1061,6 +1844,7 @@ const MODELS = [
   { id: 'Xenova/whisper-small', n: 'Sangat akurat', mb: '±250 MB', d: 'Terbaik untuk Jepang & Rusia, lebih lambat' },
   { id: 'Xenova/nllb-200-distilled-600M', kind: 'tr', n: 'Terjemahan offline (opsional)', mb: '±900 MB', d: 'Tidak wajib: terjemahan online dipakai saat ada internet. Butuh memori besar' }
 ];
+const RISK_ID = 'Xenova/whisper-small';
 const mdl = { ok: {}, dl: null, rows: {} };
 const mbOf = b => (b / 1048576).toFixed(b > 1e8 ? 0 : 1).replace('.', ',');
 async function modelCached(m) {
@@ -1072,8 +1856,8 @@ async function modelCached(m) {
 MODELS.forEach(m => {
   const r = document.createElement('div'); r.className = 'mdl'; r.setAttribute('role', 'button'); r.tabIndex = 0;
   r.innerHTML = '<b></b><button type="button" class="mb"></button><small></small><button type="button" class="rm">Hapus dari perangkat</button><i class="bar"></i>';
-  r.onclick = e => { if (e.target.closest('.mb,.rm') || m.kind === 'tr') return; subs.model = m.id; store.set('subModel', m.id); mdlPaint(); };
-  r.querySelector('.mb').onclick = e => { e.stopPropagation(); if (mdl.ok[m.id] && !mdl.dl) { if (m.kind !== 'tr') { subs.model = m.id; store.set('subModel', m.id); mdlPaint(); } } else subDownload(m.id); };
+  r.onclick = e => { if (e.target.closest('.mb,.rm') || m.kind === 'tr') return; if (m.id === RISK_ID && devRisky() && mdl.ok[m.id]) toast('Model ini butuh memori besar. Bila halaman mati sendiri, pakai Cepat atau Akurat', true, 4200); subs.model = m.id; store.set('subModel', m.id); subs.modelAuto = false; mdlPaint(); };
+  r.querySelector('.mb').onclick = e => { e.stopPropagation(); if (mdl.ok[m.id] && !mdl.dl) { if (m.kind !== 'tr') { if (m.id === RISK_ID && devRisky()) toast('Model ini butuh memori besar. Bila halaman mati sendiri, pakai Cepat atau Akurat', true, 4200); subs.model = m.id; store.set('subModel', m.id); subs.modelAuto = false; mdlPaint(); } } else subDownload(m.id); };
   const rm = r.querySelector('.rm'); let rmT = 0;
   rm.onclick = async e => {
     e.stopPropagation();
@@ -1100,20 +1884,36 @@ function mdlPaint() {
     r.querySelector('.mb').textContent = dl ? 'Batal ' + mdl.dl.p + '%' : ok ? '✓ Offline' : 'Unduh ' + m.mb;
     r.querySelector('small').textContent = dl ? (mdl.dl.total ? mbOf(mdl.dl.loaded) + ' / ' + mbOf(mdl.dl.total) + ' MB' : 'Menyiapkan…') : ok ? 'Tersedia offline · ' + m.d : m.d;
     r.querySelector('.bar').style.width = dl ? mdl.dl.p + '%' : '0';
+    if (m.id === RISK_ID && devRisky() && !dl) r.querySelector('small').textContent += ' · berisiko di perangkat ini (memori besar)';
   });
+  const nt = el.subDevNote; nt.hidden = !subs.modelAuto;
+  if (subs.modelAuto) { const mm = MODELS.find(x => x.id === subs.model); nt.textContent = devRisky() ? 'Dipilih otomatis untuk perangkat ini: model "' + (mm ? mm.n : '') + '" (hemat memori, cocok untuk iPad dan ponsel). Ketuk model lain bila ingin hasil lebih tepat.' : 'Dipilih otomatis untuk komputer ini: model "' + (mm ? mm.n : '') + '". Ketuk model lain bila perlu.'; }
 }
 async function mdlRefresh() { for (const m of MODELS) mdl.ok[m.id] = await modelCached(m.id); mdl.checked = true; mdlPaint(); }
+/* Peringatan (bukan blokir) bila model "Sangat akurat" dipilih/diunduh di perangkat berisiko */
+let riskOk = false;
+async function riskCheck(id) {
+  if (id !== RISK_ID || !devRisky() || riskOk) return true;
+  const c = await askBox(el.mRisk, [[el.rkSafe, 'safe'], [el.rkGo, 'go']]);
+  if (c === 'go') { riskOk = true; return true; }
+  if (c === 'safe') { const b = MODELS[1]; subs.model = b.id; store.set('subModel', b.id); subs.modelAuto = false; mdlPaint(); if (!mdl.ok[b.id]) subDownload(b.id); return false; }
+  return false;
+}
 async function subDownload(id) {
   if (mdl.dl) { const same = mdl.dl.model === id; mdl.dl.w.terminate(); mdl.dl = null; mdlPaint(); if (same) { subStat('Unduhan dibatalkan. Bagian yang sudah selesai tetap tersimpan.'); return; } }
+  if (!(await riskCheck(id))) return;
+  errClear('MODEL');
   if (!navigator.onLine) { toast('Butuh internet untuk mengunduh model', true, 2800); subStat('Anda sedang offline. Hubungkan internet untuk mengunduh model.'); return; }
   try { if (navigator.storage && navigator.storage.persist) await navigator.storage.persist(); } catch {}
   const w = new Worker('sub-worker.js', { type: 'module' }); mdl.dl = { w, model: id, p: 0, loaded: 0, total: 0 }; mdlPaint(); subStat('Mengunduh model… tetap buka aplikasi sampai selesai.');
-  const fail = why => { try { w.terminate(); } catch {} mdl.dl = null; mdlPaint(); const m = (typeof why === 'string' && why) ? why : 'pekerja subtitle gagal dimuat (cek vendor/transformers.web.min.js)'; console.error('Unduh model gagal:', m); subStat('Unduhan gagal: ' + m); toast('Unduhan gagal', true, 2800); };
+  const fail = why => { try { w.terminate(); } catch {} mdl.dl = null; mdlPaint(); const m = (typeof why === 'string' && why) ? why : 'pekerja subtitle gagal dimuat (cek vendor/transformers.web.min.js)'; console.error('Unduh model gagal:', m);
+    const net = !navigator.onLine || /fetch|network|load failed|Failed to/i.test(m);
+    reportError('MODEL-UNDUH', net ? 'Unduhan model gagal: koneksi internet putus atau tertahan. Hubungkan internet lalu ketuk Unduh lagi. Bagian yang sudah terunduh tidak perlu diulang.' : 'Unduhan model gagal. Coba lagi; bila tetap gagal, ketuk Segarkan di Pengaturan lalu unduh ulang.', { detail: m, toast: 'Unduhan model gagal. Penjelasan ada di menu CC' }); };
   w.onmessage = ev => {
     const d = ev.data; if (!mdl.dl || mdl.dl.w !== w) return;
     if (d.t === 'dl') { Object.assign(mdl.dl, { p: d.p, loaded: d.loaded, total: d.total }); mdlPaint(); }
-    else if (d.t === 'dldone') { w.terminate(); mdl.dl = null; const isTr = id === TR.id; if (!isTr) { subs.model = id; store.set('subModel', id); }
-      mdlRefresh().then(() => { subStat(isTr ? 'Model terjemahan siap. Subtitle akan diterjemahkan ke Indonesia, juga saat offline.' : 'Model siap. Subtitle otomatis kini bisa dipakai tanpa internet.'); toast('Model tersimpan, siap offline', false, 2600); if (isTr) { trFail = false; trPump(); } else if (subs.want) { subs.want = false; subAuto(); } }); }
+    else if (d.t === 'dldone') { w.terminate(); mdl.dl = null; const isTr = id === TR.id; if (!isTr) { subs.model = id; store.set('subModel', id); subs.modelAuto = false; }
+      mdlRefresh().then(() => { subStat(isTr ? 'Model terjemahan siap. Subtitle akan diterjemahkan ke Indonesia, juga saat offline.' : 'Model siap. Subtitle otomatis kini bisa dipakai tanpa internet.'); toast('Model tersimpan, siap offline', false, 2600); if (isTr) { trFail = false; trPump(); } else if (subs.want) { subs.want = false; subAuto(subs.wantResume); } }); }
     else if (d.t === 'err') fail(d.m);
   };
   w.onerror = fail;
@@ -1125,7 +1925,7 @@ mdlRefresh();
   const nm = (MODELS.find(x => x.id === j.m) || {}).n || 'ini';
   const small = j.m !== 'Xenova/whisper-tiny';
   setTimeout(() => {
-    subStat('Halaman dimuat ulang oleh perangkat saat mengenali suara (' + (j.st === 'audio' ? 'membaca audio' : j.p + '%') + ', model "' + nm + '"). Penyebab paling umum: memori perangkat habis.' + (small ? ' Coba model "Cepat" dan matikan "Mulai otomatis".' : ' Coba video yang lebih pendek dan matikan "Mulai otomatis".'));
+    subStat('Halaman dimuat ulang oleh perangkat saat mengenali suara (' + (j.st === 'audio' ? 'membaca audio' : j.p + '%') + ', model "' + nm + '"). Penyebab paling umum: memori perangkat habis.' + (small ? ' Coba model "Cepat" dan matikan "Mulai otomatis".' : ' Coba video yang lebih pendek dan matikan "Mulai otomatis".') + (Object.keys(store.get('subPart', {})).length ? ' Hasil yang sudah jadi tersimpan: buka video yang sama, lalu ketuk "Lanjutkan" di menu CC.' : ''));
     toast('Halaman dimuat ulang saat membuat subtitle (memori habis?)', true, 5200);
   }, 700);
 })();
@@ -1133,18 +1933,87 @@ addEventListener('online', () => { if (!mdl.dl) mdlPaint(); });
 /* ---------- Terjemahan ke Indonesia (offline, NLLB) ---------- */
 const TR = MODELS.find(m => m.kind === 'tr');
 const NLLB = { english: 'eng_Latn', russian: 'rus_Cyrl', japanese: 'jpn_Jpan', german: 'deu_Latn', french: 'fra_Latn', spanish: 'spa_Latn', arabic: 'arb_Arab', korean: 'kor_Hang', chinese: 'zho_Hans', malay: 'zsm_Latn', turkish: 'tur_Latn', portuguese: 'por_Latn', italian: 'ita_Latn', dutch: 'nld_Latn', hindi: 'hin_Deva', ukrainian: 'ukr_Cyrl' };
-let trW = null, trBusy = false, trFail = false, trHint = false, trSeq = 0, trSaved = 0, trJob = null, trOnlineBad = false;
-/* Terjemahan online (ringan, tanpa model di perangkat). Teks subtitle dikirim ke layanan terjemahan Google. */
-async function trOnline(t) {
-  const ac = new AbortController(), to = setTimeout(() => ac.abort(), 9000);
+let trW = null, trBusy = false, trFail = false, trHint = false, trSeq = 0, trSaved = 0, trJob = null, trVia = '', trWhy = '';
+/* Terjemahan online (ringan, tanpa model di perangkat). Hanya teks baris subtitle yang dikirim (tanpa nama video, tanpa data lain).
+   Urutan layanan, semuanya tanpa kunci API: (1) Google gtx (tidak resmi) -> (2) MyMemory (cadangan) -> (3) model NLLB di perangkat bila ada.
+   Layanan yang gagal dilewati sementara (`bad` = waktu sampai kapan), lalu dicoba lagi otomatis. */
+const TR_ISO = { english: 'en', russian: 'ru', japanese: 'ja', german: 'de', french: 'fr', spanish: 'es', arabic: 'ar', korean: 'ko', chinese: 'zh-CN', malay: 'ms', turkish: 'tr', portuguese: 'pt', italian: 'it', dutch: 'nl', hindi: 'hi', ukrainian: 'uk' };
+const trErr = (m, quota) => { const e = new Error(m); e.quota = !!quota; return e; };
+const trHasText = t => /\p{L}/u.test(t);                 // baris tanpa huruf (♪, tanda baca) tidak perlu dikirim
+async function trFetchJson(url, ms) {
+  const ac = new AbortController(), to = setTimeout(() => ac.abort(), ms || 9000);
   try {
-    const r = await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=id&dt=t&q=' + encodeURIComponent(t), { signal: ac.signal });
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    const j = await r.json();
-    return (j[0] || []).map(x => x[0] || '').join('').trim();
-  } finally { clearTimeout(to); }
+    const r = await fetch(url, { signal: ac.signal });
+    if (r.status === 429) throw trErr('dibatasi (HTTP 429)', true);
+    if (!r.ok) throw trErr('HTTP ' + r.status);
+    return await r.json();
+  } catch (e) { if (e.name === 'AbortError') throw trErr('waktu habis'); throw e; }
+  finally { clearTimeout(to); }
 }
-addEventListener('online', () => { trOnlineBad = false; trFail = false; });
+async function trGtx(t) {
+  if (!trHasText(t)) return t;
+  const j = await trFetchJson('https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=id&dt=t&q=' + encodeURIComponent(t));
+  const out = (j[0] || []).map(x => x[0] || '').join('').trim();
+  if (!out) throw trErr('jawaban kosong');
+  return out;
+}
+/* MyMemory: maks ±500 byte per permintaan, jadi teks dipecah per kalimat/kata (≤ 450 byte). Jatah gratis tanpa kunci: ±5.000 karakter per hari. */
+function trChunks(t, max) {
+  const enc = new TextEncoder(), parts = [];
+  let cur = '';
+  const toks = [];
+  for (const w of t.split(/(?<=[。！？])|(?<=[.!?])\s+|\s+/)) {
+    if (!w) continue;
+    if (enc.encode(w).length <= max) { toks.push(w); continue; }
+    let piece = '';                                    // satu potongan tanpa spasi yang terlalu panjang: dipotong per huruf
+    for (const ch of w) { if (enc.encode(piece + ch).length > max) { toks.push(piece); piece = ''; } piece += ch; }
+    if (piece) toks.push(piece);
+  }
+  for (const w of toks) {
+    const nx = cur ? cur + ' ' + w : w;
+    if (enc.encode(nx).length <= max) cur = nx; else { if (cur) parts.push(cur); cur = w; }
+  }
+  if (cur) parts.push(cur);
+  return parts;
+}
+async function trMyMemory(t, code) {
+  if (!trHasText(t)) return t;
+  const out = [];
+  for (const part of trChunks(t, 450)) {
+    const j = await trFetchJson('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(part) + '&langpair=' + encodeURIComponent(code + '|id'));
+    const st = Number(j.responseStatus), tx = (j.responseData && j.responseData.translatedText || '').trim();
+    if (st === 429 || j.quotaFinished || /MYMEMORY WARNING|YOU USED ALL AVAILABLE/i.test(tx)) throw trErr('jatah harian habis', true);
+    if (st !== 200 || !tx) throw trErr('galat ' + (j.responseStatus || '?'));
+    out.push(tx);
+  }
+  return out.join(' ');
+}
+const TR_PROV = [
+  { id: 'gtx', name: 'Google', bad: 0, run: (texts) => Promise.all(texts.map(trGtx)) },
+  { id: 'mm', name: 'MyMemory', bad: 0, need: true, run: async (texts, code) => { const o = []; for (const t of texts) { o.push(await trMyMemory(t, code)); } return o; } }
+];
+const trAllBad = () => { const n = Date.now(); return TR_PROV.every(p => p.bad > n); };
+const trResetProv = () => { TR_PROV.forEach(p => p.bad = 0); trWhy = ''; };
+async function trOnlineBatch(texts, src) {
+  const code = TR_ISO[src] || '';
+  let quotaAll = true, any = false;
+  for (const p of TR_PROV) {
+    if (p.bad > Date.now()) continue;
+    if (p.need && !code) continue;
+    any = true;
+    try {
+      const out = await p.run(texts, code);
+      trVia = p.id; return out;
+    } catch (e) {
+      p.bad = Date.now() + (e.quota ? 6 * 3600e3 : 5 * 60e3);   // jatah habis: istirahat 6 jam; gagal biasa: 5 menit
+      p.quota = !!e.quota; trWhy = p.name + ' ' + e.message;
+      if (!e.quota) quotaAll = false;
+    }
+  }
+  const e = trErr(trWhy || 'semua layanan online tidak tersedia', any && quotaAll);
+  throw e;
+}
+addEventListener('online', () => { trResetProv(); trFail = false; });
 const trStat = m => { el.subTrStat.textContent = m; };
 function trLang() {
   let l = subs.detected || (subs.lang !== 'auto' ? subs.lang : '');
@@ -1157,8 +2026,8 @@ function trLang() {
 }
 function trPump() {
   const c = subs.cues;
-  if (trBusy || trFail || subs.show === 'orig' || !c.length || !mdl.checked) return;
-  const useOnline = navigator.onLine && !trOnlineBad;
+  if (edTyping || trBusy || trFail || subs.show === 'orig' || !c.length || !mdl.checked) return;
+  const useOnline = navigator.onLine && !trAllBad();
   if (!useOnline && subs.job) { trStat('Terjemahan menunggu pengenalan suara selesai (agar memori perangkat cukup)…'); return; }
   if (!useOnline && !mdl.ok[TR.id]) {
     if (mdl.dl) return;
@@ -1174,15 +2043,20 @@ function trPump() {
   const done = c.filter(x => x.id != null).length;
   if (!pick.length) { trStat('Terjemahan Indonesia selesai · ' + done + ' baris'); return; }
   if (useOnline) {
+    const txt0 = pick.map(x => x.t);
     trBusy = true; trJob = { id: ++trSeq, cues: pick };
-    trStat('Menerjemahkan ke Indonesia (online)… ' + done + '/' + c.length);
-    Promise.all(pick.map(x => trOnline(x.t))).then(out => {
-      pick.forEach((cu, i) => { cu.id = (out[i] || cu.t).trim(); });
-      subShown = '\0'; subRender(); if (Date.now() - trSaved > 15000) { trSaved = Date.now(); subSave(); }
-    }).catch(() => {
-      trOnlineBad = true;
-      if (mdl.ok[TR.id]) trStat('Terjemahan online gagal, beralih ke model di perangkat…');
-      else { trFail = true; trStat('Terjemahan online gagal. Periksa koneksi, lalu ketuk salah satu tombol tampilan untuk mencoba lagi.'); }
+    trStat('Menerjemahkan ke Indonesia (' + (trVia === 'mm' ? 'online, layanan cadangan MyMemory' : 'online') + ')… ' + done + '/' + c.length);
+    trOnlineBatch(pick.map(x => x.t), src).then(out => {
+      pick.forEach((cu, i) => { if (cu.t === txt0[i] && subs.cues.includes(cu)) cu.id = (out[i] || cu.t).trim(); }); errClear('TERJ');
+      subShown = '\0'; subRender(); subExpPaint(); if (Date.now() - trSaved > 15000) { trSaved = Date.now(); subSave(); }
+    }).catch(e => {
+      if (mdl.ok[TR.id]) { trStat('Terjemahan online gagal (' + e.message + '), beralih ke model di perangkat…'); reportError('TERJ-ONLINE', 'Terjemahan online gagal, dialihkan ke model di perangkat.', { detail: e.message, quiet: true }); }
+      else {
+        trFail = true;
+        reportError('TERJ-ONLINE', e.quota
+          ? 'Jatah terjemahan online hari ini habis. Coba lagi besok, atau unduh model terjemahan offline di bagian Model.'
+          : 'Terjemahan online gagal. Periksa koneksi internet, lalu ketuk salah satu tombol tampilan (Asli / Indonesia / Dua bahasa) untuk mencoba lagi.', { detail: e.message, toast: 'Terjemahan gagal. Penjelasan ada di menu CC' });
+      }
     }).finally(() => { trBusy = false; trJob = null; });
     return;
   }
@@ -1191,33 +2065,56 @@ function trPump() {
     trW.onmessage = ev => {
       const d = ev.data; if (!trJob || d.id !== trJob.id && d.t === 'tpart') return;
       trBusy = false;
-      if (d.t === 'tpart') { trJob.cues.forEach((cu, i) => { cu.id = (d.out[i] || cu.t).trim(); }); subShown = '\0'; subRender(); if (Date.now() - trSaved > 15000) { trSaved = Date.now(); subSave(); } }
-      else if (d.t === 'terr') { trFail = true; trStat('Terjemahan gagal: ' + d.m + '. Ketuk salah satu tombol tampilan untuk mencoba lagi.'); }
+      if (d.t === 'tpart') { trJob.cues.forEach((cu, i) => { if (cu.t === trJob.txt[i] && subs.cues.includes(cu)) cu.id = (d.out[i] || cu.t).trim(); }); subShown = '\0'; subRender(); if (Date.now() - trSaved > 15000) { trSaved = Date.now(); subSave(); } }
+      else if (d.t === 'terr') { trFail = true; reportError('TERJ-NLLB', 'Terjemahan offline gagal. Ketuk salah satu tombol tampilan untuk mencoba lagi. Bila terulang, hapus lalu unduh ulang model terjemahan.', { detail: d.m, toast: 'Terjemahan gagal. Penjelasan ada di menu CC' }); }
       trJob = null;
     };
-    trW.onerror = () => { trBusy = false; trFail = true; trStat('Pembuat terjemahan tidak bisa dimulai di peramban ini.'); };
+    trW.onerror = () => { trBusy = false; trFail = true; reportError('TERJ-WORKER', 'Pembuat terjemahan offline tidak bisa dimulai di peramban ini. Terjemahan online tetap bisa dipakai bila ada internet.', { detail: 'Worker onerror', toast: 'Terjemahan gagal. Penjelasan ada di menu CC' }); };
   }
-  trBusy = true; trJob = { id: ++trSeq, cues: pick };
+  trBusy = true; trJob = { id: ++trSeq, cues: pick, txt: pick.map(x => x.t) };
   trStat('Menerjemahkan ke Indonesia… ' + done + '/' + c.length + (done ? '' : ' (memuat model, ±1 menit pertama)'));
   trW.postMessage({ cmd: 'translate', model: TR.id, src: NLLB[src], texts: pick.map(x => x.t), id: trJob.id });
 }
 setInterval(trPump, 1200);
-$$('#subShow .chip').forEach(b => b.onclick = () => { subs.show = b.dataset.sh; store.set('subShow', subs.show); trFail = false; trOnlineBad = false; trHint = false; subShown = '\0'; subPaint(); mdlPaint(); subRender(); if (subs.show === 'orig') trStat(''); else trPump(); });
+$$('#subShow .chip').forEach(b => b.onclick = () => { subs.show = b.dataset.sh; store.set('subShow', subs.show); trFail = false; trResetProv(); trHint = false; subShown = '\0'; subPaint(); mdlPaint(); subRender(); if (subs.show === 'orig') trStat(''); else trPump(); });
 
 
 el.btnSub.addEventListener('click', e => { mdlRefresh(); e.stopPropagation(); el.popRate.classList.remove('open'); el.popSub.classList.toggle('open'); showControls(); });
 el.btnRate.addEventListener('click', () => el.popSub.classList.remove('open'));
 document.addEventListener('pointerdown', e => { if (!e.target.closest('#popSub,#btnSub')) el.popSub.classList.remove('open'); });
 el.popSub.addEventListener('click', e => e.stopPropagation());
+/* Panel CC harus muat di dalam pemutar (di iPad tegak/ponsel bagian atasnya dulu terpotong). Bila ruang di atas
+   bilah kontrol terlalu sempit, panel menutupi bilah kontrol juga; ketuk di luar panel untuk menutupnya. */
+function fitPop() {
+  const p = el.popSub; if (!p.classList.contains('open') || !p.offsetParent) return;
+  const pl = el.player.getBoundingClientRect(), base = p.offsetParent.getBoundingClientRect();
+  const above = base.top - pl.top - 12, low = above < 260;
+  const bottom = low ? (Math.round(base.bottom - pl.bottom) + 6) + 'px' : '';
+  const max = Math.floor(Math.min(560, low ? pl.height - 12 : above)) + 'px';
+  if (p.style.bottom !== bottom) p.style.bottom = bottom;
+  if (p.style.maxHeight !== max) p.style.maxHeight = max;
+}
+new MutationObserver(fitPop).observe(el.popSub, { attributes: true, attributeFilter: ['class'] });
+if (window.ResizeObserver) new ResizeObserver(fitPop).observe(el.player);
 el.subOpen.onclick = () => el.subFile.click();
 el.subFile.onchange = () => { const f = el.subFile.files[0]; el.subFile.value = ''; if (f) subLoadFile(f); };
-el.subAutoB.onclick = subAuto;
+el.subAutoB.onclick = () => subAuto();
+el.subProgX.onclick = jobCancelTap;
+el.subResumeB.onclick = () => subAuto(true);
+let resumeXT = 0;
+el.subResumeX.onclick = () => {
+  const b = el.subResumeX, reset = () => { clearTimeout(resumeXT); b.classList.remove('sure'); b.textContent = 'Jangan lanjutkan'; };
+  if (!b.classList.contains('sure')) { b.classList.add('sure'); b.textContent = 'Ketuk lagi (baris yang jadi tetap disimpan)'; resumeXT = setTimeout(reset, 3500); return; }
+  reset(); if (subs.job || !subs.part) return;
+  partFinish(); subPaint(); subStat(subs.cues.length ? 'Baris yang sudah jadi disimpan sebagai subtitle video ini.' : 'Data sementara dihapus.');
+};
 el.subOnB.onclick = () => { subs.on = !subs.on; subShown = '\0'; subPaint(); subRender(); };
 el.subSzM.onclick = () => { subs.size = clamp(subs.size - 10, 60, 250); store.set('subSize', subs.size); subPaint(); };
 el.subSzP.onclick = () => { subs.size = clamp(subs.size + 10, 60, 250); store.set('subSize', subs.size); subPaint(); };
 el.subDlM.onclick = () => { subs.delay = Math.round((subs.delay - 0.5) * 10) / 10; subShown = '\0'; subPaint(); subRender(); };
 el.subDlP.onclick = () => { subs.delay = Math.round((subs.delay + 0.5) * 10) / 10; subShown = '\0'; subPaint(); subRender(); };
 bindSwitch(el.subAutoStart, () => subs.auto, v => { subs.auto = v; store.set('subAuto', v); });
+el.subExpSrt.onclick = () => subExport('srt'); el.subExpVtt.onclick = () => subExport('vtt');
 el.subLang.value = subs.lang; el.subLang.onchange = () => { subs.lang = el.subLang.value; store.set('subLang', subs.lang); };
 addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey || (e.target.closest && e.target.closest('input,textarea,select'))) return;
@@ -1258,7 +2155,7 @@ video.addEventListener('error', () => {
   const c = video.error && video.error.code;
   const msg = !video.getAttribute('src') ? '' :
     c === 4 ? 'Format video tidak didukung browser ini' : c === 3 ? 'Video rusak atau tidak bisa didekode' : c === 2 ? 'Gangguan jaringan saat memuat video' : 'Video tidak dapat diputar';
-  if (msg) { toast(msg, true, 3600); if (!S.hasVideo) { el.player.classList.remove('has-video'); S.title = ''; el.title.textContent = 'Belum ada video'; } }
+  if (msg) { reportError('VIDEO-' + (c ? 'KODE' + c : 'MUAT'), msg + (c === 4 ? '. Coba video berformat MP4 (H.264).' : c === 3 ? '. Coba berkas lain atau ubah ke MP4.' : c === 2 ? '. Periksa internet atau pilih ulang berkasnya.' : ''), { detail: 'MediaError ' + (c || '-') + (video.error && video.error.message ? ' ' + video.error.message : ''), toast: msg }); if (!S.hasVideo) { el.player.classList.remove('has-video'); S.title = ''; el.title.textContent = 'Belum ada video'; } }
 });
 video.addEventListener('play', () => { setPS('pause'); syncRecorder(); kick(); resetIdle(); });
 video.addEventListener('playing', () => { el.player.classList.remove('waiting'); setPS('pause'); syncRecorder(); kick(); });
@@ -1271,7 +2168,8 @@ video.addEventListener('stalled', syncRecorder);
 video.addEventListener('progress', updateBuffered);
 video.addEventListener('ended', () => {
   setPS('replay'); showControls(); updateTime(); syncRecorder();
-  if (S.rec.recorder && !cfg.recAfter) endSession('selesai');
+  const held = !!(S.hold && S.hold.live);
+  if ((S.rec.recorder || held) && !cfg.recAfter) { endSession('selesai'); if (held && S.hold) S.hold.live = false; }
   else if (S.rec.recorder) { wlOn(); toast('Video selesai. Rekaman tetap berjalan', false, 3200); }
 });
 video.addEventListener('ratechange', () => { /* disinkronkan lewat setRate */ });
@@ -1286,13 +2184,18 @@ async function startPlayback() {
   S.starting = true;
   try {
     if (video.ended) video.currentTime = 0;
-    if (cfg.rec && !S.rec.recorder && !S.manualStop && !S.skipRec) {
+    if (cfg.rec && !S.rec.recorder && !S.manualStop && !S.skipRec && !S.hold) {
       if (!cfg.consent) {
         const r = await askConsent();
         if (r === null) return;
         if (r === 'skip') S.skipRec = true;
       }
-      if (!S.skipRec) await beginSession();
+      if (!S.skipRec && subs.job && !S.recKeep) {      // subtitle sedang dibuat: tanya sebelum menyalakan kamera
+        const c = await askSubRec();
+        if (c === null) return;
+        if (c === 'keep') S.recKeep = true; else if (subs.job) await recPause();
+      }
+      if (!S.skipRec && !S.hold) await beginSession();
     }
     try { await video.play(); }
     catch (e) { if (e && e.name === 'NotAllowedError') toast('Ketuk tombol putar sekali lagi', true); else if (e && e.name !== 'AbortError') toast('Video tidak dapat diputar', true); }
@@ -1321,17 +2224,20 @@ function flashPulse() {
 el.player.addEventListener('pointerdown', e => { S.lastPtr = e.pointerType || 'mouse'; });
 let clickT = 0;
 el.player.addEventListener('click', e => {
-  if (e.target.closest('.controls,.bubble,.hud,.big-play,.empty,.prep,.plist')) return;
+  if (e.target.closest('.controls,.bubble,.hud,.big-play,.empty,.prep,.plist,.pop')) return;
   if (!S.hasVideo) return;
-  if (S.lastPtr === 'touch' && el.player.classList.contains('idle')) { showControls(); return; }
   const now = performance.now();
-  if (S.lastPtr === 'touch' && now - clickT < 320) {
-    const r = el.player.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width;
-    if (x < .35) skip(-10); else if (x > .65) skip(10); else toggleFs();
-    clickT = 0; return;
+  if (S.lastPtr === 'touch') {
+    /* Ketuk dua kali (juga saat kontrol tersembunyi): kiri = mundur 10 dtk, kanan = maju 10 dtk, tengah = putar/jeda */
+    if (clickT && now - clickT < 320) {
+      const r = el.player.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width;
+      clickT = 0;
+      if (x < .35) skip(-10); else if (x > .65) skip(10); else togglePlay().then(flashPulse);
+      showControls(); return;
+    }
+    clickT = now; showControls(); return;
   }
   clickT = now;
-  if (S.lastPtr === 'touch') { showControls(); setTimeout(() => { if (clickT === now) { clickT = 0; } }, 330); return; }
   togglePlay().then(() => { flashPulse(); });
 });
 el.player.addEventListener('dblclick', e => {
@@ -1339,6 +2245,35 @@ el.player.addEventListener('dblclick', e => {
   if (S.lastPtr !== 'touch' && S.hasVideo) toggleFs();
 });
 
+/* ---------- Lompat ke waktu tertentu ---------- */
+function goParse(t) {
+  t = (t || '').trim().replace(/[.]/g, ':').replace(/\s+/g, '');
+  if (!t) return NaN;
+  if (/^\d+$/.test(t)) return +t * 60;                 // angka saja = menit
+  const m = /^(?:(\d+):)?(\d+):(\d{1,2})$/.exec(t); if (!m) return NaN;
+  const h = +(m[1] || 0), mi = +m[2], sc = +m[3]; if (sc > 59 || (m[1] != null && mi > 59)) return NaN;
+  return h * 3600 + mi * 60 + sc;
+}
+function goOpen(on) {
+  if (on === false) { el.popGo.classList.remove('open'); return; }
+  if (!S.hasVideo || !S.dur) return;
+  el.popRate.classList.remove('open'); el.popSub.classList.remove('open');
+  el.goDur.textContent = 'durasi ' + fmt(S.dur); el.goIn.value = ''; el.goHint.classList.remove('bad');
+  el.goHint.textContent = 'Tulis menit dan detik (12:30) atau jam (1:05:00). Angka saja dianggap menit.';
+  el.popGo.classList.add('open'); showControls(); setTimeout(() => el.goIn.focus(), 60);
+}
+function goDo() {
+  const v = goParse(el.goIn.value);
+  if (!isFinite(v)) { el.goHint.classList.add('bad'); el.goHint.textContent = 'Format belum benar. Contoh: 12:30 atau 1:05:00.'; return; }
+  if (v > S.dur) { el.goHint.classList.add('bad'); el.goHint.textContent = 'Melebihi durasi video (' + fmt(S.dur) + '). Coba waktu yang lebih awal.'; return; }
+  video.currentTime = clamp(v, 0, Math.max(0, S.dur - 0.05)); updateTime(); kick();
+  el.goIn.blur(); goOpen(false); toast('Lompat ke ' + fmt(v), false, 1600);
+}
+el.time.addEventListener('click', e => { e.stopPropagation(); el.popGo.classList.contains('open') ? goOpen(false) : goOpen(); });
+el.goBtn.addEventListener('click', e => { e.stopPropagation(); goDo(); });
+el.goIn.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); goDo(); } else if (e.key === 'Escape') { e.preventDefault(); goOpen(false); } });
+el.popGo.addEventListener('click', e => e.stopPropagation());
+document.addEventListener('pointerdown', e => { if (!e.target.closest('#popGo,#time')) el.popGo.classList.remove('open'); });
 function skip(dt) {
   if (!S.hasVideo || !S.dur) return;
   const to = clamp(video.currentTime + dt, 0, Math.max(0, S.dur - 0.05));
@@ -1545,7 +2480,7 @@ function showControls() { el.player.classList.remove('idle'); resetIdle(); }
 function resetIdle() {
   clearTimeout(S.idleT);
   S.idleT = setTimeout(() => {
-    if (!video.paused && !S.overControls && !S.scrubbing && !el.popRate.classList.contains('open') && !el.popSub.classList.contains('open') && !fsHold()) el.player.classList.add('idle');
+    if (!video.paused && !S.overControls && !S.scrubbing && !el.popRate.classList.contains('open') && !el.popGo.classList.contains('open') && !el.popSub.classList.contains('open') && !fsHold()) el.player.classList.add('idle');
   }, 2800);
 }
 const fsHold = () => el.controls.contains(document.activeElement) && document.activeElement.matches(':focus-visible') && lastKeyNav;
@@ -1721,7 +2656,7 @@ async function endSession(reason) {
   if (live) endSegment();
   if (reason === 'manual') S.manualStop = true;
   const final = reason === 'silent' || reason === 'error';
-  if (!live && !final) return;
+  if (!live && !final && !(reason === 'selesai' && S.hold && S.hold.live)) return;
   if (final) S.vrec = null;
   const rec = vr.recorder;
   await new Promise(res => {
@@ -1737,13 +2672,65 @@ async function endSession(reason) {
   }
   const dur = vr.accum / 1000;
   const blob = new Blob(vr.chunks, { type: (vr.mime || 'video/webm').split(';')[0] });
-  if (blob.size < 1500 || dur < 0.8) { if (reason !== 'silent') toast('Rekaman terlalu singkat, tidak disimpan', true, 2400); return; }
+  if (blob.size < 1500 || dur < 0.8) { if (reason !== 'silent' && reason !== 'subtitle') toast('Rekaman terlalu singkat, tidak disimpan', true, 2400); return; }
   const dl = final || reason === 'selesai';
   const it = vr.itemId && S.recordings.find(x => x.id === vr.itemId);
   if (it) updateRecording(it, { blob, dur, dl });
   else vr.itemId = addRecording({ blob, dur, videoName: vr.videoName, startedAt: vr.startedAt, mime: blob.type, dl }).id;
 }
 el.hudStop.addEventListener('click', e => { e.stopPropagation(); endSession('manual'); toast('Rekaman diakhiri & disimpan', false, 2000); });
+
+/* ---------- Jeda rekaman selama subtitle dibuat (hemat memori) ----------
+   S.hold = { src, live }: perekaman ditahan. live = kamera sedang merekam saat ditahan.
+   Memakai alur segmen yang sudah ada: kamera dimatikan, rekaman disimpan, perekam (satu file per video) tetap hidup.
+   S.recKeep: pengguna memilih "Tetap merekam" untuk pembuatan subtitle ini. */
+['mRisk', 'rkSafe', 'rkGo', 'rkNo', 'mSubRec', 'srPause', 'srKeep', 'mBig', 'bgWhy', 'bgFast', 'bgGo', 'bgNo'].forEach(id => el[id] = document.getElementById(id));
+/* Dialog pilihan yang juga tampil saat layar penuh (dipindah ke dalam pemutar) */
+const ASK = [el.mSubRec, el.mBig, el.mRisk, el.mSubEd];
+const hostAsk = m => { const h = fsEl() || document.body; if (m.parentNode !== h) h.appendChild(m); };
+ASK.forEach(m => ['pointerdown', 'pointerup', 'click', 'dblclick'].forEach(ev => m.addEventListener(ev, e => e.stopPropagation())));
+['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, () => ASK.forEach(m => { if (m.classList.contains('open')) hostAsk(m); })));
+function askBox(m, choices) {          // choices: [[tombol, nilai]]; null = batal / dialog lain sedang terbuka
+  if (anyModal()) return Promise.resolve(null);
+  return new Promise(res => {
+    modalResolve = res;
+    const done = v => { if (modalResolve === res) modalResolve = null; closeModal(m); res(v); };
+    choices.forEach(([btn, v]) => btn.onclick = () => done(v));
+    hostAsk(m); openModal(m);
+  });
+}
+const askSubRec = () => askBox(el.mSubRec, [[el.srPause, 'pause'], [el.srKeep, 'keep']]);   // 'pause' | 'keep' | null
+function askBig(why) {                                                                    // 'fast' | 'go' | null
+  const canFast = subs.model !== MODELS[0].id;
+  el.bgWhy.textContent = 'Video ini ' + why + '.';
+  el.bgFast.hidden = !canFast; el.bgFast.classList.toggle('primary', canFast); el.bgNo.classList.toggle('primary', !canFast);
+  return askBox(el.mBig, [[el.bgFast, 'fast'], [el.bgGo, 'go']]);
+}
+async function recPause() {
+  const live = !!S.rec.recorder;
+  S.hold = { src: video.src, live };
+  if (live) await endSession('subtitle'); else toast('Video diputar tanpa merekam sampai subtitle selesai', false, 3000);
+  updatePill();
+}
+/* Dipanggil setiap pembuatan subtitle berakhir (selesai, gagal, dibatalkan, video diganti) */
+function recRelease() {
+  S.recKeep = false;
+  const h = S.hold; if (!h) return;
+  setTimeout(async () => {            // ditunda sebentar agar pergantian/penutupan video selesai dulu
+    if (S.hold !== h || subs.job) return;
+    const same = video.src === h.src && S.hasVideo;
+    if (same && document.hidden) return;                        // kamera baru dinyalakan saat aplikasi tampil lagi
+    if (same && h.live && video.ended && !cfg.recAfter) endSession('selesai');
+    S.hold = null; updatePill();
+    if (!same || !cfg.rec || S.rec.recorder || S.starting || S.manualStop || S.skipRec) return;
+    const after = video.ended && cfg.recAfter && h.live;
+    if (!after && (video.paused || video.ended)) { if (h.live && !video.ended) toast('Perekaman dilanjutkan saat video diputar', false, 3000); return; }
+    S.starting = true;
+    try { if (await beginSession()) { syncRecorder(); toast('Perekaman dilanjutkan', false, 2400); } }
+    finally { S.starting = false; }
+  }, 0);
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && S.hold && !subs.job) recRelease(); });
 
 /* ---------- Pratinjau kamera (bubble) ---------- */
 function bubblePos(corner) {
@@ -1805,7 +2792,11 @@ async function resumeRecNow() {
 }
 function setRec(v, announce = true) {
   cfg.rec = !!v; store.set('rec', cfg.rec);
-  if (cfg.rec) { S.skipRec = false; S.manualStop = false; resumeRecNow(); }
+  if (cfg.rec) {
+    S.skipRec = false; S.manualStop = false;
+    if (subs.job || S.hold) { S.hold = null; S.recKeep = true; }   // dinyalakan sendiri saat subtitle dibuat = tetap merekam
+    resumeRecNow();
+  }
   else if (S.rec.recorder) { endSession('manual'); }
   paintRec(); updatePill();
   if (announce) toast(cfg.rec ? 'Rekam reaksi aktif' : 'Rekam reaksi dimatikan');
@@ -1818,8 +2809,8 @@ el.btnCam.addEventListener('click', e => { e.stopPropagation(); setRec(!cfg.rec)
 function updatePill() {
   const live = !!S.rec.recorder, run = live && !el.hud.classList.contains('paused');
   el.pillRec.classList.toggle('on', run);
-  el.pillRec.classList.toggle('ok', cfg.rec && !run && !S.skipRec);
-  el.pillRecT.textContent = !cfg.rec ? 'Rekam reaksi nonaktif' : S.skipRec ? 'Tanpa rekaman (sesi ini)' : live ? (run ? (video.ended ? 'Merekam, video sudah selesai' : 'Sedang merekam reaksi') : 'Rekaman dijeda') : 'Siap merekam saat diputar';
+  el.pillRec.classList.toggle('ok', cfg.rec && !run && !S.skipRec && !S.hold);
+  el.pillRecT.textContent = !cfg.rec ? 'Rekam reaksi nonaktif' : S.hold ? 'Rekaman dijeda selama subtitle dibuat' : S.skipRec ? 'Tanpa rekaman (sesi ini)' : live ? (run ? (video.ended ? 'Merekam, video sudah selesai' : 'Sedang merekam reaksi') : 'Rekaman dijeda') : 'Siap merekam saat diputar';
 }
 
 /* ============================================================
@@ -1954,7 +2945,7 @@ function closeReview() { el.rv.pause(); closeModal(el.mRev); setTimeout(() => { 
 /* ============================================================
    PENGATURAN
    ============================================================ */
-el.btnSettings.onclick = () => { openModal(el.mSet); loadCams(); };
+el.btnSettings.onclick = () => { openModal(el.mSet); loadCams(); svPaint(); };
 bindSwitch(el.swAudio, () => cfg.audio, v => { cfg.audio = v; store.set('audio', v); });
 bindSwitch(el.swPrev, () => cfg.preview, v => { cfg.preview = v; store.set('preview', v); if (S.rec.recorder) { el.bubble.classList.toggle('hid', !v); placeBubble(false); } });
 bindSwitch(el.swStat, () => cfg.status, v => { cfg.status = v; store.set('status', v); el.pillRec.hidden = !v && !afterEnd(); });
@@ -1986,7 +2977,7 @@ async function loadCams() {
    ============================================================ */
 document.addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
-  if (e.key === 'Escape') { const m = anyModal(); if (m) { e.preventDefault(); dismissModal(m); } else if (el.popRate.classList.contains('open')) el.popRate.classList.remove('open'); else if (PL.open) plOpen(false); return; }
+  if (e.key === 'Escape') { const m = anyModal(); if (m) { e.preventDefault(); dismissModal(m); } else if (el.popGo.classList.contains('open')) goOpen(false); else if (el.popRate.classList.contains('open')) el.popRate.classList.remove('open'); else if (PL.open) plOpen(false); return; }
   if (anyModal()) return;
   const t = e.target;
   if (t.matches('input[type=text],input[type=url],select,textarea')) return;
@@ -2004,6 +2995,7 @@ document.addEventListener('keydown', e => {
     case 'ArrowUp': setVolume((video.muted ? 0 : video.volume) + .05); break;
     case 'ArrowDown': setVolume((video.muted ? 0 : video.volume) - .05); break;
     case 'm': case 'M': toggleMute(); break;
+    case 'g': case 'G': if (!e.ctrlKey && !e.metaKey && !e.altKey) { goOpen(); } break;
     case 'f': case 'F': toggleFs(); break;
     case 'p': case 'P': if (!el.btnPip.hidden) el.btnPip.click(); break;
     case 'c': case 'C': setRec(!cfg.rec); break;
@@ -2154,7 +3146,7 @@ async function playIndex(i, auto) {
   try { f = it.file || await it.handle.getFile(); }
   catch { it.bad = true; renderPl(); toast('File tidak bisa dibaca', true, 2400); if (auto) { const n = nextIndex(1, i); if (n >= 0) return playIndex(n, true); } return false; }
   it.bad = false; PL.cur = i; S.plWant = !!auto;
-  loadSource(URL.createObjectURL(f), it.title, true);
+  loadSource(URL.createObjectURL(f), it.title, true, f);
   markCur(); paintPlUi();
   return true;
 }
@@ -2283,6 +3275,19 @@ try {
   window.addEventListener('appinstalled', () => { deferred = null; paintInstall(); toast('Pemutar Video terpasang', false, 2400); });
   matchMedia('(display-mode: standalone)').addEventListener?.('change', paintInstall);
   paintInstall();
+
+  /* Laporan galat: salin / hapus */
+  (() => {
+    const cp = document.getElementById('btnErrCopy'), cl = document.getElementById('btnErrClear'); if (!cp) return;
+    let t = 0;
+    errPaint();
+    cp.onclick = async () => { const ok = await errCopy(); toast(ok ? 'Laporan galat disalin. Tempel ke pesan.' : 'Tidak bisa menyalin otomatis. Coba lagi.', !ok, 2800); };
+    cl.onclick = () => {
+      if (Date.now() - t > 3000) { t = Date.now(); cl.querySelector('span').textContent = 'Ketuk lagi'; setTimeout(() => { cl.querySelector('span').textContent = 'Hapus'; }, 3000); return; }
+      t = 0; store.set('errLog', []); errPaint(); errPanel(false); cl.querySelector('span').textContent = 'Hapus'; toast('Laporan galat dihapus', false, 1800);
+    };
+    el.subErrX.onclick = () => errPanel(false);
+  })();
 
   /* Tombol Segarkan: hapus cache aplikasi (bukan model/rekaman), lepas service worker, muat ulang */
   (() => {

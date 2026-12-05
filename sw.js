@@ -1,5 +1,8 @@
 /* Pemutar Video — service worker: cache-first untuk aplikasi, jaringan untuk sisanya */
-const VERSION = 'cermin-v19';
+const VERSION = 'cermin-v29';
+/* Pustaka subtitle lokal (besar): cache terpisah, tidak ikut terhapus saat VERSION naik. Bila folder vendor/ dibangun ulang, ganti nama ini (vendor-v2, dst). */
+const VENDOR_CACHE = 'vendor-v1';
+const VENDOR = ['./vendor/transformers.web.min.js', './vendor/ort-wasm-simd-threaded.mjs', './vendor/ort-wasm-simd-threaded.wasm'];
 const CORE = [
   './', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png',
@@ -8,7 +11,17 @@ const CORE = [
 ];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'reload' })))));
+  e.waitUntil((async () => {
+    const c = await caches.open(VERSION);
+    await c.addAll(CORE.map(u => new Request(u, { cache: 'reload' })));
+    // vendor/ dicache bila ada (tidak wajib: bila belum ada, pustaka diambil dari jsDelivr)
+    const v = await caches.open(VENDOR_CACHE);
+    await Promise.allSettled(VENDOR.map(async u => {
+      if (await v.match(u)) return;
+      const r = await fetch(u, { cache: 'reload' });
+      if (r && r.ok) await v.put(u, r);
+    }));
+  })());
 });
 
 self.addEventListener('activate', e => {
@@ -41,6 +54,19 @@ self.addEventListener('fetch', e => {
   }
   if (url.origin !== location.origin) return;          // video tautan eksternal tidak dicache
   if (req.headers.has('range')) return;                // jangan ganggu streaming video
+
+  // Pustaka subtitle lokal: cache dulu tanpa unduh ulang (berkas besar)
+  if (url.pathname.includes('/vendor/')) {
+    e.respondWith((async () => {
+      const v = await caches.open(VENDOR_CACHE);
+      const hit = await v.match(req, { ignoreSearch: true });
+      if (hit) return hit;
+      const r = await fetch(req);
+      if (r && r.ok) v.put(req, r.clone());
+      return r;
+    })());
+    return;
+  }
 
   // Navigasi: halaman aplikasi dari cache (abaikan query), perbarui di latar belakang
   if (req.mode === 'navigate') {
