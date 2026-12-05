@@ -36,7 +36,11 @@ async function loadTr(model) {
   });
   trCur = model;
 }
-const guess = tx => { const c = (tx.match(/[\u0400-\u04FF]/g) || []).length, l = (tx.match(/[A-Za-z]/g) || []).length; return c > l ? 'russian' : 'english'; };
+const guess = tx => {   /* cadangan bila Whisper tidak menyebut bahasa: tebak dari huruf */
+  const n = re => (tx.match(re) || []).length;
+  const sc = { japanese: n(/[\u3040-\u30ff]/g), korean: n(/[\uAC00-\uD7AF]/g), chinese: n(/[\u4E00-\u9FFF]/g), russian: n(/[\u0400-\u04FF]/g), arabic: n(/[\u0600-\u06FF]/g), hindi: n(/[\u0900-\u097F]/g), thai: n(/[\u0E00-\u0E7F]/g), greek: n(/[\u0370-\u03FF]/g), hebrew: n(/[\u0590-\u05FF]/g) };
+  if (sc.japanese) sc.chinese = 0;
+  let best = 'english', bv = n(/[A-Za-z]/g); for (const k in sc) if (sc[k] > bv) { best = k; bv = sc[k]; } return best; };
 onmessage = async e => {
   const d = e.data, SR = 16000, SEG = 30 * SR;
   try {

@@ -602,7 +602,6 @@ kbd{font:600 11.5px var(--font);padding:1px 7px;border-radius:6px;background:rgb
             <div class="subgrid" id="subStyles" style="margin-top:12px"><button type="button" class="chip" data-st="bioskop">Bioskop</button><button type="button" class="chip" data-st="kuning">Kuning</button><button type="button" class="chip" data-st="kotak">Kotak</button></div>
             <small class="substat" id="subDevNote" hidden></small>
             <div class="mdls" id="subModels"></div>
-            <div class="fine" style="margin-top:12px"><span class="sl">Bahasa</span><select id="subLang" aria-label="Bahasa suara"><option value="auto">Otomatis (deteksi)</option><option value="english">Inggris</option><option value="russian">Rusia</option><option value="japanese">Jepang</option></select></div>
             <div class="fine"><span class="sl" style="width:auto;flex:1">Mulai otomatis saat video dibuka</span><div class="switch" id="subAutoStart" role="switch" tabindex="0" aria-checked="false"><span class="sw"></span></div></div>
             <small class="substat" id="subStat">Subtitle otomatis berjalan di perangkat. Model diunduh sekali, lalu bisa offline.</small>
             <div class="suberr" id="subErr" role="alert"><b id="subErrT"></b><span id="subErrM"></span><small id="subErrC"></small><button type="button" class="chip" id="subErrX">Tutup</button></div>
@@ -1049,8 +1048,8 @@ function devRisky() {
 const MODEL_SAVED = store.get('subModel', null);
 const MODEL_DEFAULT = devRisky() ? 'Xenova/whisper-tiny' : 'Xenova/whisper-base';
 const subs = { prog: null, modelAuto: !MODEL_SAVED, cues: [], on: true, size: store.get('subSize', 100), delay: 0, job: null, tok: 0, pending: null,
-  style: store.get('subStyle', 'bioskop'), model: MODEL_SAVED || MODEL_DEFAULT, lang: ['english', 'russian', 'japanese', 'auto'].includes(store.get('subLang', 'auto')) ? store.get('subLang', 'auto') : 'auto', auto: store.get('subAuto', false), detected: '', want: false, show: ['id', 'both', 'orig'].includes(store.get('subShow', 'id')) ? store.get('subShow', 'id') : 'id' };
-['popSub','btnSub','subs','subFile','subLbl','subOpen','subAutoB','subOnB','subSzM','subSzV','subSzP','subDlM','subDlV','subDlP','subModels','subAutoStart','subTrStat','mSubEd','edN','edList','edDone','edAdd','edNow','edHint','subEdit','subExpSrt','subExpVtt','subExpHint','subLang','subStat','subErr','subErrT','subErrM','subErrC','subErrX','subResume','subResumeT','subResumeB','subResumeX','subProg','subProgP','subProgE','subProgBar','subProgX','subProgN','subDevNote'].forEach(id => el[id] = document.getElementById(id));
+  style: store.get('subStyle', 'bioskop'), model: MODEL_SAVED || MODEL_DEFAULT, lang: 'auto', auto: store.get('subAuto', false), detected: '', want: false, show: ['id', 'both', 'orig'].includes(store.get('subShow', 'id')) ? store.get('subShow', 'id') : 'id' };
+['popSub','btnSub','subs','subFile','subLbl','subOpen','subAutoB','subOnB','subSzM','subSzV','subSzP','subDlM','subDlV','subDlP','subModels','subAutoStart','subTrStat','mSubEd','edN','edList','edDone','edAdd','edNow','edHint','subEdit','subExpSrt','subExpVtt','subExpHint','subStat','subErr','subErrT','subErrM','subErrC','subErrX','subResume','subResumeT','subResumeB','subResumeX','subProg','subProgP','subProgE','subProgBar','subProgX','subProgN','subDevNote'].forEach(id => el[id] = document.getElementById(id));
 const tcode = t => { const m = /^(?:(\d+):)?(\d+):(\d+)(?:[.,](\d+))?$/.exec((t || '').trim()); return m ? (+(m[1] || 0)) * 3600 + (+m[2]) * 60 + (+m[3]) + (m[4] ? +('0.' + m[4]) : 0) : NaN; };
 const subClean = t => t.replace(/\{[^}]*\}/g, '').replace(/<[^>]+>/g, '').replace(/\\[Nn]/g, '\n').replace(/\\h/g, ' ').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
 function subParse(txt) {
@@ -1756,6 +1755,38 @@ async function subPreflight(srcNow, resume) {
   }
   return source;
 }
+/* ---------- Presisi waktu: rapikan awal/akhir baris ke suara yang sebenarnya ----------
+   Whisper memberi waktu yang longgar (sering 0,2-0,6 dtk lebih awal/lambat, dan akhir baris menggantung di keheningan).
+   Dari audio potongan dihitung kurva energi per 10 ms (env), lalu tiap baris digeser ke awal ucapan terdekat (maks 0,6 dtk)
+   dan akhirnya ditarik ke akhir ucapan (maks 1,5 dtk). Pada suara yang selalu ramai (musik) tidak ada perubahan berarti. */
+const SNAP_F = 100;
+function envOf(a) {
+  const n = Math.floor(a.length / 160), e = new Float32Array(n);
+  for (let i = 0; i < n; i++) { let s = 0; const o = i * 160; for (let k = 0; k < 160; k++) { const v = a[o + k]; s += v * v; } e[i] = Math.sqrt(s / 160); }
+  return e;
+}
+function speechMask(env) {
+  const n = env.length, sm = new Float32Array(n);
+  for (let i = 0; i < n; i++) { let s = 0, c = 0; for (let k = Math.max(0, i - 1); k <= Math.min(n - 1, i + 1); k++) { s += env[k]; c++; } sm[i] = s / c; }
+  const so = Array.from(sm).sort((x, y) => x - y), fl = so[Math.floor(n * 0.2)] || 0, pk = so[Math.floor(n * 0.95)] || 0;
+  const thr = Math.max(0.002, fl + 0.15 * (pk - fl)), sp = new Uint8Array(n);
+  for (let i = 0; i < n; i++) sp[i] = sm[i] > thr ? 1 : 0;
+  for (let i = 0; i < n;) { if (sp[i]) { i++; continue; } let j = i; while (j < n && !sp[j]) j++; if (i > 0 && j < n && j - i <= 12) for (let k = i; k < j; k++) sp[k] = 1; i = j; }   // celah < 120 ms dijembatani
+  for (let i = 0; i < n;) { if (!sp[i]) { i++; continue; } let j = i; while (j < n && sp[j]) j++; if (j - i < 4) for (let k = i; k < j; k++) sp[k] = 0; i = j; }      // bunyi < 40 ms dibuang
+  return sp;
+}
+function snapCue(sp, base, a, b) {
+  const N = sp.length, F = SNAP_F, ia = Math.round((a - base) * F), ib = Math.round((b - base) * F);
+  if (ia < 0 || ib >= N || ib <= ia) return [a, b];
+  let ns = a, ne = b;
+  if (sp[ia]) { let i = ia; while (i > 0 && sp[i - 1] && ia - i < 50) i--; if (!(i > 0 && sp[i - 1])) ns = base + i / F; }       // sudah di dalam ucapan: tarik ke awalnya bila dekat (<0,5 dtk)
+  else { let i = ia; while (i < ib && i - ia < 60 && !sp[i]) i++; if (sp[i] && i < ib) ns = base + i / F; }                           // di keheningan: maju ke awal ucapan (<0,6 dtk)
+  const is = Math.round((ns - base) * F);
+  if (sp[ib]) { let i = ib; while (i < N - 1 && sp[i + 1] && i - ib < 30) i++; if (!(i < N - 1 && sp[i + 1])) ne = base + (i + 1) / F + 0.1; }
+  else { let j = ib; while (j > is && ib - j < 150 && !sp[j]) j--; if (sp[j] && j > is) ne = base + (j + 1) / F + 0.12; }              // di keheningan: tarik mundur ke akhir ucapan (<1,5 dtk)
+  if (ne < ns + 0.3) ne = Math.max(b, ns + 0.5);
+  return [ns, ne];
+}
 async function subAuto(resume) {
   resume = resume === true;
   if (subs.job) { subUserCancel(); return; }
@@ -1804,6 +1835,7 @@ async function subAuto(resume) {
     let chunk;
     try { chunk = await source.read(start, end); } catch (e) { if (tok === subs.tok) audioFail(e); return; }
     if (tok !== subs.tok) return;
+    let mask = null; try { mask = speechMask(envOf(chunk)); } catch {}
     const w = new Worker('sub-worker.js', { type: 'module' }); subs.job = w;
     const pct = prog => { const v = Math.min(100, Math.round((from + span * prog) * 100)), g = subs.prog; if (g) { g.p = v; g.done = Math.min(g.tot, (from + span * prog) * TOTAL / SR); } return v; };
     if (subs.prog && !subs.prog.t0) { subs.prog.t0 = Date.now(); subs.prog.a0 = start / SR; subs.prog.done = start / SR; subs.prog.p = Math.round(from * 100); }
@@ -1814,7 +1846,7 @@ async function subAuto(resume) {
       else if (d.t === 'ready') { subStat('Mengenali suara… ' + pct(0) + '%' + (d.lib ? ' · pustaka ' + (d.lib === 'lokal' ? 'lokal' : 'CDN') : '')); jobMark({ m: subs.model, st: 'asr', p: pct(0) }); }
       else if (d.t === 'part') {
         const off = base + d.off;
-        for (const c of d.chunks) { const tx = subTidy(c.text); if (!tx) continue; const a = off + (c.timestamp[0] || 0); let b = c.timestamp[1] != null ? off + c.timestamp[1] : Math.min(off + d.len, a + 3); if (b <= a) b = a + 2; subs.cues.push({ s: a, e: b, t: tx }); }
+        for (const c of d.chunks) { const tx = subTidy(c.text); if (!tx) continue; const a = off + (c.timestamp[0] || 0); let b = c.timestamp[1] != null ? off + c.timestamp[1] : Math.min(off + d.len, a + 3); if (b <= a) b = a + 2; let ca = a, cb = b; if (mask) { try { [ca, cb] = snapCue(mask, base, a, b); } catch {} } const pv = subs.cues[subs.cues.length - 1]; if (pv && pv.e > ca && pv.s < ca - 0.1) pv.e = ca; subs.cues.push({ s: ca, e: cb, t: tx }); }
         const pp = pct(d.prog); subStat('Mengenali suara… ' + pp + '%' + saveWarn); jobMark({ m: subs.model, st: 'asr', p: pp }); subPaint(); subRender();
       } else if (d.t === 'done') {
         w.terminate();
@@ -1836,7 +1868,7 @@ async function subAuto(resume) {
   runBlock(first);
 }
 /* ---------- Pusat unduhan model (agar subtitle otomatis bisa offline) ---------- */
-const LANGS = { english: 'Inggris', russian: 'Rusia', indonesian: 'Indonesia', german: 'Jerman', french: 'Prancis', spanish: 'Spanyol', arabic: 'Arab', japanese: 'Jepang', korean: 'Korea', chinese: 'Mandarin', malay: 'Melayu', turkish: 'Turki', portuguese: 'Portugis', italian: 'Italia', dutch: 'Belanda', hindi: 'Hindi', ukrainian: 'Ukraina' };
+const LANGS = { english: 'Inggris', russian: 'Rusia', indonesian: 'Indonesia', german: 'Jerman', french: 'Prancis', spanish: 'Spanyol', arabic: 'Arab', japanese: 'Jepang', korean: 'Korea', chinese: 'Mandarin', malay: 'Melayu', turkish: 'Turki', portuguese: 'Portugis', italian: 'Italia', dutch: 'Belanda', hindi: 'Hindi', ukrainian: 'Ukraina', polish: 'Polandia', thai: 'Thai', vietnamese: 'Vietnam', persian: 'Persia', hebrew: 'Ibrani', swedish: 'Swedia', greek: 'Yunani', czech: 'Ceko', romanian: 'Rumania', hungarian: 'Hungaria', bengali: 'Bengali', tamil: 'Tamil', urdu: 'Urdu', tagalog: 'Tagalog', norwegian: 'Norwegia', danish: 'Denmark', finnish: 'Finlandia' };
 const langName = l => LANGS[l] || (l ? l.charAt(0).toUpperCase() + l.slice(1) : '');
 const MODELS = [
   { id: 'Xenova/whisper-tiny', n: 'Cepat', mb: '±40 MB', d: 'Inggris, Rusia, Jepang (kurang tepat)' },
@@ -1932,12 +1964,12 @@ mdlRefresh();
 addEventListener('online', () => { if (!mdl.dl) mdlPaint(); });
 /* ---------- Terjemahan ke Indonesia (offline, NLLB) ---------- */
 const TR = MODELS.find(m => m.kind === 'tr');
-const NLLB = { english: 'eng_Latn', russian: 'rus_Cyrl', japanese: 'jpn_Jpan', german: 'deu_Latn', french: 'fra_Latn', spanish: 'spa_Latn', arabic: 'arb_Arab', korean: 'kor_Hang', chinese: 'zho_Hans', malay: 'zsm_Latn', turkish: 'tur_Latn', portuguese: 'por_Latn', italian: 'ita_Latn', dutch: 'nld_Latn', hindi: 'hin_Deva', ukrainian: 'ukr_Cyrl' };
+const NLLB = { english: 'eng_Latn', russian: 'rus_Cyrl', japanese: 'jpn_Jpan', german: 'deu_Latn', french: 'fra_Latn', spanish: 'spa_Latn', arabic: 'arb_Arab', korean: 'kor_Hang', chinese: 'zho_Hans', malay: 'zsm_Latn', turkish: 'tur_Latn', portuguese: 'por_Latn', italian: 'ita_Latn', dutch: 'nld_Latn', hindi: 'hin_Deva', ukrainian: 'ukr_Cyrl', polish: 'pol_Latn', thai: 'tha_Thai', vietnamese: 'vie_Latn', persian: 'pes_Arab', hebrew: 'heb_Hebr', swedish: 'swe_Latn', greek: 'ell_Grek', czech: 'ces_Latn', romanian: 'ron_Latn', hungarian: 'hun_Latn', bengali: 'ben_Beng', tamil: 'tam_Taml', urdu: 'urd_Arab', tagalog: 'tgl_Latn', norwegian: 'nob_Latn', danish: 'dan_Latn', finnish: 'fin_Latn' };
 let trW = null, trBusy = false, trFail = false, trHint = false, trSeq = 0, trSaved = 0, trJob = null, trVia = '', trWhy = '';
 /* Terjemahan online (ringan, tanpa model di perangkat). Hanya teks baris subtitle yang dikirim (tanpa nama video, tanpa data lain).
    Urutan layanan, semuanya tanpa kunci API: (1) Google gtx (tidak resmi) -> (2) MyMemory (cadangan) -> (3) model NLLB di perangkat bila ada.
    Layanan yang gagal dilewati sementara (`bad` = waktu sampai kapan), lalu dicoba lagi otomatis. */
-const TR_ISO = { english: 'en', russian: 'ru', japanese: 'ja', german: 'de', french: 'fr', spanish: 'es', arabic: 'ar', korean: 'ko', chinese: 'zh-CN', malay: 'ms', turkish: 'tr', portuguese: 'pt', italian: 'it', dutch: 'nl', hindi: 'hi', ukrainian: 'uk' };
+const TR_ISO = { english: 'en', russian: 'ru', japanese: 'ja', german: 'de', french: 'fr', spanish: 'es', arabic: 'ar', korean: 'ko', chinese: 'zh-CN', malay: 'ms', turkish: 'tr', portuguese: 'pt', italian: 'it', dutch: 'nl', hindi: 'hi', ukrainian: 'uk', polish: 'pl', thai: 'th', vietnamese: 'vi', persian: 'fa', hebrew: 'iw', swedish: 'sv', greek: 'el', czech: 'cs', romanian: 'ro', hungarian: 'hu', bengali: 'bn', tamil: 'ta', urdu: 'ur', tagalog: 'tl', norwegian: 'no', danish: 'da', finnish: 'fi' };
 const trErr = (m, quota) => { const e = new Error(m); e.quota = !!quota; return e; };
 const trHasText = t => /\p{L}/u.test(t);                 // baris tanpa huruf (♪, tanda baca) tidak perlu dikirim
 async function trFetchJson(url, ms) {
@@ -2115,7 +2147,7 @@ el.subDlM.onclick = () => { subs.delay = Math.round((subs.delay - 0.5) * 10) / 1
 el.subDlP.onclick = () => { subs.delay = Math.round((subs.delay + 0.5) * 10) / 10; subShown = '\0'; subPaint(); subRender(); };
 bindSwitch(el.subAutoStart, () => subs.auto, v => { subs.auto = v; store.set('subAuto', v); });
 el.subExpSrt.onclick = () => subExport('srt'); el.subExpVtt.onclick = () => subExport('vtt');
-el.subLang.value = subs.lang; el.subLang.onchange = () => { subs.lang = el.subLang.value; store.set('subLang', subs.lang); };
+
 addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey || (e.target.closest && e.target.closest('input,textarea,select'))) return;
   if ((e.key === 'v' || e.key === 'V') && subs.cues.length) { subs.on = !subs.on; subShown = '\0'; subPaint(); subRender(); toast(subs.on ? 'Subtitle tampil' : 'Subtitle disembunyikan'); }
