@@ -1,5 +1,5 @@
 /* Bioskop — service worker: cache-first untuk aplikasi, jaringan untuk sisanya */
-const VERSION = 'bioskop-v49';
+const VERSION = 'bioskop-v54';
 /* Pustaka subtitle lokal (besar): cache terpisah, tidak ikut terhapus saat VERSION naik. Bila folder vendor/ dibangun ulang, ganti nama ini (vendor-v2, dst). */
 const VENDOR_CACHE = 'vendor-v1';
 const VENDOR = ['./vendor/transformers.web.min.js', './vendor/ort-wasm-simd-threaded.mjs', './vendor/ort-wasm-simd-threaded.wasm'];
@@ -35,6 +35,8 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('message', e => {
   if (e.data === 'SKIP_WAITING') self.skipWaiting();
+  // Layar "Cek siap tayang" menanyakan versi yang sedang aktif lewat saluran pesan
+  else if (e.data === 'VERSION' && e.ports && e.ports[0]) e.ports[0].postMessage({ version: VERSION, vendor: VENDOR_CACHE });
 });
 
 self.addEventListener('fetch', e => {
