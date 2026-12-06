@@ -1,6 +1,6 @@
 /* Bioskop — pekerja subtitle (Whisper di perangkat): unduh model & kenali suara */
 /* Pustaka: coba berkas lokal vendor/ dulu (mandiri & offline penuh). Bila belum ada/rusak, otomatis pakai jsDelivr (+esm).
-   Berkas lokal dibuat dengan "node build-vendor.mjs" (lihat PANDUAN-BUILD-VENDOR.md). */
+   Berkas lokal dibuat dengan "node build-vendor.mjs" (lihat bagian PUSTAKA SUBTITLE di BACA-SAYA.txt). */
 const LOCAL = './vendor/transformers.web.min.js';
 const CDN = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/+esm';
 let pipeline, env, libSrc = '';

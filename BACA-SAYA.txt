@@ -2,7 +2,7 @@ BIOSKOP (PWA)
 Unggah SELURUH isi folder ini ke satu folder hosting HTTPS (Netlify, Vercel, Cloudflare Pages, GitHub Pages, dll).
 PWA dan kamera hanya jalan di https:// (atau http://localhost), bukan dengan membuka file langsung.
 Buka aplikasi sekali saat online agar tersimpan; setelah itu bisa dibuka offline.
-Saat ada versi baru, ubah VERSION di sw.js (mis. bioskop-v42) agar pengguna dapat pembaruan.
+Saat ada versi baru, ubah VERSION di sw.js (sekarang bioskop-v49; berikutnya bioskop-v50, dst.) agar pengguna dapat pembaruan.
 
 SUBTITLE OTOMATIS (offline): tombol CC > Otomatis. Pertama kali butuh internet untuk mengunduh model (±40 MB / ±80 MB), lalu tersimpan di peramban dan bisa dipakai offline. Folder vendor/ dan sub-worker.js harus ikut diunggah.
 TERJEMAHAN ONLINE: Google lebih dulu, bila gagal otomatis memakai MyMemory (tanpa kunci), lalu model offline bila sudah diunduh.
@@ -18,7 +18,15 @@ FITUR v31 (khusus layar sentuh/iPad):
 - Kunci layar sentuh: tombol gembok (pintasan U). Buka kunci dengan menahan ikon gembok 1 detik.
 - Saat subtitle otomatis dibuat: lencana kinerja (perkiraan panas dari penurunan kecepatan), baterai bila peramban mendukung, dan tombol "Jeda, lanjutkan nanti".
 
-LEWATI OTOMATIS (v32): buka menu penanda (ikon bendera) > "Lewati otomatis". Ketuk "Mulai lewati" di awal bagian, putar atau geser ke akhir bagian, ketuk lagi. Saat video diputar dan sampai di bagian itu, pemutar langsung melompat ke akhirnya. Bagian bisa dimatikan sementara (Aktif/Mati) atau dihapus. Pintasan: Y. Disimpan per video.
+PROFIL AMAN (v39, pengembangan dari "Lewati otomatis"):
+- Buka menu penanda (ikon bendera) > "Profil aman". Pilih jenis: Lewati (melompat), Bisukan (gambar tetap, suara mati), atau Kaburkan (suara tetap, gambar kabur; subtitle tetap tajam). Isi catatan bila perlu (maks. 60 huruf), ketuk "Mulai" di awal bagian, putar atau geser ke akhirnya, ketuk lagi. Pintasan: Y.
+- Tiap bagian bisa diganti jenisnya, diberi catatan, dimatikan (Aktif/Mati), atau dihapus (dua ketukan). Maksimal 50 bagian per video. Bagian sejenis yang bertumpuk digabung; beda jenis boleh bertumpuk (mis. bisukan sekaligus kaburkan). Catatan tidak pernah ditampilkan ke penonton.
+- "Tandai sudah disaring": menyimpan status dan tanggal; film itu berlencana "Disaring" di playlist.
+- Bila seseorang menggeser sendiri MASUK ke sebuah bagian, bagian itu tidak diterapkan sampai keluar darinya (memudahkan pengurus memeriksa). SAAT ACARA: nyalakan "Tetap saring walau penonton menggeser ke bagian itu" dan kunci layar sentuh.
+- "Tampilkan tanda saat dibisukan / dikaburkan": bawaan mati.
+- Pilihan bisu pengguna tidak diubah oleh bagian "bisukan".
+- Gambar dalam gambar (dan pemutar bawaan iPhone) tidak bisa dikaburkan, jadi ditutup otomatis menjelang bagian "kaburkan"; bila tidak bisa ditutup, video dijeda. Pencerminan/AirPlay ke TV: uji dulu sebelum acara.
+- Profil disimpan per video (judul + durasi) di perangkat ini. Sesudah menyaring, ekspor sebagai cadangan. Jangan kembali ke versi lama untuk menyunting: versi lama menganggap semua bagian sebagai "lewati" dan menghapus jenis serta catatannya bila disimpan ulang.
 
 SUBTITLE BAWAAN VIDEO (v35):
 - Subtitle yang tertanam di dalam video (softcoded) dibaca otomatis dari MKV, WebM, dan MP4/MOV (SRT, ASS/SSA, WebVTT, mov_text). Daftar trek tampil di menu CC bagian "Subtitle bawaan video", lengkap dengan bahasa dan penanda Bawaan/Paksa. Ketuk satu trek untuk menampilkannya, atau "Mati" untuk menyembunyikan.
@@ -32,10 +40,40 @@ MENU PENGATURAN CEPAT (v35):
 - Mouse: klik kanan di layar pemutar. Layar sentuh / iPad: tekan lama (±0,5 detik) di tengah layar. Tombol putar besar di tengah ikut bisa ditekan lama.
 - Isi: putar/jeda, mundur/maju 10 dtk, layar penuh, kunci layar; pilihan subtitle (bawaan, file, otomatis) beserta ukuran dan waktu; pilihan trek suara bila peramban mendukung (Safari); kecepatan; bingkai gambar (Muat/Penuhi/Regang); kecerahan; ulangi; gambar dalam gambar; penanda waktu; lompat ke waktu; playlist; pengaturan lengkap.
 - Tutup dengan Esc, ketuk di luar menu, atau tombol X. Menu juga tampil di layar penuh.
-- Ganti VERSION di sw.js sudah dinaikkan ke bioskop-v42; unggah seluruh isi folder lagi.
 
 EKSPOR / IMPOR PENANDA (v38):
 - Buka menu penanda (ikon bendera), gulir ke "Cadangan penanda".
-- "Ekspor video ini": menyimpan penanda waktu dan bagian "lewati otomatis" video yang sedang dibuka ke berkas penanda-<judul>.json. "Ekspor semua": seluruh video yang pernah diberi penanda (cadangan atau pindah perangkat). Di iPad pada aplikasi terpasang, muncul lembar bagikan ("Simpan ke Berkas").
+- "Ekspor video ini": menyimpan penanda waktu, profil aman (jenis dan catatan), dan status "sudah disaring" video yang sedang dibuka ke berkas penanda-<judul>.json. "Ekspor semua": seluruh video yang pernah diberi penanda atau disaring (cadangan atau pindah perangkat). Di iPad pada aplikasi terpasang, muncul lembar bagikan ("Simpan ke Berkas").
 - "Impor penanda…": pilih berkas hasil ekspor. Hasilnya digabung dengan yang sudah ada, tidak menimpa; penanda yang sama (selisih ≤ 0,5 dtk) tidak dobel, dan batas jumlah per video tetap berlaku.
 - Berkas satu video diterapkan ke video yang sedang dibuka (walau judul berkasnya berbeda; bila durasinya beda lebih dari 2 detik ada peringatan). Berkas "semua video" dicocokkan lewat judul + durasi dan bisa diimpor tanpa membuka video.
+
+DAFTAR FILM & KOTAK USULAN (v40):
+- Catatan per film: status (Layak / Belum dinilai / Tidak layak), kategori (maks. 20 huruf), catatan pengurus (maks. 120 huruf). Buka lewat tombol "⋯" di tiap baris playlist, atau lewat menu penanda (ikon bendera) > "Daftar film" > "Atur film". Catatan tidak pernah ditampilkan ke penonton.
+- Playlist menampilkan lencana status, kategori, dan "Terakhir diputar tgl ...". Saring cepat: Semua / Layak / Belum disaring / Belum diputar. Urut: Nama atau Terakhir diputar (yang terbaru di atas, yang belum pernah diputar di bawah). Mengurutkan mengubah urutan putar-otomatis; pilih "Nama" untuk kembali.
+- Tercatat "diputar" otomatis bila film ditonton lebih dari separuh (waktu tonton nyata, bukan sekadar menggeser), satu kali per sesi menonton, maksimal 20 tanggal terakhir per film.
+- "Auto: hanya layak" (chip di playlist, juga di Pengaturan): putar-otomatis melewati film yang statusnya bukan Layak. Bawaan mati. Tombol berikutnya/sebelumnya manual dan memilih film dari daftar tidak dibatasi.
+- Kotak usulan (tombol "Kotak usulan" di playlist atau Pengaturan): pengurus mencatat judul, dari siapa, catatan. Judul yang sama (tanpa membedakan huruf besar/kecil dan spasi ganda) tidak dobel, dukungannya +1. Urut menurut dukungan. Setujui: bisa dihubungkan ke film di playlist (film itu dicatat "Belum dinilai", bukan "Layak", karena disetujui bukan berarti sudah disaring) atau disetujui saja. Tolak, Jadikan baru, Hapus (dua ketukan). Maksimal 100 usulan; bila penuh, yang ditolak dan tertua dibuang, bila tidak ada yang ditolak, usulan baru ditolak masuk.
+- Ekspor/impor satu berkas "daftar-film.json" (Pengaturan atau Kotak usulan): berisi film, usulan, dan cadangan penanda + profil aman + tanda disaring. Impor menggabung tanpa menimpa dan aman diulang. Menu ekspor/impor penanda yang lama tetap ada; berkas penanda v38/v39 tetap bisa diimpor, dan tombol "Impor penanda" juga mengenali daftar-film.json.
+- Data baru: 'film', 'usul', 'hanyaLayak'. Film yang durasinya belum diketahui dicatat dengan kunci judul|0 lalu dipindah ke kunci judul|durasi saat dibuka.
+
+LANJUT MINGGU DEPAN (v41):
+- Bagian "Lanjutkan" tampil di layar awal (4 film teratas) dan di panel playlist (3 teratas); tombol "Semua" membuka daftar lengkap. Tiap baris: judul, "0:47:12 dari 1:52:30 (42 persen)", kapan terakhir ditonton ("Sabtu, 28 Nov"), dan bilah progres. Ketuk satu baris untuk melanjutkan. Bila film ada di playlist yang sedang terbuka, langsung diputar; bila tidak, aplikasi meminta Anda memilih video yang sama (bila yang dipilih lain, ada peringatan dan posisi tersimpan tidak dipakai).
+- Film lanjutan: ketuk bintang di baris Lanjutkan, atau buka menu penanda (ikon bendera) > "Film lanjutan" > "Tandai lanjutan" (boleh diberi catatan, mis. "lanjut Sabtu depan"). Posisi film lanjutan tidak ikut terhapus oleh batas 80 video; maksimal 40 film lanjutan (yang tertua dan tanpa posisi dibuang lebih dulu). Film lanjutan tampil paling atas di daftar Lanjutkan.
+- Pengaturan > "Mundur sebelum lanjut": 0 / 10 / 20 / 30 detik (bawaan 10). Saat melanjutkan, film mulai dari posisi tersimpan dikurangi nilai itu. Profil aman tetap berlaku di titik tujuan. Kartu singkat 3 detik: "Melanjutkan: Judul. Sebelumnya: 0:47:12".
+- Di baris playlist ada bilah progres tipis menurut persen tersimpan (hanya bila film dikenali dengan yakin: judul unik atau durasi sudah diketahui).
+- Bila film lanjutan ditonton sampai akhir, tandanya dihapus otomatis dan muncul kartu "Tandai selesai?" (tidak memblokir, hilang sendiri). "Tandai selesai" mencatat tanggal putar di Daftar film bila belum tercatat dalam 6 jam terakhir.
+- Ekspor/impor penanda (video ini / semua) dan daftar-film.json ikut membawa posisi dan tanda film lanjutan (judul, durasi, posisi). Impor menggabung tanpa menimpa: posisi dipakai bila lebih baru, tanda ditambah bila belum ada. Berkas lama tetap bisa diimpor.
+- Data baru: 'cont' (tanda film lanjutan), 'mundur' (detik mundur). Data 'pos' lama tetap terbaca.
+
+PROGRAM MALAM (v42):
+- Buka lewat tombol "Program malam" di layar awal atau di panel playlist. Susun acara sekali: kartu teks (pembuka/penutup, 3–60 detik), film, dan istirahat (1–60 menit, dengan hitung mundur). Urutkan dengan tombol ▲ ▼, ubah kartu/istirahat dengan "Ubah", hapus dengan dua ketukan. Maksimal 40 item per program dan 10 program. Bisa diberi nama, diduplikasi, dihapus (dua ketukan).
+- Film dipilih dari playlist yang sedang dibuka (daftar dengan pencarian). Saat acara berjalan, film dicari lagi di playlist: judul dulu, lalu ukuran berkas, lalu durasi. Buka folder film yang sama sebelum memulai acara. Film yang tidak ditemukan dilewati dengan pesan singkat, acara tidak macet.
+- Tiap baris film diberi lencana bila belum disaring, berstatus tidak layak, atau tidak ada di playlist. Saat "Mulai" ditekan dan ada yang perlu diperiksa, muncul daftar peringatan dan tombol berubah menjadi "Tetap mulai" (pengurus yang memutuskan; tidak ada yang diblokir).
+- "Mulai sekarang" langsung menjalankan. "Mulai pukul ..." (atur jam di kolom Mulai pukul) menampilkan layar tunggu: jam besar, nama program, "Mulai dalam mm:ss", tombol "Mulai sekarang" dan "Batalkan". Bila perangkat sempat tidur dan jam mulai terlewat paling lama 10 menit, acara langsung mulai; lebih dari itu, aplikasi bertanya lebih dulu. Jam mulai hanya untuk hari ini; bila sudah lewat saat ditekan, ditolak.
+- Selama acara: bar kecil di atas pemutar "Acara 2 dari 5 · judul" dengan tombol "Lewati item", "Jeda acara" (membekukan hitung mundur atau menjeda film), dan "Akhiri" (dua ketukan). Menutup video atau membuka video lain juga menghentikan acara.
+- Selama acara, putar-otomatis playlist ditahan (program yang memegang alur), "Tetap saring" dianggap menyala TANPA mengubah pilihan tersimpan, rekaman reaksi kamera tidak dijalankan, dan layar dijaga menyala. Profil aman tiap film tetap berlaku. Pintasan putar/jeda dimatikan saat kartu, istirahat, atau menunggu.
+- Film yang selesai dicatat ke Daftar film (diputar) bila belum tercatat dalam 6 jam terakhir. Film yang dilewati di tengah dengan "Lewati item" menyimpan posisinya dan muncul di bagian Lanjutkan.
+- Setelah item terakhir: layar "Acara selesai", program ditandai selesai (tanggal tampil di layar penyusun), layar tidak lagi dijaga menyala. Ketuk "Tutup".
+- Ekspor/impor satu berkas "program-malam.json" (tombol di layar penyusun). Impor menggabung tanpa menimpa: isi yang sama tidak dobel, nama kembar diberi " (impor)". Tombol "Impor penanda" lama juga mengenalinya.
+- Catatan: Trailer penutup belum ada, jadi film di program belum membawa trailer (titik sambungnya sudah disiapkan). Agar acara berjalan, biarkan aplikasi terbuka di layar depan dengan playlist yang sama. Di iPad, layar hanya dijaga menyala selama aplikasi tampil.
+- Data baru: 'prog'. Data lama tidak berubah.

@@ -53,4 +53,4 @@ if (/(from|import)\s*"onnxruntime-(web|common)/.test(js)) gagal('masih ada impor
 const nodeImp = js.match(/(?:from|import)\s*"(?:node:[a-z_/]+|fs|path|url|os|module|worker_threads|sharp|onnxruntime-node)"/g);
 if (nodeImp) console.log('PERINGATAN: ada import khusus Node di berkas hasil (' + [...new Set(nodeImp)].join(', ') + '). Bila subtitle gagal dimuat, kirim tulisan ini ke Claude.');
 for (const f of ['transformers.web.min.js', 'ort-wasm-simd-threaded.mjs', 'ort-wasm-simd-threaded.wasm']) console.log('  vendor/' + f + '  (' + mb(join(vendor, f)) + ')');
-console.log('\nSELESAI. Unggah folder "vendor" ke hosting Anda (lihat PANDUAN-BUILD-VENDOR.md). Folder ".build-tmp" boleh dihapus.');
+console.log('\nSELESAI. Unggah folder "vendor" ke hosting Anda (lihat bagian PUSTAKA SUBTITLE di BACA-SAYA.txt). Folder ".build-tmp" boleh dihapus.');
