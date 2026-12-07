@@ -770,11 +770,13 @@ textarea.fm-in{height:auto;min-height:64px;padding:10px 12px;resize:vertical;lin
 .pgov{container-type:size;position:absolute;inset:0;z-index:20;display:grid;place-items:center;padding:24px;background:#05060a;color:#fff;text-align:center;opacity:0;transition:opacity .4s var(--ease);overflow:auto}
 .pgov.show{opacity:1}
 .pgov[hidden]{display:none}
-.pg-in{max-width:min(94%,920px);display:flex;flex-direction:column;align-items:center;gap:14px}
-.pg-big{font-weight:800;line-height:1.12;letter-spacing:-.02em;font-size:clamp(40px,9vw,104px);word-break:break-word;font-variant-numeric:tabular-nums}
+.pg-in{width:min(94%,920px);display:flex;flex-direction:column;align-items:center;gap:14px}
+.pg-big{font-weight:800;line-height:1.12;letter-spacing:-.02em;font-size:clamp(40px,9vw,104px);word-break:normal;overflow-wrap:break-word;font-variant-numeric:tabular-nums}
 .pg-big.card{font-size:clamp(28px,6vw,72px);font-variant-numeric:normal}
-.pg-tit{font-size:clamp(16px,2.6vw,26px);color:#dfe5ff;word-break:break-word}
-.pg-sub{font-size:clamp(14px,2vw,20px);color:var(--muted);line-height:1.45;word-break:break-word}
+.pgov .pg-big.card{display:block;grid-template-columns:none;gap:0;padding:0;border:0;background:none;width:100%}
+.pgov .pg-big.card:hover{background:none;border-color:transparent}
+.pg-tit{font-size:clamp(16px,2.6vw,26px);color:#dfe5ff;word-break:normal;overflow-wrap:break-word}
+.pg-sub{font-size:clamp(14px,2vw,20px);color:var(--muted);line-height:1.45;word-break:normal;overflow-wrap:break-word}
 .pg-line{width:min(70%,420px);height:4px;border-radius:2px;background:rgba(255,255,255,.14);overflow:hidden}
 .pg-line[hidden]{display:none}
 .pg-line i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a1),var(--a2))}
@@ -792,18 +794,23 @@ textarea.fm-in{height:auto;min-height:64px;padding:10px 12px;resize:vertical;lin
 .pg-rn b.tk{animation:pgtk .5s var(--ease)}
 .pg-rn small{margin-top:2px;font-size:clamp(11px,1.9vmin,17px);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 .pgov:has(.pg-in.cd){padding:12px}
-.pg-in.cd{gap:10px}
+.pg-in.cd{gap:10px;width:min(98%,1180px)}
 .pg-in.cd>div:empty{display:none}
-.pg-in.cd .pg-tit{font-size:clamp(20px,3.6vmin,38px);font-size:clamp(15px,min(6cqh,3.6vmin),38px);font-weight:600;color:#fff;line-height:1.3;max-width:26ch}
+.pg-in.cd .pg-tit{font-size:clamp(20px,3.6vmin,38px);font-size:clamp(15px,min(6cqh,3.6vmin),38px);font-weight:600;color:#fff;line-height:1.3;width:100%;max-width:min(100%,92ch);white-space:pre-line;text-wrap:balance}
+.pg-in.cd .pg-tit[data-len="m"]{font-size:clamp(14px,min(4.6cqh,3vmin),30px)}
+.pg-in.cd .pg-tit[data-len="l"]{font-size:clamp(13px,min(3.8cqh,2.5vmin),24px);line-height:1.35}
+.pg-in.cd .pg-tit[data-len="xl"]{font-size:clamp(12px,min(3.2cqh,2.1vmin),20px);line-height:1.4}
 .pg-in.cd .pg-sub{font-size:clamp(13px,2vmin,20px)}
 .pg-ringw[hidden]{display:none}
-@container (max-height:340px){.pg-rn small{display:none}.pg-in.cd{gap:5px}.pg-ringw{margin-bottom:0;width:clamp(80px,min(34cqh,60cqw),340px)}.pg-in.cd .pg-tit{font-size:14px}.pg-in.cd .pg-btns{margin-top:0}.pg-in.cd .pg-btns .btn{min-height:40px;padding-block:6px}.pg-in.cd .pg-sub{font-size:12px}}
+@container (max-height:340px){.pg-rn small{display:none}.pg-in.cd{gap:5px}.pg-ringw{margin-bottom:0;width:clamp(80px,min(34cqh,60cqw),340px)}.pg-in.cd .pg-tit,.pg-in.cd .pg-tit[data-len]{font-size:13px}.pg-in.cd .pg-btns{margin-top:0}.pg-in.cd .pg-btns .btn{min-height:40px;padding-block:6px}.pg-in.cd .pg-sub{font-size:12px}}
 @keyframes pgorb{to{transform:rotate(360deg)}}
 @keyframes pgtk{from{transform:scale(1.12);opacity:.65}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.pg-ring .orb{animation:none}.pg-rn b.tk{animation:none}.pg-ring .prg{transition:none}}
 .pgbar{position:absolute;top:10px;left:10px;z-index:25;max-width:calc(100% - 20px);display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 8px;border-radius:14px;background:rgba(10,12,20,.85);border:1px solid var(--line);font-size:12.5px;color:#fff}
 .pgbar[hidden]{display:none}
-.pgbar .pgi{min-width:0;max-width:46ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 4px}
+.pgbar{transition:opacity .25s var(--ease),transform .25s var(--ease)}
+.pgbar:not(.poke){opacity:0;pointer-events:none;transform:translateY(-6px)}
+.pgbar .pgi{min-width:0;max-width:30ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 4px}
 .pgbar .chip{min-height:44px}
 .pg-top{display:flex;gap:8px;align-items:center;margin:6px 0}
 .pg-top select{flex:1;min-width:0;min-height:44px}
@@ -1425,10 +1432,12 @@ textarea.fm-in{height:auto;min-height:64px;padding:10px 12px;resize:vertical;lin
     <div class="field"><div><div class="lb" id="nbLb">Hitungan mundur film</div><small>Hanya di Program malam (nobar): sebelum tiap film mulai, layar menampilkan bulatan hitungan mundur dan teks arahan. Film yang diputar biasa langsung jalan tanpa hitungan</small></div>
       <div class="switch" id="swNb" role="switch" tabindex="0" aria-checked="true" aria-labelledby="nbLb"><span class="sw"></span></div></div>
     <div class="cfset" id="nbSet">
+      <div class="field"><div><div class="lb" id="nbSndLb">Suara hitungan</div><small>Bunyi pendek tiap detik, nada lebih tinggi di 3 detik terakhir, dan denting saat film mulai. Lewat speaker/TV yang sama dengan film</small></div>
+        <div class="switch" id="swNbSnd" role="switch" tabindex="0" aria-checked="true" aria-labelledby="nbSndLb"><span class="sw"></span></div></div>
       <div class="field"><div><label for="nbDetik">Lama hitungan</label></div>
         <select id="nbDetik"><option value="5">5 detik</option><option value="10">10 detik</option><option value="15">15 detik</option><option value="20">20 detik</option><option value="30">30 detik</option></select></div>
-      <div class="field" style="display:block"><div><label for="nbTeks">Teks arahan</label><small>Tampil di bawah bulatan, mis. peraturan menonton. Kosongkan bila tidak perlu</small></div>
-        <input class="fm-in cfw" id="nbTeks" type="text" maxlength="160" dir="auto" autocomplete="off" aria-label="Teks arahan hitungan mundur" style="width:100%;max-width:none"></div>
+      <div class="field" style="display:block"><div><label for="nbTeks">Teks arahan</label><small>Tampil di bawah bulatan, mis. peraturan menonton. Maks. 600 huruf, Enter = baris baru. Kosongkan bila tidak perlu</small></div>
+        <textarea class="fm-in cfw" id="nbTeks" rows="5" maxlength="600" dir="auto" autocomplete="off" aria-label="Teks arahan hitungan mundur" style="width:100%;max-width:none;resize:vertical;line-height:1.4"></textarea></div>
       <div class="cf-act"><button type="button" class="chip" id="nbPrev">Pratinjau hitungan mundur</button></div>
     </div>
     <div class="field"><div><div class="lb">Cek siap tayang</div><small>Pemeriksaan sebelum acara: aplikasi, offline, model subtitle, penyimpanan, playlist, program, trailer, jam malam, daya, suara. Bisa disalin sebagai laporan</small></div>
@@ -1573,6 +1582,7 @@ textarea.fm-in{height:auto;min-height:64px;padding:10px 12px;resize:vertical;lin
       <div id="pgEd" hidden>
         <div class="pg-start"><label class="fm-lb" for="pgTime" style="margin:0"><span>Mulai pukul</span></label><input class="fm-in" id="pgTime" type="time" aria-label="Jam mulai acara"><button type="button" class="chip" id="pgTimeClr">Tanpa jam</button></div>
         <div class="pg-src"><div class="pg-srct"><b>Sumber film</b><small id="pgSrcT"></small></div><div class="pg-srcb"><button type="button" class="chip" id="pgSrcV">Pilih video…</button><button type="button" class="chip" id="pgSrcD">Pilih folder…</button></div></div>
+        <div class="pg-src"><div class="pg-srct"><b>Hitungan mundur film</b><small id="pgNbT"></small></div><div class="pg-srcb"><button type="button" class="chip" id="pgNbSet">Atur teks &amp; lama…</button></div></div>
         <ol class="pg-items" id="pgItems" aria-label="Susunan acara"></ol>
         <div class="pg-add"><button type="button" class="chip" id="pgAddF">+ Film</button><button type="button" class="chip" id="pgAddK">+ Kartu teks</button><button type="button" class="chip" id="pgAddI">+ Istirahat</button></div>
         <small class="pg-warn" id="pgWarn" role="status"></small>
@@ -4439,7 +4449,7 @@ const trAll = () => { const a = store.get('tr', {}); return a && typeof a === 'o
 function trClean(name) {                           // nama berkas -> judul tampilan
   const raw = String(name || '').replace(/\.[^.\\/]+$/, '');
   let s = raw.replace(/[_.]+/g, ' ').replace(/\[[^\]]*\]/g, ' ').replace(/\((?:19|20)\d{2}\)/g, ' ');
-  s = s.replace(/\b(?:2160p|1080p|720p|480p|4k|uhd|hdr|web ?dl|web ?rip|blu ?ray|bd ?rip|br ?rip|dvd ?rip|hd ?rip|hdtv|x ?26[45]|h ?26[45]|hevc|avc|aac|ac3|dts|ddp? ?5 ?1|10 ?bit|remux|proper|repack|yts|yify|rarbg)\b/gi, ' ');
+  s = s.replace(/\b(?:2160p|1080p|720p|480p|4k|uhd|hdr|web[ -]?dl|web[ -]?rip|blu ?ray|bd ?rip|br ?rip|dvd ?rip|hd ?rip|hdtv|x ?26[45]|h ?26[45]|hevc|avc|aac|ac3|dts|ddp? ?5 ?1|10 ?bit|remux|proper|repack|yts|yify|rarbg|nf|amzn|dsnp|ntb|[256] ?ch|pahe(?: in)?)\b/gi, ' ');
   s = s.replace(/\s+-\s*$/, '').replace(/\s{2,}/g, ' ').trim();
   return (s || raw.replace(/[_.]+/g, ' ').trim() || 'Trailer').slice(0, 80);
 }
@@ -6481,7 +6491,7 @@ function pgOv(show) {
 }
 function pgPaintOv(d) {
   const big = $id('pgBig'); big.textContent = d.big || ''; big.classList.toggle('card', !!d.card);
-  $id('pgTit').textContent = d.tit || ''; $id('pgSub').textContent = d.sub || '';
+  { const t = $id('pgTit'), v = d.tit || ''; t.textContent = v; const n = v.length; if (d.ring !== undefined && n > 90) t.dataset.len = n > 320 ? 'xl' : n > 190 ? 'l' : 'm'; else delete t.dataset.len; } $id('pgSub').textContent = d.sub || '';
   $id('pgLineW').hidden = d.line === undefined; if (d.line !== undefined) $id('pgLine').style.width = d.line + '%';
   $id('pgRingW').hidden = d.ring === undefined; big.parentElement.classList.toggle('cd', d.ring !== undefined);
   if (d.btns) {
@@ -6538,13 +6548,27 @@ function pgBegin(p, from, o) {      // from/o hanya dari Pemulihan acara: mulai 
   { const all = pgAll(); all.aktif = p.id; pgSave(all); }
   try { skExempt = new Set(); pfEval(true); } catch {}
   try { plOpen(false); } catch {}
-  wlOn(); $id('pgBar').hidden = false; pgPaint();
+  wlOn(); $id('pgBar').hidden = false; pgBarPoke(); pgPaint();
   pgNext();
 }
 function pgNext() { if (!PG.on) return; if (cfBlocksNext()) return; if (PG.cd) nbCancel(); PG.trWait = false; trCancel(false); clearInterval(PG.tick); clearTimeout(PG.tm); PG.token++; PG.i++; PG.adv = false; pgRun(); }
+/* Bar kendali acara hanya tampil sebentar: saat acara dimulai, atau saat pengurus menggerakkan mouse / menyentuh layar / menekan tombol.
+   Selebihnya tersembunyi agar tidak mengganggu penonton. */
+var pgBarT = 0;
+function pgBarPoke() {
+  const b = $id('pgBar'); if (b.hidden) return;
+  b.classList.add('poke'); clearTimeout(pgBarT);
+  pgBarT = setTimeout(function hide() {
+    if (b.hidden) return;
+    if (b.matches(':hover') || b.contains(document.activeElement)) { pgBarT = setTimeout(hide, 1500); return; }     // sedang dipakai: tetap tampil
+    b.classList.remove('poke');
+  }, 3200);
+}
+['pointermove', 'pointerdown', 'touchstart', 'keydown'].forEach(ev => el.player.addEventListener(ev, () => { if (PG.on) pgBarPoke(); }, { capture: true, passive: true }));
+document.addEventListener('keydown', () => { if (PG.on) pgBarPoke(); }, true);
 function pgBarPaint() {
   const p = PG.prog, it = p && p.item[PG.i]; if (!it) return;
-  const nm = it.j === 'film' ? it.ref.title : it.j === 'kartu' ? it.teks : (it.teks || 'Istirahat');
+  const nm = it.j === 'film' ? (trClean(it.ref.title) || it.ref.title) : it.j === 'kartu' ? it.teks : (it.teks || 'Istirahat');
   $id('pgBarT').textContent = 'Acara ' + (PG.i + 1) + ' dari ' + p.item.length + ' · ' + nm;
   $id('pgBPause').textContent = PG.paused ? 'Lanjut acara' : 'Jeda acara';
 }
@@ -6557,32 +6581,54 @@ function pgRun() {
 /* ---- Hitungan mundur sebelum film di Program malam (v48) ----
    Hanya untuk item Film di Program malam (nobar). Film yang diputar biasa tidak melewati jalur ini.
    Pengaturan 'nbCd' = { on, detik (5/10/15/20/30), teks (arahan, boleh kosong) }. Tidak ikut ekspor/impor program. */
-const NB_DEF = { on: true, detik: 10, teks: 'Matikan ponsel dan duduk dengan tenang. Film segera dimulai.' };
+const NB_MAX = 600;
+const NB_DEF = { on: true, snd: true, detik: 10, teks: 'Matikan ponsel dan duduk dengan tenang. Film segera dimulai.' };
 const NB_SEC = [5, 10, 15, 20, 30], NB_C = 2 * Math.PI * 80;
 function nbClean(r) {
   r = r && typeof r === 'object' ? r : {}; const d = Math.round(+r.detik);
-  return { on: r.on !== false, detik: NB_SEC.includes(d) ? d : NB_DEF.detik, teks: r.teks == null ? NB_DEF.teks : String(r.teks).trim().slice(0, 160) };
+  return { on: r.on !== false, snd: r.snd !== false, detik: NB_SEC.includes(d) ? d : NB_DEF.detik, teks: r.teks == null ? NB_DEF.teks : String(r.teks).trim().slice(0, NB_MAX) };
 }
 var NB = nbClean(store.get('nbCd', null));
 const nbSave = () => store.set('nbCd', NB);
+/* Suara hitungan mundur (v52): AudioContext sendiri, dibuat/dibangunkan pada sentuhan pertama di halaman (syarat peramban) agar tetap jalan saat hitungan dimulai otomatis di tengah acara */
+var nbAC = null;
+function nbAudio() {
+  try {
+    if (!nbAC) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; nbAC = new AC(); }
+    if (nbAC.state !== 'running') nbAC.resume().catch(() => {});
+    return nbAC;
+  } catch { return null; }
+}
+['pointerdown', 'touchend', 'keydown', 'click'].forEach(ev => addEventListener(ev, () => { if (!nbAC || nbAC.state !== 'running') nbAudio(); }, { capture: true, passive: true }));
+function nbTone(f, at, dur, vol) {
+  const ac = nbAudio(); if (!ac) return;
+  try {
+    const t = ac.currentTime + at, o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(f, t);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + dur + 0.03);
+  } catch {}
+}
+function nbTick(n) { if (!NB.snd) return; if (n <= 3) nbTone(1175, 0, 0.22, 0.32); else nbTone(740, 0, 0.09, 0.16); }      // detik terakhir: nada lebih tinggi dan lebih panjang
+function nbChime() { if (!NB.snd) return; nbTone(784, 0, 0.45, 0.28); nbTone(1175, 0.16, 0.7, 0.3); }                          // film dimulai
 function nbRingReset() { const p = $id('pgRingP'); p.style.transition = 'none'; p.style.strokeDashoffset = '0'; void p.getBoundingClientRect(); p.style.transition = ''; $id('pgRingN').textContent = ''; }
 function nbPaint(left, total) {
   const n = Math.max(0, Math.ceil(left / 1000)), b = $id('pgRingN');
-  if (b.textContent !== String(n)) { b.textContent = n; b.classList.remove('tk'); void b.offsetWidth; b.classList.add('tk'); }
+  if (b.textContent !== String(n)) { b.textContent = n; b.classList.remove('tk'); void b.offsetWidth; b.classList.add('tk'); nbTick(n); }
   $id('pgRingP').style.strokeDashoffset = (NB_C * (1 - clamp(left / total, 0, 1))).toFixed(2);
 }
 function nbCancel() { clearInterval(PG.tick); PG.cd = null; $id('pgBtns').textContent = ''; }
 function nbBegin(it, tok, go) {
   const sk = PR.seek && PR.seek.i === PG.i && !PR.seek.applied;             // film dilanjutkan dari tengah (Pemulihan acara): tanpa hitungan
   if (!NB.on || sk) { go(false); return; }
-  const ms = NB.detik * 1000;
+  const ms = NB.detik * 1000; nbAudio();
   try { video.pause(); } catch {}
   PG.cd = { end: Date.now() + ms, total: ms, rem: ms, go, tok };
-  pgPaintOv({ ring: ms, big: '', tit: NB.teks, sub: 'Segera: ' + it.ref.title, btns: [{ t: 'Mulai sekarang', primary: true, f: () => { if (!locked) nbDone(tok); } }] });
+  pgPaintOv({ ring: ms, big: '', tit: NB.teks, sub: 'Segera: ' + (trClean(it.ref.title) || it.ref.title), btns: [{ t: 'Mulai sekarang', primary: true, f: () => { if (!locked) nbDone(tok); } }] });
   nbRingReset(); nbPaint(ms, ms); pgOv(true);
-  clearInterval(PG.tick); PG.tick = setInterval(nbTick, 100);
+  clearInterval(PG.tick); PG.tick = setInterval(nbCdTick, 100);
 }
-function nbTick() {
+function nbCdTick() {
   const c = PG.cd; if (!c || !PG.on) { clearInterval(PG.tick); return; }
   if (PG.paused) return;
   const left = c.end - Date.now();
@@ -6591,7 +6637,7 @@ function nbTick() {
 }
 function nbDone(tok) {
   const c = PG.cd; if (!c || !PG.on || PG.token !== tok) return;
-  nbCancel(); PG.paused = false; pgBarPaint();
+  nbCancel(); PG.paused = false; pgBarPaint(); nbChime();
   c.go(true);
 }
 /* Pratinjau dari Pengaturan: memakai tampilan yang sama, tanpa memutar film */
@@ -6600,14 +6646,14 @@ function nbPreviewEnd() { clearInterval(NBP.tm); NBP.tm = 0; if (!pgActive() && 
 function nbPreview() {
   if (pgActive() || PG.wait) { toast('Hentikan Program malam dulu untuk melihat pratinjau', true, 2800); return; }
   if (S.hasVideo && !video.paused && !video.ended) { toast('Jeda film dulu untuk melihat pratinjau', true, 2800); return; }
-  closeModal(el.mSet);
+  closeModal(el.mSet); nbAudio();
   const total = NB.detik * 1000, end = Date.now() + total;
   pgPaintOv({ ring: total, big: '', tit: NB.teks, sub: 'Pratinjau · judul film tampil di sini', btns: [{ t: 'Tutup pratinjau', primary: true, f: nbPreviewEnd }] });
   nbRingReset(); nbPaint(total, total); pgOv(true);
   clearInterval(NBP.tm);
   NBP.tm = setInterval(() => {
     if (pgActive() || PG.wait) { clearInterval(NBP.tm); NBP.tm = 0; return; }
-    const left = end - Date.now(); if (left <= 0) { nbPreviewEnd(); return; }
+    const left = end - Date.now(); if (left <= 0) { nbChime(); nbPreviewEnd(); return; }
     nbPaint(left, total);
   }, 100);
 }
@@ -6672,7 +6718,7 @@ video.addEventListener('error', () => {
 ['pause', 'ended'].forEach(ev => video.addEventListener(ev, () => { if (PG.on || PG.wait) setTimeout(wlOn, 60); }));    // wake lock tetap aktif sepanjang program
 document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (PG.on || PG.wait) wlOn(); pgWaitTick(); });
 addEventListener('pageshow', () => { if (PG.wait) pgWaitTick(); });
-function pgEndCleanup() { if (PG.cd) nbCancel(); clearInterval(PG.tick); clearTimeout(PG.tm); clearInterval(PG.ms); PG.token++; PG.on = false; PG.kind = ''; PG.wait = null; $id('pgBar').hidden = true; }
+function pgEndCleanup() { if (PG.cd) nbCancel(); $id('pgBar').classList.remove('poke'); clearTimeout(pgBarT); clearInterval(PG.tick); clearTimeout(PG.tm); clearInterval(PG.ms); PG.token++; PG.on = false; PG.kind = ''; PG.wait = null; $id('pgBar').hidden = true; }
 function pgFinish() {
   const p = PG.prog; pgEndCleanup(); prClear();
   try { const all = pgAll(), q = all.daftar.find(x => x.id === p.id); if (q) { q.done = Date.now(); pgSave(all); } } catch {}
@@ -6748,6 +6794,7 @@ function pgPaint() {
   $id('pgAddF').disabled = $id('pgAddK').disabled = $id('pgAddI').disabled = p.item.length >= PG_ITEMS;
   $id('pgSrcT').textContent = PL.items.length ? (PL.name || 'Daftar video') + ' · ' + PL.items.length + ' video' : (S.hasVideo ? 'Satu video sedang terbuka' : 'Belum dipilih');
   $id('pgSrcV').disabled = $id('pgSrcD').disabled = running;
+  if (NB) $id('pgNbT').textContent = NB.on ? NB.detik + ' detik · ' + (NB.teks ? (NB.teks.length > 70 ? NB.teks.replace(/\s+/g, ' ').slice(0, 70) + '…' : NB.teks.replace(/\s+/g, ' ')) : 'tanpa teks arahan') + (NB.snd ? ' · bersuara' : '') : 'Mati';
   $id('pgInfo').textContent = running ? (PG.wait ? 'Menunggu jam mulai.' : 'Program sedang berjalan.') : (p.item.length >= PG_ITEMS ? 'Batas ' + PG_ITEMS + ' item tercapai. ' : '') + '';
 }
 function pgOpen() {
@@ -6845,6 +6892,7 @@ async function pgLoadFolder() {
   plQuiet = true; try { await pickFolder(); } finally { plQuiet = false; }
   pgPaint(); if (pgUi.v === 3) pgPickPaint();
 }
+$id('pgNbSet').addEventListener('click', e => { e.stopPropagation(); closeModal($id('mProg')); openModal(el.mSet); setTimeout(() => { try { $id('nbLb').scrollIntoView({ block: 'start' }); } catch {} }, 80); });
 ['pgSrcV', 'pgPickV'].forEach(id => $id(id).addEventListener('click', e => { e.stopPropagation(); $id('pgVid').click(); }));
 ['pgSrcD', 'pgPickD'].forEach(id => $id(id).addEventListener('click', e => { e.stopPropagation(); pgLoadFolder(); }));
 $id('pgVid').addEventListener('change', () => { const l = [...$id('pgVid').files]; $id('pgVid').value = ''; pgPickFiles(l); });
@@ -7187,14 +7235,15 @@ cfSync(true); cfPaintSet();
 
 /* Pengaturan hitungan mundur film (v48) */
 function nbPaintSet() {
-  $id('swNb').setAttribute('aria-checked', String(NB.on)); $id('nbSet').hidden = !NB.on;
+  $id('swNb').setAttribute('aria-checked', String(NB.on)); $id('swNbSnd').setAttribute('aria-checked', String(NB.snd)); $id('nbSet').hidden = !NB.on;
   $id('nbDetik').value = String(NB.detik);
   if (document.activeElement !== $id('nbTeks')) $id('nbTeks').value = NB.teks;
 }
 bindSwitch($id('swNb'), () => NB.on, v => { NB.on = v; nbSave(); nbPaintSet(); });
+bindSwitch($id('swNbSnd'), () => NB.snd, v => { NB.snd = v; nbSave(); if (v) { nbAudio(); nbTone(740, 0, 0.12, 0.2); } });
 $id('nbDetik').addEventListener('change', e => { NB.detik = nbClean({ detik: e.target.value }).detik; nbSave(); nbPaintSet(); });
-$id('nbTeks').addEventListener('input', e => { NB.teks = e.target.value.trim().slice(0, 160); nbSave(); });
-$id('nbTeks').addEventListener('keydown', e => { if (e.key !== 'Escape') e.stopPropagation(); if (e.key === 'Enter') e.target.blur(); });
+$id('nbTeks').addEventListener('input', e => { NB.teks = e.target.value.trim().slice(0, NB_MAX); nbSave(); });
+$id('nbTeks').addEventListener('keydown', e => { if (e.key !== 'Escape') e.stopPropagation(); });
 $id('nbPrev').addEventListener('click', nbPreview);
 nbPaintSet();
 

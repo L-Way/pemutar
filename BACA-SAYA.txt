@@ -2,7 +2,7 @@ BIOSKOP (PWA)
 Unggah SELURUH isi folder ini ke satu folder hosting HTTPS (Netlify, Vercel, Cloudflare Pages, GitHub Pages, dll).
 PWA dan kamera hanya jalan di https:// (atau http://localhost), bukan dengan membuka file langsung.
 Buka aplikasi sekali saat online agar tersimpan; setelah itu bisa dibuka offline.
-Saat ada versi baru, ubah VERSION di sw.js (sekarang bioskop-v56; berikutnya bioskop-v57, dst.) agar pengguna dapat pembaruan.
+Saat ada versi baru, ubah VERSION di sw.js (sekarang bioskop-v60; berikutnya bioskop-v61, dst.) agar pengguna dapat pembaruan.
 
 SUBTITLE OTOMATIS (offline): tombol CC > Otomatis. Pertama kali butuh internet untuk mengunduh model (±40 MB / ±80 MB), lalu tersimpan di peramban dan bisa dipakai offline. Folder vendor/ dan sub-worker.js harus ikut diunggah.
 TERJEMAHAN ONLINE: Google lebih dulu, bila gagal otomatis memakai MyMemory (tanpa kunci), lalu model offline bila sudah diunduh.
@@ -131,7 +131,7 @@ PEMULIHAN ACARA (v47, sw bioskop-v54):
 HITUNGAN MUNDUR FILM UNTUK NOBAR (v48):
 - Hanya berlaku untuk item Film di Program malam. Film yang diputar biasa (tanpa Program malam) langsung jalan, tanpa hitungan.
 - Sebelum tiap film program dimulai, layar penuh menampilkan bulatan hitungan mundur (angka di tengah, cincin menyusut searah jarum jam), teks arahan, dan "Segera: judul film". Film mulai sendiri saat hitungan habis. Perekaman reaksi juga baru mulai sesudahnya.
-- Pengaturan > "Hitungan mundur film": sakelar (bawaan nyala), Lama hitungan (5 / 10 / 15 / 20 / 30 detik, bawaan 10), Teks arahan (maks. 160 huruf, boleh dikosongkan; bawaan "Matikan ponsel dan duduk dengan tenang. Film segera dimulai."). Tombol "Pratinjau hitungan mundur" menampilkan tampilan yang sama tanpa memutar film.
+- Pengaturan > "Hitungan mundur film": sakelar (bawaan nyala), Lama hitungan (5 / 10 / 15 / 20 / 30 detik, bawaan 10), Teks arahan (maks. 600 huruf, boleh beberapa baris, boleh dikosongkan; bawaan "Matikan ponsel dan duduk dengan tenang. Film segera dimulai."). Tombol "Pratinjau hitungan mundur" menampilkan tampilan yang sama tanpa memutar film.
 - Selama hitungan: "Jeda acara" membekukan hitungan dan "Lanjut acara" meneruskannya; "Lewati item" pindah ke item berikutnya; "Henti" menghentikan acara; tombol "Mulai sekarang" di layar melewati sisa hitungan (tidak berfungsi saat layar sentuh terkunci).
 - Tanpa hitungan: bila sakelar dimatikan, dan saat film dilanjutkan dari tengah lewat Pemulihan acara (penonton sudah pernah menonton bagian awalnya).
 - Hitungan tidak dipasang sebelum trailer penutup, kartu teks, atau istirahat.
@@ -143,3 +143,21 @@ PROGRAM MALAM: PILIH VIDEO LANGSUNG (v49, sw bioskop-v56):
 - Bila hanya satu video yang sedang terbuka (tanpa playlist), video itu muncul di dialog "+ Film" sebagai "Video yang sedang terbuka" dan bisa dimasukkan ke acara.
 - iPad/Safari dan peramban tanpa izin folder: pakai "Pilih video…". Setelah halaman dimuat ulang, berkas harus dipilih lagi (peramban tidak menyimpan berkas); program tetap tersimpan dan film ditemukan kembali lewat judul.
 - Tampilan modal Program malam dirapikan: tombol bertepi dan berukuran sama, kolom jam mulai dan sumber film dalam kartu, daftar kosong berbingkai putus-putus, tombol "+ Film / + Kartu teks / + Istirahat" sejajar.
+
+BAR KENDALI ACARA TIDAK MENGGANGGU (v50, sw bioskop-v57):
+- Bar kecil "Acara N dari M · judul | Jeda acara | Lewati item | Henti" kini tersembunyi. Ia tampil sekitar 3 detik saat acara dimulai, lalu muncul lagi bila pengurus menggerakkan mouse, menyentuh layar, atau menekan tombol keyboard; hilang sendiri setelah 3 detik tanpa gerakan (tetap tampil selama kursor di atasnya atau tombolnya difokus).
+- Judul di bar dibersihkan dari 1080p, WEB-DL, titik, dll. dan dipersingkat.
+
+PERBAIKAN TAMPILAN KARTU & PINTASAN (v51, sw bioskop-v58):
+- Kartu teks, istirahat, trailer, dan "Acara selesai" tidak lagi menyempit dan pecah per huruf. Penyebabnya gaya daftar video ('.card') ikut terpakai pada teks besar di layar acara; kini dinetralkan, dan kotak teks memakai lebar penuh.
+- Judul film di hitungan mundur ("Segera: ...") dan di bar acara dibersihkan dari 1080p, WEB-DL, NF, 6CH, Pahe, dll. Aturan pembersih yang sama dipakai untuk judul trailer.
+- Program malam > "Hitungan mundur film" menampilkan ringkasan (lama dan teks arahan) dengan tombol "Atur teks & lama…" yang langsung membuka Pengaturan di bagian itu. Letak aslinya: Pengaturan (ikon roda gigi) > gulir ke "Hitungan mundur film", tepat di bawah "Program malam".
+
+TEKS HITUNGAN MUNDUR LEBIH LEGA (v52, sw bioskop-v59):
+- Teks arahan kini maks. 600 huruf (sebelumnya 160) dan kolomnya berupa kotak multi-baris: Enter membuat baris baru yang ikut tampil di layar.
+- Area teks di bawah bulatan dilebarkan ke samping (sebelumnya sempit, ±26 karakter per baris); ukuran huruf mengecil otomatis bila teks panjang agar tetap muat tanpa digulir.
+
+SUARA HITUNGAN MUNDUR (v53, sw bioskop-v60):
+- Hitungan mundur sebelum film (dan pratinjaunya) kini bersuara: bunyi pendek tiap detik, nada lebih tinggi dan panjang di 3 detik terakhir, lalu denting saat film mulai (termasuk saat "Mulai sekarang" diketuk).
+- Pengaturan > Hitungan mundur film > "Suara hitungan" (bawaan nyala). Suara dibuat lewat Web Audio dan keluar di speaker/TV yang sama dengan film.
+- Peramban hanya mengizinkan suara setelah ada sentuhan/ketukan di halaman. Setelah menekan Mulai di Program malam hal ini otomatis terpenuhi; bila acara dijadwalkan dan layar tidak pernah disentuh, ketuk layar sekali sebelum acara. Jeda acara membekukan hitungan dan bunyinya.
