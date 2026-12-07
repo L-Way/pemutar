@@ -2,7 +2,7 @@ BIOSKOP (PWA)
 Unggah SELURUH isi folder ini ke satu folder hosting HTTPS (Netlify, Vercel, Cloudflare Pages, GitHub Pages, dll).
 PWA dan kamera hanya jalan di https:// (atau http://localhost), bukan dengan membuka file langsung.
 Buka aplikasi sekali saat online agar tersimpan; setelah itu bisa dibuka offline.
-Saat ada versi baru, ubah VERSION di sw.js (sekarang bioskop-v54; berikutnya bioskop-v55, dst.) agar pengguna dapat pembaruan.
+Saat ada versi baru, ubah VERSION di sw.js (sekarang bioskop-v56; berikutnya bioskop-v57, dst.) agar pengguna dapat pembaruan.
 
 SUBTITLE OTOMATIS (offline): tombol CC > Otomatis. Pertama kali butuh internet untuk mengunduh model (±40 MB / ±80 MB), lalu tersimpan di peramban dan bisa dipakai offline. Folder vendor/ dan sub-worker.js harus ikut diunggah.
 TERJEMAHAN ONLINE: Google lebih dulu, bila gagal otomatis memakai MyMemory (tanpa kunci), lalu model offline bila sudah diunduh.
@@ -127,3 +127,19 @@ PEMULIHAN ACARA (v47, sw bioskop-v54):
 - Program dihapus/diubah saat terputus: panel menampilkan "Acara tidak bisa dilanjutkan" dengan alasannya, catatan dihapus.
 - Dua tab: hanya tab yang menjalankan acara yang menulis; tab baru tidak menampilkan panel bila tab lain masih menjalankan acara itu (dicek lewat BroadcastChannel). Tanpa BroadcastChannel, panel bisa muncul di tab kedua.
 - Data baru: 'progRun'.
+
+HITUNGAN MUNDUR FILM UNTUK NOBAR (v48):
+- Hanya berlaku untuk item Film di Program malam. Film yang diputar biasa (tanpa Program malam) langsung jalan, tanpa hitungan.
+- Sebelum tiap film program dimulai, layar penuh menampilkan bulatan hitungan mundur (angka di tengah, cincin menyusut searah jarum jam), teks arahan, dan "Segera: judul film". Film mulai sendiri saat hitungan habis. Perekaman reaksi juga baru mulai sesudahnya.
+- Pengaturan > "Hitungan mundur film": sakelar (bawaan nyala), Lama hitungan (5 / 10 / 15 / 20 / 30 detik, bawaan 10), Teks arahan (maks. 160 huruf, boleh dikosongkan; bawaan "Matikan ponsel dan duduk dengan tenang. Film segera dimulai."). Tombol "Pratinjau hitungan mundur" menampilkan tampilan yang sama tanpa memutar film.
+- Selama hitungan: "Jeda acara" membekukan hitungan dan "Lanjut acara" meneruskannya; "Lewati item" pindah ke item berikutnya; "Henti" menghentikan acara; tombol "Mulai sekarang" di layar melewati sisa hitungan (tidak berfungsi saat layar sentuh terkunci).
+- Tanpa hitungan: bila sakelar dimatikan, dan saat film dilanjutkan dari tengah lewat Pemulihan acara (penonton sudah pernah menonton bagian awalnya).
+- Hitungan tidak dipasang sebelum trailer penutup, kartu teks, atau istirahat.
+- Data baru: 'nbCd' (per perangkat, tidak ikut ekspor/impor program).
+
+PROGRAM MALAM: PILIH VIDEO LANGSUNG (v49, sw bioskop-v56):
+- Program malam tidak lagi mewajibkan folder. Di baris "Sumber film" (dan di dialog "+ Film") ada tombol "Pilih video…" (boleh memilih banyak berkas sekaligus, dan boleh ditambah berkali-kali) dan "Pilih folder…".
+- Video yang dipilih dimuat diam-diam ke daftar video: film tidak langsung diputar dan panel playlist tidak terbuka. Berkas yang sama (nama dan ukuran) tidak dimasukkan dua kali.
+- Bila hanya satu video yang sedang terbuka (tanpa playlist), video itu muncul di dialog "+ Film" sebagai "Video yang sedang terbuka" dan bisa dimasukkan ke acara.
+- iPad/Safari dan peramban tanpa izin folder: pakai "Pilih video…". Setelah halaman dimuat ulang, berkas harus dipilih lagi (peramban tidak menyimpan berkas); program tetap tersimpan dan film ditemukan kembali lewat judul.
+- Tampilan modal Program malam dirapikan: tombol bertepi dan berukuran sama, kolom jam mulai dan sumber film dalam kartu, daftar kosong berbingkai putus-putus, tombol "+ Film / + Kartu teks / + Istirahat" sejajar.
