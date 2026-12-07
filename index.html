@@ -1429,6 +1429,8 @@ textarea.fm-in{height:auto;min-height:64px;padding:10px 12px;resize:vertical;lin
       <select id="selBack"><option value="0">Tidak mundur</option><option value="10">10 detik</option><option value="20">20 detik</option><option value="30">30 detik</option></select></div>
     <div class="field"><div><div class="lb">Program malam</div><small>Susunan acara otomatis: kartu, film, istirahat. Bisa dimulai sekarang atau pada jam tertentu</small></div>
       <button class="btn js-prog-open" type="button"><span>Buka</span></button></div>
+    <div class="field"><div><div class="lb" id="fsaLb">Layar penuh otomatis</div><small>Di Program malam: layar langsung penuh saat acara dimulai dan tetap penuh saat tiap film mulai. Bila peramban menolak layar penuh asli, dipakai layar penuh semu (menutupi seluruh halaman)</small></div>
+      <div class="switch" id="swFsa" role="switch" tabindex="0" aria-checked="true" aria-labelledby="fsaLb"><span class="sw"></span></div></div>
     <div class="field"><div><div class="lb" id="nbLb">Hitungan mundur film</div><small>Hanya di Program malam (nobar): sebelum tiap film mulai, layar menampilkan bulatan hitungan mundur dan teks arahan. Film yang diputar biasa langsung jalan tanpa hitungan</small></div>
       <div class="switch" id="swNb" role="switch" tabindex="0" aria-checked="true" aria-labelledby="nbLb"><span class="sw"></span></div></div>
     <div class="cfset" id="nbSet">
@@ -5079,6 +5081,19 @@ function toggleFs() {
     else setTimeout(() => { if (!document.fullscreenElement && !document.webkitFullscreenElement) pseudoFsSet(true); }, 350);
   } else pseudoFsSet(true);
 }
+/* Layar penuh otomatis di Program malam (v54). Layar penuh asli butuh sentuhan pengguna, jadi dicoba saat acara dimulai dari ketukan
+   (dan tetap aktif antar-film). Bila ditolak (mis. acara berjadwal, tanpa sentuhan), dipakai layar penuh semu CSS yang tak butuh izin. */
+var FSA = store.get('fsAuto', true) !== false;
+function fsAuto() {
+  if (!FSA || fsEl() === el.player) return;
+  const p = el.player;
+  if (fsNative()) {
+    let r;
+    try { r = p.requestFullscreen ? p.requestFullscreen() : p.webkitRequestFullscreen(); } catch { r = null; }
+    if (r && r.catch) r.catch(() => { if (!fsEl()) pseudoFsSet(true); });
+    else setTimeout(() => { if (!fsEl()) pseudoFsSet(true); }, 350);
+  } else pseudoFsSet(true);
+}
 function onFs() {
   const on = fsEl() === el.player;
   el.player.classList.toggle('fs', on);
@@ -6548,7 +6563,7 @@ function pgBegin(p, from, o) {      // from/o hanya dari Pemulihan acara: mulai 
   { const all = pgAll(); all.aktif = p.id; pgSave(all); }
   try { skExempt = new Set(); pfEval(true); } catch {}
   try { plOpen(false); } catch {}
-  wlOn(); $id('pgBar').hidden = false; pgBarPoke(); pgPaint();
+  wlOn(); $id('pgBar').hidden = false; pgBarPoke(); pgPaint(); fsAuto();
   pgNext();
 }
 function pgNext() { if (!PG.on) return; if (cfBlocksNext()) return; if (PG.cd) nbCancel(); PG.trWait = false; trCancel(false); clearInterval(PG.tick); clearTimeout(PG.tm); PG.token++; PG.i++; PG.adv = false; pgRun(); }
@@ -6620,7 +6635,7 @@ function nbPaint(left, total) {
 function nbCancel() { clearInterval(PG.tick); PG.cd = null; $id('pgBtns').textContent = ''; }
 function nbBegin(it, tok, go) {
   const sk = PR.seek && PR.seek.i === PG.i && !PR.seek.applied;             // film dilanjutkan dari tengah (Pemulihan acara): tanpa hitungan
-  if (!NB.on || sk) { go(false); return; }
+  if (!NB.on || sk) { fsAuto(); go(false); return; }
   const ms = NB.detik * 1000; nbAudio();
   try { video.pause(); } catch {}
   PG.cd = { end: Date.now() + ms, total: ms, rem: ms, go, tok };
@@ -6637,7 +6652,7 @@ function nbCdTick() {
 }
 function nbDone(tok) {
   const c = PG.cd; if (!c || !PG.on || PG.token !== tok) return;
-  nbCancel(); PG.paused = false; pgBarPaint(); nbChime();
+  nbCancel(); PG.paused = false; pgBarPaint(); nbChime(); fsAuto();
   c.go(true);
 }
 /* Pratinjau dari Pengaturan: memakai tampilan yang sama, tanpa memutar film */
@@ -7240,6 +7255,7 @@ function nbPaintSet() {
   if (document.activeElement !== $id('nbTeks')) $id('nbTeks').value = NB.teks;
 }
 bindSwitch($id('swNb'), () => NB.on, v => { NB.on = v; nbSave(); nbPaintSet(); });
+bindSwitch($id('swFsa'), () => FSA, v => { FSA = v; store.set('fsAuto', v); });
 bindSwitch($id('swNbSnd'), () => NB.snd, v => { NB.snd = v; nbSave(); if (v) { nbAudio(); nbTone(740, 0, 0.12, 0.2); } });
 $id('nbDetik').addEventListener('change', e => { NB.detik = nbClean({ detik: e.target.value }).detik; nbSave(); nbPaintSet(); });
 $id('nbTeks').addEventListener('input', e => { NB.teks = e.target.value.trim().slice(0, NB_MAX); nbSave(); });
