@@ -2,7 +2,7 @@ BIOSKOP (PWA)
 Unggah SELURUH isi folder ini ke satu folder hosting HTTPS (Netlify, Vercel, Cloudflare Pages, GitHub Pages, dll).
 PWA dan kamera hanya jalan di https:// (atau http://localhost), bukan dengan membuka file langsung.
 Buka aplikasi sekali saat online agar tersimpan; setelah itu bisa dibuka offline.
-Saat ada versi baru, ubah VERSION di sw.js (sekarang bioskop-v61; berikutnya bioskop-v62, dst.) agar pengguna dapat pembaruan.
+Saat ada versi baru, ubah VERSION di sw.js (sekarang bioskop-v62; berikutnya bioskop-v63, dst.) agar pengguna dapat pembaruan.
 
 SUBTITLE OTOMATIS (offline): tombol CC > Otomatis. Pertama kali butuh internet untuk mengunduh model (±40 MB / ±80 MB), lalu tersimpan di peramban dan bisa dipakai offline. Folder vendor/ dan sub-worker.js harus ikut diunggah.
 TERJEMAHAN ONLINE: Google lebih dulu, bila gagal otomatis memakai MyMemory (tanpa kunci), lalu model offline bila sudah diunduh.
@@ -166,3 +166,10 @@ LAYAR PENUH OTOMATIS (v54, sw bioskop-v61):
 - Program malam: layar otomatis penuh saat acara dimulai dan saat tiap film mulai (setelah hitungan mundur, atau langsung bila hitungan dimatikan). Sakelar: Pengaturan > "Layar penuh otomatis" (bawaan nyala). Berlaku hanya untuk Program malam, bukan film yang diputar biasa.
 - Peramban hanya mengizinkan layar penuh asli setelah ada ketukan. Bila acara dimulai dengan mengetuk tombol Mulai, layar penuh asli aktif dan bertahan antar-film. Bila acara dimulai otomatis oleh jadwal jam (tanpa ketukan), dipakai layar penuh semu: halaman menutupi seluruh layar, tetapi bilah alamat peramban bisa tetap ada. Pasang aplikasi ke layar utama (PWA) atau ketuk tombol layar penuh sekali sebelum acara bila ingin layar penuh asli.
 - Keluar layar penuh (Esc / tombol) di tengah film tidak mengganggu; layar penuh dipasang lagi saat film berikutnya mulai.
+
+GALERI VIDEO (v55, sw bioskop-v62):
+- Setelah memilih folder (atau beberapa video sekaligus), semua video tampil sebagai galeri kartu: thumbnail, nama berkas, durasi, dan nama subfolder. Ketuk kartu untuk memutar; film tidak lagi langsung berputar sendiri. Kartu film yang sedang diputar bertanda "Diputar"; garis tipis di bawah thumbnail menunjukkan bagian yang sudah ditonton; lencana Disaring / Layak tampil bila ada.
+- Pencarian, saring (Semua, Layak, Belum disaring, Belum diputar), urutan (Nama, Terakhir diputar), dan ukuran kartu (Kecil, Sedang, Besar; pilihan diingat). Saringan dan urutan sama dengan panel playlist.
+- Buka lagi galeri: tombol "Galeri" di bawah pemutar, ikon kotak di panel playlist, atau tekan G. Saat galeri dibuka dari film yang sedang berputar, film dijeda (dan dilanjutkan bila galeri ditutup tanpa memilih); layar penuh ditutup lebih dulu. Panah di keyboard memindahkan fokus antar kartu, Esc menutup.
+- Thumbnail dibuat di perangkat dari satu bingkai tiap video, hanya untuk kartu yang terlihat, lalu disimpan di peramban (IndexedDB 'bioskop-thumb', maks. 500 gambar) sehingga membuka folder yang sama berikutnya langsung tampil. Tidak ada yang diunggah. Video yang tak bisa dibaca peramban (mis. beberapa MKV di iPad) tetap tampil sebagai kartu bersampul warna dengan nama berkas dan jenisnya; tetap bisa diketuk.
+- Pemulihan acara dan Program malam tidak berubah: tetap memutar film yang dicari langsung tanpa galeri.

@@ -64,6 +64,97 @@ svg.i{width:24px;height:24px;fill:currentColor;display:block;flex:none}
 .plist.inline .pf{padding-bottom:10px}
 @media (prefers-reduced-motion:reduce){.plist,.plist.open{transition:none}}
 
+/* ---------- Galeri video (v55) ---------- */
+.modal.gal{--gp:clamp(0px,2vw,20px);--gt:max(var(--gp),env(safe-area-inset-top,0px));--gb:max(var(--gp),env(safe-area-inset-bottom,0px));--gmin:236px;
+  padding:var(--gt) var(--gp) var(--gb);background:rgba(4,5,9,.8)}
+.modal.gal[data-z="s"]{--gmin:168px}
+.modal.gal[data-z="l"]{--gmin:340px}
+.gsheet{position:relative;display:flex;flex-direction:column;width:min(1440px,100%);height:calc(100vh - var(--gt) - var(--gb));height:calc(100dvh - var(--gt) - var(--gb));overflow:hidden;
+  border-radius:24px;background:linear-gradient(180deg,#151824,#0a0c13);border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 100px -20px #000;
+  transform:translateY(24px) scale(.97);transition:transform .45s var(--spring)}
+.modal.gal.open .gsheet{transform:none}
+.ghd{flex:none;display:flex;align-items:center;gap:12px;padding:18px 20px 10px}
+.gtl{flex:1;min-width:0;display:flex;align-items:center;gap:12px}
+.gico{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(124,156,255,.28),rgba(192,140,255,.26));border:1px solid rgba(255,255,255,.12)}
+.gico svg{width:22px;height:22px;fill:#dfe5ff}
+.gtt0{min-width:0}
+.gtt0 h3{font-size:19px;letter-spacing:-.01em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gtt0 small{display:block;color:var(--muted);font-size:12.5px}
+.gact{flex:none;display:flex;gap:8px;align-items:center}
+.gtools{flex:none;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:4px 20px 14px;border-bottom:1px solid var(--line)}
+.gsearch{position:relative;display:block;flex:1 1 260px;min-width:200px;max-width:420px}
+.gsearch svg{position:absolute;left:12px;top:50%;width:18px;height:18px;margin-top:-9px;fill:var(--muted);pointer-events:none}
+.gsearch input{width:100%;height:40px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--text);padding:0 12px 0 38px;font:inherit;font-size:16px;-webkit-appearance:none;appearance:none}
+.gsearch input::placeholder{color:var(--muted)}
+.gchips{display:flex;gap:6px;align-items:center;max-width:100%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.gchips::-webkit-scrollbar{display:none}
+.gchips .lbl{flex:none;font-size:12px;color:var(--muted)}
+.gchips .chip{position:relative;flex:none;height:34px;padding:0 12px;font-size:12.5px;white-space:nowrap}
+.gchips .chip::before{content:"";position:absolute;left:0;right:0;top:-5px;bottom:-5px}
+.gchips .chip[aria-pressed="true"]{background:linear-gradient(135deg,var(--a1),var(--a2));color:#0a0b10}
+.gscroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:18px 20px 28px}
+.ggrid{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(var(--gmin),100%),1fr));gap:22px 16px}
+.gempty{padding:60px 12px;text-align:center;color:var(--muted);font-size:14px}
+.gcard{display:flex;flex-direction:column;gap:10px;width:100%;padding:0;text-align:left;border-radius:16px}
+.gcard:focus-visible{outline:none}
+.gcard:focus-visible .gth{outline:2px solid var(--a1);outline-offset:3px}
+.gth{position:relative;display:block;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:hsl(var(--h,230) 32% 15%);
+  box-shadow:0 0 0 1px rgba(255,255,255,.09) inset,0 12px 26px -16px rgba(0,0,0,.95);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.gth::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,0) 52%,rgba(0,0,0,.6))}
+.gimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.03);transition:opacity .5s var(--ease),transform .7s var(--ease);-webkit-user-drag:none;user-select:none}
+.gcard.ready .gimg{opacity:1;transform:none}
+.gph{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.6);transition:opacity .45s var(--ease);
+  background:linear-gradient(135deg,hsl(var(--h,230) 38% 23%),hsl(var(--h2,270) 42% 12%))}
+.gph svg{width:34px;height:34px;opacity:.7}
+.gph em{position:absolute;left:10px;bottom:9px;z-index:1;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.07em;color:rgba(255,255,255,.62)}
+.gcard.ready .gph{opacity:0;pointer-events:none}
+.gcard[data-s="0"] .gph::after,.gcard[data-s="1"] .gph::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.1) 50%,transparent 70%);background-size:230% 100%;animation:gShim 1.5s linear infinite}
+@keyframes gShim{from{background-position:130% 0}to{background-position:-130% 0}}
+.gplay{position:absolute;left:50%;top:50%;z-index:3;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;display:grid;place-items:center;color:#0a0b10;
+  background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:0 10px 28px -8px rgba(124,156,255,.9);opacity:0;transform:scale(.7);transition:opacity .25s var(--ease),transform .35s var(--spring)}
+.gplay svg{width:26px;height:26px;margin-left:2px}
+.gcard:focus-visible .gplay{opacity:1;transform:none}
+@media (hover:hover){
+  .gcard:hover .gth{transform:translateY(-4px);box-shadow:0 0 0 1px rgba(255,255,255,.18) inset,0 22px 34px -16px rgba(0,0,0,.95)}
+  .gcard:hover .gimg{transform:scale(1.06)}
+  .gcard:hover .gplay{opacity:1;transform:none}
+}
+.gcard:active .gth{transform:scale(.97)}
+.gcard.cur .gth{box-shadow:0 0 0 2px var(--a1),0 14px 30px -14px rgba(124,156,255,.8)}
+.gdur{position:absolute;right:8px;bottom:10px;z-index:2;padding:1px 7px;border-radius:7px;background:rgba(0,0,0,.74);font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.gdur:empty{display:none}
+.gbd{position:absolute;left:8px;top:8px;z-index:2;display:flex;flex-wrap:wrap;gap:5px;max-width:calc(100% - 92px)}
+.gbd span{padding:1px 8px;border-radius:99px;font-size:10.5px;font-weight:700;background:rgba(10,12,20,.74);border:1px solid var(--line);color:var(--muted);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.gbd .ok,.gbd .layak{color:var(--ok);border-color:rgba(74,222,128,.34)}
+.gbd .belum{color:#fbbf24;border-color:rgba(251,191,36,.34)}
+.gbd .tidak{color:#ff8da0;border-color:rgba(255,107,107,.36)}
+.gnow{position:absolute;right:8px;top:8px;z-index:2;padding:2px 9px;border-radius:99px;font-size:10.5px;font-weight:800;color:#0a0b10;background:linear-gradient(135deg,var(--a1),var(--a2))}
+.gbar{position:absolute;left:0;right:0;bottom:0;z-index:2;height:4px;background:rgba(255,255,255,.2)}
+.gbar i{display:block;height:100%;background:linear-gradient(90deg,var(--a1),var(--a2))}
+.gtx{display:flex;flex-direction:column;gap:2px;padding:0 4px;min-width:0}
+.gtt{font-size:13.5px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.gsb{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gcard.bad .gtt{opacity:.5;text-decoration:line-through}
+.ggrid.anim .gcard{animation:gIn .55s var(--ease) both;animation-delay:calc(var(--d,0) * 32ms)}
+@keyframes gIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+.gal-probe{position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:-1}
+@media (max-width:760px){
+  .modal.gal{--gp:0px;--gmin:150px}
+  .modal.gal[data-z="s"]{--gmin:108px}
+  .modal.gal[data-z="l"]{--gmin:100%}
+  .gsheet{width:100%;border-radius:0;border:0}
+  .ghd{padding:14px 14px 8px}
+  .gico{width:40px;height:40px;border-radius:12px}
+  .gtt0 h3{font-size:17px}
+  .gact .btn.primary{width:40px;padding:0;justify-content:center}
+  .gact .btn.primary span{display:none}
+  .gtools{padding:4px 14px 12px;gap:8px 12px}
+  .gsearch{flex:1 1 100%;max-width:none}
+  .gscroll{padding:14px 14px 24px}
+  .ggrid{gap:18px 12px}
+}
+
 /* ---------- PWA ---------- */
 @media (display-mode:standalone),(display-mode:window-controls-overlay){
   body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
@@ -957,6 +1048,8 @@ textarea.fm-in{height:auto;min-height:64px;padding:10px 12px;resize:vertical;lin
     <symbol id="i-mark" viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2z"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><path d="M20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69zM12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6zm0-10c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4z"/></symbol>
     <symbol id="i-film" viewBox="0 0 24 24"><path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4z"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3v8h8V3H3zm6 6H5V5h4v4zm-6 4v8h8v-8H3zm6 6H5v-4h4v4zm4-16v8h8V3h-8zm6 6h-4V5h4v4zm-6 4v8h8v-8h-8zm6 6h-4v-4h4v4z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></symbol>
   </defs>
 </svg>
 
@@ -1032,6 +1125,7 @@ textarea.fm-in{height:auto;min-height:64px;padding:10px 12px;resize:vertical;lin
         <aside class="plist" id="plist" aria-label="Daftar putar" aria-hidden="true" inert>
           <div class="ph">
             <div class="pt"><b id="plName">Playlist</b><small id="plCount"></small></div>
+            <button class="cb" id="plGal" type="button" aria-label="Buka galeri video" title="Galeri video (G)"><svg class="i"><use href="#i-grid"/></svg></button>
             <button class="cb" id="plRescan" type="button" aria-label="Pindai ulang folder" title="Pindai ulang folder" hidden><svg class="i"><use href="#i-loop"/></svg></button>
             <button class="cb" id="plClose" type="button" aria-label="Sembunyikan playlist" title="Sembunyikan playlist"><svg class="i"><use href="#i-x"/></svg></button>
           </div>
@@ -1295,6 +1389,7 @@ textarea.fm-in{height:auto;min-height:64px;padding:10px 12px;resize:vertical;lin
         <h2 id="title">Belum ada video</h2>
         <button class="btn" id="btnClose2" type="button" hidden><svg class="i"><use href="#i-x"/></svg><span>Tutup video</span></button>
         <button class="btn" id="btnList2" type="button" aria-pressed="false" hidden><svg class="i"><use href="#i-list"/></svg><span id="list2T">Playlist</span></button>
+        <button class="btn" id="btnGal2" type="button" hidden><svg class="i"><use href="#i-grid"/></svg><span>Galeri</span></button>
         <span class="pill" id="pillRec"><i></i><span id="pillRecT">Rekam reaksi aktif</span></span>
         <span class="pill" id="cfPill" hidden><i></i><span id="cfPillT"></span></span>
       </div>
@@ -1307,6 +1402,45 @@ textarea.fm-in{height:auto;min-height:64px;padding:10px 12px;resize:vertical;lin
 <input type="file" id="mkFile" accept=".json,application/json,text/plain" hidden>
 <input type="file" id="subFile" accept=".srt,.vtt,.ass,.ssa,.sbv,.txt,text/plain,text/vtt" hidden>
 <input type="file" id="dirIn" webkitdirectory multiple hidden>
+<div class="modal gal" id="mGal" role="dialog" aria-modal="true" aria-labelledby="gName" data-z="m">
+  <div class="gsheet">
+    <header class="ghd">
+      <div class="gtl">
+        <span class="gico" aria-hidden="true"><svg class="i"><use href="#i-grid"/></svg></span>
+        <div class="gtt0"><h3 id="gName">Galeri video</h3><small id="gCount"></small></div>
+      </div>
+      <div class="gact">
+        <button class="btn primary" id="gPlayAll" type="button" aria-label="Putar dari video pertama"><svg class="i"><use href="#i-play"/></svg><span>Putar dari awal</span></button>
+        <button class="btn icon" id="gRescan" type="button" aria-label="Pindai ulang folder" title="Pindai ulang folder" hidden><svg class="i"><use href="#i-loop"/></svg></button>
+        <button class="btn icon" type="button" data-close aria-label="Tutup galeri" title="Tutup (Esc)"><svg class="i"><use href="#i-x"/></svg></button>
+      </div>
+    </header>
+    <div class="gtools">
+      <label class="gsearch"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input id="gQ" type="search" placeholder="Cari video…" aria-label="Cari video" autocomplete="off" spellcheck="false" enterkeyhint="search"></label>
+      <div class="gchips" id="gFil" role="group" aria-label="Saring video">
+        <button type="button" class="chip" data-f="all" aria-pressed="true">Semua</button>
+        <button type="button" class="chip" data-f="layak" aria-pressed="false">Layak</button>
+        <button type="button" class="chip" data-f="belumsaring" aria-pressed="false">Belum disaring</button>
+        <button type="button" class="chip" data-f="belumputar" aria-pressed="false" aria-label="Belum pernah diputar">Belum diputar</button>
+      </div>
+      <div class="gchips" id="gSort" role="group" aria-label="Urutkan video">
+        <span class="lbl">Urut:</span>
+        <button type="button" class="chip" data-s="nama" aria-pressed="true">Nama</button>
+        <button type="button" class="chip" data-s="putar" aria-pressed="false">Terakhir diputar</button>
+      </div>
+      <div class="gchips" id="gSize" role="group" aria-label="Ukuran kartu">
+        <span class="lbl">Ukuran:</span>
+        <button type="button" class="chip" data-z="s" aria-pressed="false">Kecil</button>
+        <button type="button" class="chip" data-z="m" aria-pressed="true">Sedang</button>
+        <button type="button" class="chip" data-z="l" aria-pressed="false">Besar</button>
+      </div>
+    </div>
+    <div class="gscroll" id="gScroll">
+      <ul class="ggrid" id="gGrid" role="list"></ul>
+      <div class="gempty" id="gEmpty" hidden>Tidak ada video yang cocok</div>
+    </div>
+  </div>
+</div>
 <div class="drop global" id="dropAll"><div>Lepaskan video atau subtitle di sini</div></div>
 
 <!-- Persetujuan -->
@@ -1487,6 +1621,7 @@ textarea.fm-in{height:auto;min-height:64px;padding:10px 12px;resize:vertical;lin
       <div><span>Video berikutnya / sebelumnya</span><span><kbd>N</kbd> <kbd>B</kbd></span></div>
       <div><span>Lewati trailer (saat trailer tampil)</span><span><kbd>N</kbd> <kbd>Esc</kbd></span></div>
       <div><span>Tampilkan / sembunyikan playlist</span><span><kbd>Q</kbd></span></div>
+      <div><span>Buka / tutup galeri video</span><span><kbd>G</kbd></span></div>
       <div><span>Tampilkan / sembunyikan subtitle</span><span><kbd>V</kbd></span></div>
       <div><span>Menu pengaturan cepat (subtitle, suara, kecepatan, dll.)</span><span>klik kanan · tekan lama di tengah layar</span></div>
     </div>
@@ -1735,6 +1870,7 @@ $$('.modal').forEach(m => {
   });
 });
 function dismissModal(m) {
+  if (m.id === 'mGal') { galClose(); return; }
   if (m === el.mConsent || m === el.mSubRec || m === el.mBig || m === el.mRisk) { if (modalResolve) { modalResolve(null); modalResolve = null; } }
   if (m === el.mSubEd) { edClose(); return; }
   if (m === el.mRev) closeReview(); else closeModal(m);
@@ -5791,7 +5927,7 @@ el.plRescan.onclick = async e => {
   e.stopPropagation(); if (!PL.handle || !(await reopen(PL.handle))) return;
   const keep = PL.items[PL.cur] && PL.items[PL.cur].path;
   const out = []; try { await walkDir(PL.handle, [], out, 0); } catch { toast('Folder tidak bisa dibaca', true, 2600); return; }
-  sortItems(out); PL.items = out; PL.cur = keep ? out.findIndex(x => x.path === keep) : -1; if (PL.sort === 'putar') plSortNow();
+  sortItems(out); try { galReset(); } catch {} PL.items = out; PL.cur = keep ? out.findIndex(x => x.path === keep) : -1; if (PL.sort === 'putar') plSortNow();
   renderPl(); paintPlUi(); toast(`${out.length} video ditemukan`, false, 1800);
 };
 
@@ -5799,12 +5935,15 @@ el.plRescan.onclick = async e => {
 var plQuiet = false;       // true: dimuat dari Program malam, tanpa memutar atau membuka panel playlist
 function setPlaylist(name, items, handle, keepPath, quiet) {
   quiet = quiet || plQuiet; plQuiet = false;
+  try { galReset(); } catch {}
   PL.items = items; PL.name = name; PL.handle = handle || null; PL.filter = ''; PL.cur = -1; el.plQ.value = ''; PL.fil = 'all'; PL.sort = 'nama'; plFilPaint();
   renderPl(); paintPlUi();
   if (!items.length) { toast('Tidak ada video di folder ini', true, 2600); return; }
   if (quiet) { toast(`${items.length} video siap dipakai`, false, 2000); return; }
   let idx = 0; if (keepPath) { const k = items.findIndex(x => x.path === keepPath); if (k >= 0) idx = k; }
-  try { const w = prWantIdx(); if (w >= 0) idx = w; } catch {}      // Pemulihan acara: langsung pilih film yang dicari
+  let want = -1; try { want = prWantIdx(); if (want >= 0) idx = want; } catch {}      // Pemulihan acara: langsung pilih film yang dicari
+  let direct = !!keepPath || want >= 0; try { direct = direct || pgActive() || !!(PR.rec && PR.pend); } catch {}
+  if (!direct) { placePl(); plOpen(false); galOpen(true); return; }      // v55: folder dibuka → galeri video; film dipilih dari kartu
   placePl(); plOpen(true);
   playIndex(idx, false);
   toast(`${items.length} video dimuat dari “${name}”`, false, 2400);
@@ -5812,6 +5951,8 @@ function setPlaylist(name, items, handle, keepPath, quiet) {
 }
 function plDetach() {
   if (!PL.items.length) return;
+  try { galReset(); } catch {}
+  if (gal.open) galClose();
   PL.items = []; PL.cur = -1; PL.handle = null; S.plWant = false;
   plOpen(false); renderPl(); paintPlUi();
 }
@@ -5901,6 +6042,7 @@ function markCur() {
 function paintPlUi() {
   const n = PL.items.length, has = n > 0;
   el.btnList.hidden = el.btnList2.hidden = el.btnPrev.hidden = el.btnNext.hidden = !has;
+  gEl('btnGal2').hidden = !has;
   el.plRescan.hidden = !PL.handle;
   el.plName.textContent = PL.name || 'Playlist';
   el.plCount.textContent = has ? `${n} video` + (PL.cur >= 0 ? ` · memutar #${PL.cur + 1}` : '') : '';
@@ -5930,6 +6072,253 @@ el.plList.addEventListener('click', e => {
   if (el.plist.classList.contains('inline') === false && mqNarrow.matches) plOpen(false);
 });
 bindSwitch(el.swNext, () => cfg.autoNext, v => { cfg.autoNext = v; store.set('autoNext', v); });
+
+/* ============================================================
+   GALERI VIDEO (v55)
+   Setelah folder dipilih, semua video tampil sebagai galeri kartu (thumbnail + nama berkas). Ketuk kartu untuk memutar.
+   Thumbnail dibuat di perangkat: satu bingkai dari tiap video, hanya untuk kartu yang terlihat (2 antrean paralel), lalu disimpan di
+   IndexedDB 'bioskop-thumb' (maks. 500) agar folder yang sama tampil langsung saat dibuka lagi. Isi video tidak pernah dikirim ke mana pun.
+   _gs pada tiap item: 0 belum, 1 sedang dibuat, 2 siap, 3 gagal (format tak didukung peramban: kartu tetap tampil dengan sampul warna).
+   ============================================================ */
+const gal = { open: false, tok: 0, vis: new Set(), busy: 0, io: null, first: -1, wasPlaying: false, picked: false };
+const GAL_PAR = 2, GAL_W = 480, GAL_KEEP = 500;
+const gEl = id => document.getElementById(id);
+const gM = gEl('mGal'), gGrid = gEl('gGrid'), gScroll = gEl('gScroll'), gQ = gEl('gQ'), gEmpty = gEl('gEmpty');
+{ const z = store.get('galSize', 'm'); gM.dataset.z = ['s', 'm', 'l'].includes(z) ? z : 'm'; }
+
+const GTDB = {
+  db: null,
+  open() {
+    return this.db ? Promise.resolve(this.db) : new Promise((res, rej) => {
+      let r; try { r = indexedDB.open('bioskop-thumb', 1); } catch (e) { rej(e); return; }
+      r.onupgradeneeded = () => { const s = r.result.createObjectStore('th'); s.createIndex('t', 't'); };
+      r.onsuccess = () => res(this.db = r.result); r.onerror = () => rej(r.error);
+    });
+  },
+  async get(k) {
+    try { const db = await this.open(); return await new Promise(res => { const q = db.transaction('th').objectStore('th').get(k); q.onsuccess = () => res(q.result || null); q.onerror = () => res(null); }); }
+    catch { return null; }
+  },
+  async set(k, v) {
+    try { const db = await this.open(); return await new Promise(res => { const t = db.transaction('th', 'readwrite'); t.objectStore('th').put(v, k); t.oncomplete = () => res(true); t.onerror = t.onabort = () => res(false); }); }
+    catch { return false; }
+  },
+  async trim(max) {
+    try {
+      const db = await this.open();
+      let extra = await new Promise(res => { const q = db.transaction('th').objectStore('th').count(); q.onsuccess = () => res(q.result - max); q.onerror = () => res(0); });
+      if (extra <= 0) return;
+      await new Promise(res => {
+        const t = db.transaction('th', 'readwrite'), c = t.objectStore('th').index('t').openCursor();
+        c.onsuccess = () => { const cur = c.result; if (cur && extra-- > 0) { cur.delete(); cur.continue(); } };
+        t.oncomplete = t.onerror = t.onabort = () => res();
+      });
+    } catch {}
+  }
+};
+
+/* Satu bingkai dari berkas video → JPEG. Bingkai yang hampir hitam (mis. awal film) diganti bingkai lain. */
+function galProbe(file) {
+  return new Promise((res, rej) => {
+    const v = document.createElement('video'), url = URL.createObjectURL(file), fr = [.12, .3, .55, .04];
+    v.muted = true; v.defaultMuted = true; v.playsInline = true; v.preload = 'auto'; v.tabIndex = -1;
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.className = 'gal-probe';
+    let done = false, dur = 0, step = 0;
+    const end = (err, val) => {
+      if (done) return; done = true; clearTimeout(tm);
+      v.onerror = v.onloadedmetadata = v.onseeked = null;
+      v.removeAttribute('src'); try { v.load(); } catch {} v.remove(); URL.revokeObjectURL(url);
+      err ? rej(err) : res(val);
+    };
+    const tm = setTimeout(() => end(new Error('timeout')), 15000);
+    const seek = () => {
+      let t = isFinite(dur) && dur > 0 ? Math.min(dur * fr[step], dur - .2) : 1;
+      try { v.currentTime = Math.max(.1, t); } catch (e) { end(e); }
+    };
+    v.onerror = () => end(new Error('decode'));
+    v.onloadedmetadata = () => { dur = v.duration; if (!v.videoWidth) { end(new Error('novideo')); return; } seek(); };
+    v.onseeked = () => {
+      try {
+        const vw = v.videoWidth, vh = v.videoHeight; if (!vw || !vh) { end(new Error('size')); return; }
+        const w = Math.min(GAL_W, vw), h = Math.max(1, Math.round(w * vh / vw));
+        const c = document.createElement('canvas'); c.width = w; c.height = h;
+        c.getContext('2d').drawImage(v, 0, 0, w, h);
+        const s = document.createElement('canvas'); s.width = 16; s.height = 9;
+        const sx = s.getContext('2d', { willReadFrequently: true }); sx.drawImage(c, 0, 0, 16, 9);
+        const d = sx.getImageData(0, 0, 16, 9).data; let sum = 0;
+        for (let i = 0; i < d.length; i += 4) sum += d[i] * .299 + d[i + 1] * .587 + d[i + 2] * .114;
+        if (sum / 144 < 14 && step < fr.length - 1 && dur > 4) { step++; seek(); return; }
+        c.toBlob(b => b ? end(null, { b, d: isFinite(dur) ? dur : 0, w, h }) : end(new Error('blob')), 'image/jpeg', .8);
+      } catch (e) { end(e); }
+    };
+    document.body.appendChild(v); v.src = url;
+  });
+}
+async function galJob(it, tok) {
+  it._gs = 1;
+  let ok = false;
+  try {
+    const f = it.file || await it.handle.getFile();
+    const key = it.path + '|' + f.size + '|' + f.lastModified;
+    let r = await GTDB.get(key);
+    if (!r || !r.b) { r = await galProbe(f); r.t = Date.now(); GTDB.set(key, r); }
+    if (tok !== gal.tok) { it._gs = 0; return; }
+    it._gu = URL.createObjectURL(r.b); it._gd = r.d || 0; ok = true;
+  } catch {}
+  if (tok !== gal.tok) { it._gs = 0; return; }
+  it._gs = ok ? 2 : 3;
+  if (it._gc && it._gc.isConnected) galPaintCard(it._gc, it);
+}
+function galPump() {
+  if (!gal.open) return;
+  while (gal.busy < GAL_PAR) {
+    let pick = null;
+    for (const c of gal.vis) { const it = PL.items[+c.dataset.i]; if (c.isConnected && it && !it._gs && !it.bad) { pick = it; break; } }
+    if (!pick) return;
+    gal.busy++;
+    galJob(pick, gal.tok).finally(() => { gal.busy--; galPump(); });
+  }
+}
+/* Buang thumbnail dan antrean (dipanggil saat daftar putar diganti atau dipindai ulang) */
+function galReset() {
+  gal.tok++; gal.vis.clear(); if (gal.io) gal.io.disconnect();
+  for (const it of PL.items) { if (it._gu) { try { URL.revokeObjectURL(it._gu); } catch {} } it._gu = null; it._gs = 0; it._gc = null; it._gd = 0; }
+}
+gal.io = typeof IntersectionObserver === 'function' ? new IntersectionObserver(es => {
+  for (const e of es) { if (e.isIntersecting) gal.vis.add(e.target); else gal.vis.delete(e.target); }
+  galPump();
+}, { root: gScroll, rootMargin: '300px 0px' }) : null;
+
+const galHue = s => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 360; return h; };
+function galPaintCard(card, it) {
+  card.dataset.s = it._gs || 0;
+  const img = card.querySelector('.gimg'), dur = card.querySelector('.gdur');
+  if (it._gu) { if (img.getAttribute('src') !== it._gu) img.src = it._gu; card.classList.add('ready'); }
+  card.classList.toggle('fail', it._gs === 3);
+  dur.textContent = it._gd > 0 ? fmt(it._gd) : '';
+}
+function galCard(it, i, d, fi, saf, pr) {
+  const li = document.createElement('li'), b = document.createElement('button'), h = galHue(it.title);
+  b.type = 'button'; b.className = 'gcard' + (i === PL.cur ? ' cur' : '') + (it.bad ? ' bad' : ''); b.dataset.i = i;
+  b.style.setProperty('--d', Math.min(d, 16)); b.style.setProperty('--h', h); b.style.setProperty('--h2', (h + 42) % 360);
+  b.setAttribute('aria-label', 'Putar ' + it.title + (it.dir ? ', di ' + it.dir : ''));
+  if (i === PL.cur) b.setAttribute('aria-current', 'true');
+  const th = document.createElement('span'); th.className = 'gth';
+  const img = document.createElement('img'); img.className = 'gimg'; img.alt = ''; img.decoding = 'async'; img.draggable = false;
+  const ph = document.createElement('span'); ph.className = 'gph'; ph.appendChild(svg('i-film'));
+  const ext = (it.name.match(/\.([^.]+)$/) || [])[1];
+  if (ext) { const em = document.createElement('em'); em.textContent = ext.toUpperCase(); ph.appendChild(em); }
+  const pl = document.createElement('span'); pl.className = 'gplay'; pl.appendChild(svg('i-play'));
+  th.append(img, ph, pl);
+  const bd = document.createElement('span'); bd.className = 'gbd';
+  if (saf) { const s = document.createElement('span'); s.className = 'ok'; s.textContent = '✓ Disaring'; bd.appendChild(s); }
+  if (fi) { const s = document.createElement('span'); s.className = fi.st; s.textContent = FILM_ST[fi.st]; bd.appendChild(s); }
+  if (bd.childNodes.length) th.appendChild(bd);
+  if (i === PL.cur) { const n = document.createElement('span'); n.className = 'gnow'; n.textContent = '▶ Diputar'; th.appendChild(n); }
+  const dur = document.createElement('span'); dur.className = 'gdur'; th.appendChild(dur);
+  if (pr > 0) {
+    const bar = document.createElement('span'); bar.className = 'gbar'; bar.title = 'Sudah ditonton ' + Math.round(pr * 100) + ' persen';
+    const bi = document.createElement('i'); bi.style.width = Math.max(2, Math.round(pr * 100)) + '%'; bar.appendChild(bi); th.appendChild(bar);
+  }
+  const tx = document.createElement('span'); tx.className = 'gtx';
+  const tt = document.createElement('span'); tt.className = 'gtt'; tt.dir = 'auto'; tt.textContent = it.title; tx.appendChild(tt);
+  if (it.dir) { const sb = document.createElement('span'); sb.className = 'gsb'; sb.dir = 'auto'; sb.textContent = it.dir; tx.appendChild(sb); }
+  b.append(th, tx); li.appendChild(b);
+  it._gc = b; galPaintCard(b, it);
+  return li;
+}
+function galPaint() {
+  gEl('gName').textContent = PL.name || 'Galeri video';
+  gEl('gRescan').hidden = !PL.handle;
+  $$('#gFil button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === PL.fil)));
+  $$('#gSort button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.s === PL.sort)));
+  $$('#gSize button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.z === gM.dataset.z)));
+}
+function galRender(anim) {
+  const q = PL.filter.trim().toLowerCase(), screened = safLookup(), films = filmLookup(), posf = cnPosLookup();
+  if (gal.io) gal.io.disconnect(); gal.vis.clear();
+  gGrid.textContent = ''; gGrid.classList.toggle('anim', !!anim);
+  for (const it of PL.items) it._gc = null;
+  const frag = document.createDocumentFragment(); let shown = 0; gal.first = -1;
+  PL.items.forEach((it, i) => {
+    if (q && !(it.title + ' ' + it.dir).toLowerCase().includes(q)) return;
+    const fi = films(it);
+    if (PL.fil === 'layak' && !(fi && fi.st === 'layak')) return;
+    if (PL.fil === 'belumsaring' && screened(it)) return;
+    if (PL.fil === 'belumputar' && fi && fi.plays.length) return;
+    if (gal.first < 0) gal.first = i;
+    frag.appendChild(galCard(it, i, shown++, fi, screened(it), posf(it)));
+  });
+  gGrid.appendChild(frag);
+  gEmpty.hidden = shown > 0 || !PL.items.length;
+  gEl('gPlayAll').hidden = !shown;
+  const n = PL.items.length;
+  gEl('gCount').textContent = shown === n ? `${n} video` : `${shown} dari ${n} video`;
+  if (gal.io) gGrid.querySelectorAll('.gcard').forEach(c => { const it = PL.items[+c.dataset.i]; if (it && !it._gs && !it.bad) gal.io.observe(c); });
+}
+function galOpen(fresh) {
+  if (gal.open) return;
+  if (!PL.items.length) { toast('Buka folder atau pilih beberapa video dulu', true, 2200); return; }
+  if (pgActive() && !PG.calling) { toast('Program malam sedang berjalan', false, 2400); return; }
+  try {            // layar penuh menutupi semua lapisan lain: keluar dulu
+    if (pseudoFs) pseudoFsSet(false);
+    else if (document.fullscreenElement || document.webkitFullscreenElement) { const r = (document.exitFullscreen || document.webkitExitFullscreen).call(document); if (r && r.catch) r.catch(() => {}); }
+  } catch {}
+  gal.wasPlaying = !!(S.hasVideo && !video.paused && !video.ended); if (gal.wasPlaying) video.pause();
+  gal.open = true; gal.picked = false;
+  gQ.value = PL.filter; galPaint(); galRender(true); gScroll.scrollTop = 0;
+  modalPrev = document.activeElement; gM.classList.add('open');
+  GTDB.trim(GAL_KEEP);
+  setTimeout(() => { const f = gM.querySelector('.gcard.cur') || gM.querySelector('.gcard') || gM.querySelector('[data-close]'); f && f.focus({ preventScroll: true }); if (f && f.classList.contains('cur')) f.scrollIntoView({ block: 'center' }); }, 80);
+}
+function galClose() {
+  if (!gal.open) return;
+  gal.open = false; gal.vis.clear(); if (gal.io) gal.io.disconnect();
+  closeModal(gM);
+  try { renderPl(); paintPlUi(); } catch {}
+  if (!gal.picked && gal.wasPlaying && S.hasVideo) video.play().catch(() => {});
+  gal.wasPlaying = false;
+}
+function galPlay(i) {
+  if (i === PL.cur && S.hasVideo) { gal.picked = true; galClose(); video.play().catch(() => {}); return; }
+  gal.picked = true; galClose(); playIndex(i, true);
+}
+gGrid.addEventListener('click', e => { const b = e.target.closest('.gcard'); if (b) galPlay(+b.dataset.i); });
+gGrid.addEventListener('keydown', e => {             // panah: pindah antar kartu (naik/turun = satu baris)
+  if (!/^Arrow(Left|Right|Up|Down)$/.test(e.key)) return;
+  const cards = [...gGrid.querySelectorAll('.gcard')], cur = cards.indexOf(document.activeElement); if (cur < 0) return;
+  e.preventDefault();
+  let cols = cards.findIndex(c => c.offsetTop > cards[0].offsetTop); if (cols < 0) cols = cards.length;
+  const n = cur + (e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' ? -cols : cols);
+  if (n >= 0 && n < cards.length) { cards[n].focus(); cards[n].scrollIntoView({ block: 'nearest' }); }
+});
+gEl('gPlayAll').addEventListener('click', () => { if (gal.first >= 0) galPlay(gal.first); });
+let galQT = 0;
+gQ.addEventListener('input', () => { clearTimeout(galQT); galQT = setTimeout(() => { PL.filter = gQ.value; el.plQ.value = gQ.value; galRender(); }, 120); });
+gQ.addEventListener('keydown', e => { if (e.key !== 'Escape') e.stopPropagation(); });
+gEl('gFil').addEventListener('click', e => { const b = e.target.closest('button[data-f]'); if (!b) return; PL.fil = b.dataset.f; plFilPaint(); galPaint(); galRender(); });
+gEl('gSort').addEventListener('click', e => {
+  const b = e.target.closest('button[data-s]'); if (!b) return;
+  PL.sort = b.dataset.s; plSortNow(); plFilPaint(); galPaint(); paintPlUi(); galRender();
+});
+gEl('gSize').addEventListener('click', e => {
+  const b = e.target.closest('button[data-z]'); if (!b) return;
+  gM.dataset.z = b.dataset.z; store.set('galSize', b.dataset.z); galPaint();
+  gal.vis.clear(); if (gal.io) { gal.io.disconnect(); gGrid.querySelectorAll('.gcard').forEach(c => { const it = PL.items[+c.dataset.i]; if (it && !it._gs && !it.bad) gal.io.observe(c); }); }
+});
+gEl('gRescan').addEventListener('click', async e => {
+  e.stopPropagation(); galReset();
+  try { await el.plRescan.onclick(new Event('click')); } catch {}
+  galPaint(); galRender();
+});
+gEl('plGal').onclick = e => { e.stopPropagation(); galOpen(true); };
+gEl('btnGal2').onclick = e => { e.stopPropagation(); galOpen(true); };
+document.addEventListener('keydown', e => {          // G: buka / tutup galeri
+  if (e.ctrlKey || e.metaKey || e.altKey || (e.key !== 'g' && e.key !== 'G')) return;
+  const t = e.target; if (t && t.matches && t.matches('input,textarea,select')) return;
+  if (locked || !PL.items.length || (anyModal() && !gal.open)) return;
+  e.preventDefault(); if (gal.open) galClose(); else galOpen(true);
+});
 
 /* ============================================================
    DAFTAR FILM & KOTAK USULAN (v40)
