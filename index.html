@@ -153,6 +153,9 @@ svg.i{width:24px;height:24px;fill:currentColor;display:block;flex:none}
 @keyframes gSeg{50%{background:rgba(255,255,255,.5)}}
 @media (hover:none){.gseg{opacity:.8}}
 @media (prefers-reduced-motion:reduce){.gcard.sload .gseg i:not(.rdy){animation:none}}
+.gcard.por .gth{background:#000}
+.gcard.por .gimg,.gcard.por .gstrip img{object-fit:contain}
+.gcard.por .gimg,.gcard.por:hover .gimg{transform:none}
 .gal-probe{position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:-1}
 @media (max-width:760px){
   .modal.gal{--gp:0px;--gmin:150px}
@@ -6209,10 +6212,15 @@ gal.io = typeof IntersectionObserver === 'function' ? new IntersectionObserver(e
 }, { root: gScroll, rootMargin: '300px 0px' }) : null;
 
 const galHue = s => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 360; return h; };
+/* Video potret: tampil utuh (contain) di dalam bingkai, tidak diperbesar / dipotong */
+function galPor(card, img) { if (img.naturalWidth && img.naturalHeight) card.classList.toggle('por', img.naturalHeight > img.naturalWidth); }
 function galPaintCard(card, it) {
   card.dataset.s = it._gs || 0;
   const img = card.querySelector('.gimg'), dur = card.querySelector('.gdur');
-  if (it._gu) { if (img.getAttribute('src') !== it._gu) img.src = it._gu; card.classList.add('ready'); }
+  if (it._gu) {
+    if (img.getAttribute('src') !== it._gu) { img.addEventListener('load', () => galPor(card, img), { once: true }); img.src = it._gu; }
+    card.classList.add('ready');
+  }
   card.classList.toggle('fail', it._gs === 3);
   dur.textContent = it._gd > 0 ? fmt(it._gd) : '';
 }
@@ -6364,7 +6372,7 @@ function galStripPaint(card, it, i) {
   const st = card.querySelector('.gstrip'), sg = card.querySelectorAll('.gseg i');
   if (!st || !it._sf || !it._sf[i]) return;
   let im = st.querySelector('[data-k="' + i + '"]');
-  if (!im) { im = document.createElement('img'); im.dataset.k = i; im.alt = ''; im.draggable = false; im.decoding = 'async'; im.src = it._sf[i]; st.appendChild(im); }
+  if (!im) { im = document.createElement('img'); im.dataset.k = i; im.alt = ''; im.draggable = false; im.decoding = 'async'; im.addEventListener('load', () => galPor(card, im), { once: true }); im.src = it._sf[i]; st.appendChild(im); }
   if (sg[i]) sg[i].classList.add('rdy');
   if (card._gx === i) galShow(card, i);
 }

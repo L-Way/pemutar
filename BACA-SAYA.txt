@@ -179,3 +179,4 @@ THUMBNAIL BERGANTI 10 BINGKAI (v56, sw bioskop-v63):
 - iPad / ponsel: geser jari ke kiri atau kanan di atas gambar. Geser kiri = bingkai berikutnya, geser kanan = sebelumnya. Bingkai terakhir tetap tampil setelah jari dilepas. Menggeser tidak memutar video; ketuk (tanpa menggeser) tetap memutar. Menggulir naik-turun tetap menggulir daftar.
 - Garis 10 segmen di bawah gambar menunjukkan bingkai yang sedang tampil (segmen redup berkedip = bingkai masih dibuat).
 - Bingkai dibuat di perangkat hanya untuk kartu yang disentuh / dihover (satu video per kali), lalu disimpan di IndexedDB 'bioskop-thumb' agar berikutnya langsung siap. Beberapa detik pertama bingkai muncul satu per satu. Video yang tak bisa dibaca peramban tetap tampil sebagai sampul warna.
+- Video potret (tegak): sampul dan bingkai tampil utuh di tengah kartu dengan latar hitam di kiri-kanan, tidak diperbesar atau dipotong.
