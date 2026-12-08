@@ -138,6 +138,21 @@ svg.i{width:24px;height:24px;fill:currentColor;display:block;flex:none}
 .gcard.bad .gtt{opacity:.5;text-decoration:line-through}
 .ggrid.anim .gcard{animation:gIn .55s var(--ease) both;animation-delay:calc(var(--d,0) * 32ms)}
 @keyframes gIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+/* v56: 10 bingkai per kartu. Mouse: gerakkan kursor di atas gambar. Layar sentuh: geser kiri/kanan di atas gambar. */
+.gth{touch-action:pan-y;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.gstrip{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .18s var(--ease)}
+.gstrip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;-webkit-user-drag:none;user-select:none}
+.gstrip img.on{opacity:1}
+.gcard.scrub .gstrip{opacity:1}
+.gseg{position:absolute;left:9px;right:72px;bottom:14px;z-index:3;display:flex;gap:3px;opacity:0;pointer-events:none;transition:opacity .2s var(--ease)}
+.gseg i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.28);box-shadow:0 0 0 .5px rgba(0,0,0,.35);transition:background .15s,transform .15s}
+.gseg i.rdy{background:rgba(255,255,255,.58)}
+.gseg i.on{background:#fff;transform:scaleY(1.7)}
+.gcard.scrub .gseg,.gcard.sload .gseg{opacity:1}
+.gcard.sload .gseg i:not(.rdy){animation:gSeg 1s ease-in-out infinite}
+@keyframes gSeg{50%{background:rgba(255,255,255,.5)}}
+@media (hover:none){.gseg{opacity:.8}}
+@media (prefers-reduced-motion:reduce){.gcard.sload .gseg i:not(.rdy){animation:none}}
 .gal-probe{position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:-1}
 @media (max-width:760px){
   .modal.gal{--gp:0px;--gmin:150px}
@@ -6080,8 +6095,9 @@ bindSwitch(el.swNext, () => cfg.autoNext, v => { cfg.autoNext = v; store.set('au
    IndexedDB 'bioskop-thumb' (maks. 500) agar folder yang sama tampil langsung saat dibuka lagi. Isi video tidak pernah dikirim ke mana pun.
    _gs pada tiap item: 0 belum, 1 sedang dibuat, 2 siap, 3 gagal (format tak didukung peramban: kartu tetap tampil dengan sampul warna).
    ============================================================ */
-const gal = { open: false, tok: 0, vis: new Set(), busy: 0, io: null, first: -1, wasPlaying: false, picked: false };
+const gal = { sq: [], sb: 0, hov: null, hovTm: 0, tp: null, noClick: 0, open: false, tok: 0, vis: new Set(), busy: 0, io: null, first: -1, wasPlaying: false, picked: false };
 const GAL_PAR = 2, GAL_W = 480, GAL_KEEP = 500;
+const GAL_N = 10, GAL_SW = 360;   // v56: jumlah bingkai per video dan lebar tiap bingkai
 const gEl = id => document.getElementById(id);
 const gM = gEl('mGal'), gGrid = gEl('gGrid'), gScroll = gEl('gScroll'), gQ = gEl('gQ'), gEmpty = gEl('gEmpty');
 { const z = store.get('galSize', 'm'); gM.dataset.z = ['s', 'm', 'l'].includes(z) ? z : 'm'; }
@@ -6182,7 +6198,10 @@ function galPump() {
 /* Buang thumbnail dan antrean (dipanggil saat daftar putar diganti atau dipindai ulang) */
 function galReset() {
   gal.tok++; gal.vis.clear(); if (gal.io) gal.io.disconnect();
-  for (const it of PL.items) { if (it._gu) { try { URL.revokeObjectURL(it._gu); } catch {} } it._gu = null; it._gs = 0; it._gc = null; it._gd = 0; }
+  for (const q of gal.sq) q._ss = 0; gal.sq.length = 0; gal.hov = null; gal.tp = null; clearTimeout(gal.hovTm);
+  for (const it of PL.items) { if (it._gu) { try { URL.revokeObjectURL(it._gu); } catch {} } it._gu = null; it._gs = 0; it._gc = null; it._gd = 0;
+    if (it._sf) for (const u of it._sf) if (u) { try { URL.revokeObjectURL(u); } catch {} }
+    it._sf = null; it._ss = 0; }
 }
 gal.io = typeof IntersectionObserver === 'function' ? new IntersectionObserver(es => {
   for (const e of es) { if (e.isIntersecting) gal.vis.add(e.target); else gal.vis.delete(e.target); }
@@ -6209,7 +6228,10 @@ function galCard(it, i, d, fi, saf, pr) {
   const ext = (it.name.match(/\.([^.]+)$/) || [])[1];
   if (ext) { const em = document.createElement('em'); em.textContent = ext.toUpperCase(); ph.appendChild(em); }
   const pl = document.createElement('span'); pl.className = 'gplay'; pl.appendChild(svg('i-play'));
-  th.append(img, ph, pl);
+  const strip = document.createElement('span'); strip.className = 'gstrip'; strip.setAttribute('aria-hidden', 'true');
+  const seg = document.createElement('span'); seg.className = 'gseg'; seg.setAttribute('aria-hidden', 'true');
+  for (let k = 0; k < GAL_N; k++) seg.appendChild(document.createElement('i'));
+  th.append(img, ph, strip, seg, pl);
   const bd = document.createElement('span'); bd.className = 'gbd';
   if (saf) { const s = document.createElement('span'); s.className = 'ok'; s.textContent = '✓ Disaring'; bd.appendChild(s); }
   if (fi) { const s = document.createElement('span'); s.className = fi.st; s.textContent = FILM_ST[fi.st]; bd.appendChild(s); }
@@ -6225,6 +6247,8 @@ function galCard(it, i, d, fi, saf, pr) {
   if (it.dir) { const sb = document.createElement('span'); sb.className = 'gsb'; sb.dir = 'auto'; sb.textContent = it.dir; tx.appendChild(sb); }
   b.append(th, tx); li.appendChild(b);
   it._gc = b; galPaintCard(b, it);
+  if (it._sf) it._sf.forEach((u, k) => { if (u) galStripPaint(b, it, k); });
+  b.classList.toggle('sload', it._ss === 1);
   return li;
 }
 function galPaint() {
@@ -6273,7 +6297,7 @@ function galOpen(fresh) {
 }
 function galClose() {
   if (!gal.open) return;
-  gal.open = false; gal.vis.clear(); if (gal.io) gal.io.disconnect();
+  gal.open = false; gal.vis.clear(); if (gal.io) gal.io.disconnect(); for (const q of gal.sq) { q._ss = 0; galStripMark(q); } gal.sq.length = 0; galHoverEnd();
   closeModal(gM);
   try { renderPl(); paintPlUi(); } catch {}
   if (!gal.picked && gal.wasPlaying && S.hasVideo) video.play().catch(() => {});
@@ -6283,7 +6307,161 @@ function galPlay(i) {
   if (i === PL.cur && S.hasVideo) { gal.picked = true; galClose(); video.play().catch(() => {}); return; }
   gal.picked = true; galClose(); playIndex(i, true);
 }
-gGrid.addEventListener('click', e => { const b = e.target.closest('.gcard'); if (b) galPlay(+b.dataset.i); });
+
+/* ---------- v56: 10 bingkai tiap video (digeser / digerakkan kursor) ----------
+   Dibuat hanya saat kartu disentuh / dihover (bukan untuk semua video sekaligus), satu video per kali, lalu disimpan di IndexedDB
+   (kunci berkas + '|s10') agar berikutnya langsung siap. it._sf = [url bingkai 0..9], it._ss: 0 belum, 1 dibuat, 2 siap, 3 gagal. */
+function galStripProbe(file, onFrame) {
+  return new Promise((res, rej) => {
+    const v = document.createElement('video'), url = URL.createObjectURL(file), out = [];
+    v.muted = true; v.defaultMuted = true; v.playsInline = true; v.preload = 'auto'; v.tabIndex = -1;
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.className = 'gal-probe';
+    let done = false, dur = 0, i = 0, tm = 0, nudged = false;
+    const end = err => {
+      if (done) return; done = true; clearTimeout(tm);
+      v.onerror = v.onloadedmetadata = v.onseeked = null;
+      v.removeAttribute('src'); try { v.load(); } catch {} v.remove(); URL.revokeObjectURL(url);
+      err && !out.length ? rej(err) : res(out);
+    };
+    const seek = () => {
+      clearTimeout(tm); tm = setTimeout(() => end(new Error('timeout')), 12000);
+      const f = (i + .5) / GAL_N + (nudged ? .03 : 0);
+      try { v.currentTime = Math.max(.1, Math.min(dur * f, dur - .2)); } catch (e) { end(e); }
+    };
+    v.onerror = () => end(new Error('decode'));
+    v.onloadedmetadata = () => { dur = v.duration; if (!v.videoWidth || !isFinite(dur) || dur <= 0) { end(new Error('novideo')); return; } seek(); };
+    v.onseeked = () => {
+      try {
+        const vw = v.videoWidth, vh = v.videoHeight; if (!vw || !vh) { end(new Error('size')); return; }
+        const w = Math.min(GAL_SW, vw), h = Math.max(1, Math.round(w * vh / vw));
+        const c = document.createElement('canvas'); c.width = w; c.height = h;
+        c.getContext('2d').drawImage(v, 0, 0, w, h);
+        const s = document.createElement('canvas'); s.width = 16; s.height = 9;
+        const sx = s.getContext('2d', { willReadFrequently: true }); sx.drawImage(c, 0, 0, 16, 9);
+        const d = sx.getImageData(0, 0, 16, 9).data; let sum = 0;
+        for (let k = 0; k < d.length; k += 4) sum += d[k] * .299 + d[k + 1] * .587 + d[k + 2] * .114;
+        if (sum / 144 < 14 && !nudged && dur > 4) { nudged = true; seek(); return; }   // bingkai hampir hitam: geser sedikit
+        c.toBlob(b => {
+          if (done) return; if (!b) { end(new Error('blob')); return; }
+          out.push(b); try { onFrame(i, b); } catch {}
+          i++; nudged = false;
+          if (i >= GAL_N) end(null); else seek();
+        }, 'image/jpeg', .72);
+      } catch (e) { end(e); }
+    };
+    document.body.appendChild(v); v.src = url;
+  });
+}
+function galStripMark(it) { const c = it._gc; if (c && c.isConnected) c.classList.toggle('sload', it._ss === 1); }
+function galStripSet(it, i, blob, tok) {
+  if (tok !== gal.tok) return;
+  if (!it._sf) it._sf = [];
+  if (it._sf[i]) return;
+  it._sf[i] = URL.createObjectURL(blob);
+  if (it._gc && it._gc.isConnected) galStripPaint(it._gc, it, i);
+}
+function galStripPaint(card, it, i) {
+  const st = card.querySelector('.gstrip'), sg = card.querySelectorAll('.gseg i');
+  if (!st || !it._sf || !it._sf[i]) return;
+  let im = st.querySelector('[data-k="' + i + '"]');
+  if (!im) { im = document.createElement('img'); im.dataset.k = i; im.alt = ''; im.draggable = false; im.decoding = 'async'; im.src = it._sf[i]; st.appendChild(im); }
+  if (sg[i]) sg[i].classList.add('rdy');
+  if (card._gx === i) galShow(card, i);
+}
+/* Tampilkan bingkai ke-i (0..9) pada kartu */
+function galShow(card, i) {
+  i = Math.max(0, Math.min(GAL_N - 1, i | 0));
+  card._gx = i;
+  card.querySelectorAll('.gseg i').forEach((s, k) => s.classList.toggle('on', k === i));
+  const st = card.querySelector('.gstrip'); if (!st) return;
+  const im = st.querySelector('[data-k="' + i + '"]');
+  if (im) { st.querySelectorAll('img.on').forEach(x => { if (x !== im) x.classList.remove('on'); }); im.classList.add('on'); }
+  card.classList.add('scrub');
+}
+function galScrubEnd(card) {
+  if (!card) return;
+  card.classList.remove('scrub'); card._gx = -1;
+  card.querySelectorAll('.gseg i.on').forEach(s => s.classList.remove('on'));
+}
+async function galStripRun(it) {
+  const tok = gal.tok;
+  try {
+    const f = it.file || await it.handle.getFile();
+    const key = it.path + '|' + f.size + '|' + f.lastModified + '|s' + GAL_N;
+    const r = await GTDB.get(key);
+    if (r && Array.isArray(r.fr) && r.fr.length === GAL_N) r.fr.forEach((b, i) => galStripSet(it, i, b, tok));
+    else {
+      const out = await galStripProbe(f, (i, b) => galStripSet(it, i, b, tok));
+      if (out.length === GAL_N) GTDB.set(key, { fr: out, t: Date.now() });
+    }
+    if (tok === gal.tok) it._ss = it._sf && it._sf.filter(Boolean).length ? 2 : 3;
+  } catch { if (tok === gal.tok) it._ss = (it._sf && it._sf.some(Boolean)) ? 2 : 3; }
+  if (tok === gal.tok) galStripMark(it);
+}
+function galStripPump() {
+  while (gal.sb < 1 && gal.sq.length) {
+    const it = gal.sq.pop();                 // yang terakhir disentuh didahulukan
+    gal.sb++;
+    galStripRun(it).finally(() => { gal.sb--; galStripPump(); });
+  }
+}
+function galStripAsk(it) {
+  if (!it || it._ss || it.bad || !gal.open) return;
+  it._ss = 1; galStripMark(it); gal.sq.push(it); galStripPump();
+}
+const galIt = card => card ? PL.items[+card.dataset.i] : null;
+
+/* Mouse / pena: gerakkan kursor di atas gambar → bingkai berganti menurut posisi kiri-kanan */
+function galCycle(card) {         // ganti bingkai otomatis selama kursor di atas kartu (±0,7 dtk per bingkai, berputar)
+  clearInterval(gal.cyc); const it = galIt(card); let k = -1;
+  const tick = () => {
+    if (gal.hov !== card || !it) { clearInterval(gal.cyc); return; }
+    if (it._ss !== 1 && !it._ss) return;
+    for (let s = 1; s <= GAL_N; s++) { const j = (k + s) % GAL_N; if (it._sf && it._sf[j]) { k = j; galShow(card, j); return; } }
+  };
+  gal.cyc = setInterval(tick, 700); tick();
+}
+function galHoverEnd() { clearInterval(gal.cyc); clearTimeout(gal.hovTm); if (gal.hov) { galScrubEnd(gal.hov); gal.hov = null; } }
+gGrid.addEventListener('pointermove', e => {
+  if (e.pointerType === 'touch') return;
+  const th = e.target.closest && e.target.closest('.gth'), card = th && th.closest('.gcard');
+  if (!card) { galHoverEnd(); return; }
+  if (gal.hov !== card) {
+    galHoverEnd(); gal.hov = card;
+    const it = galIt(card); clearTimeout(gal.hovTm);
+    if (it && !it._ss) gal.hovTm = setTimeout(() => { if (gal.hov === card) galStripAsk(it); }, 140);   // beri jeda: kursor yang hanya lewat tidak memicu pembuatan
+    galCycle(card);
+  }
+});
+gGrid.addEventListener('pointerleave', galHoverEnd);
+gScroll.addEventListener('scroll', () => { if (gal.hov) galHoverEnd(); }, { passive: true });
+
+/* Layar sentuh: geser kiri / kanan di atas gambar. Geser vertikal tetap menggulir daftar, ketukan tetap memutar. */
+gGrid.addEventListener('pointerdown', e => {
+  if (e.pointerType !== 'touch') return;
+  const th = e.target.closest && e.target.closest('.gth'), card = th && th.closest('.gcard'); if (!card) return;
+  const it = galIt(card); galStripAsk(it);
+  gal.tp = { id: e.pointerId, x: e.clientX, y: e.clientY, th, card, base: card._gx >= 0 ? card._gx : 0, drag: false, w: Math.max(1, th.getBoundingClientRect().width) };
+});
+gGrid.addEventListener('pointermove', e => {
+  const t = gal.tp; if (!t || e.pointerId !== t.id || e.pointerType !== 'touch') return;
+  const dx = e.clientX - t.x, dy = e.clientY - t.y;
+  if (!t.drag) {
+    if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+    t.drag = true; try { t.th.setPointerCapture(e.pointerId); } catch {}
+  }
+  const step = Math.max(18, t.w / 9);                  // ±1 bingkai tiap ~1/9 lebar gambar; geser kiri = maju
+  galShow(t.card, t.base - Math.round(dx / step));
+});
+const galTouchEnd = e => {
+  const t = gal.tp; if (!t || e.pointerId !== t.id) return;
+  if (t.drag) { gal.noClick = Date.now() + 450; try { t.th.releasePointerCapture(e.pointerId); } catch {} }
+  gal.tp = null;
+};
+gGrid.addEventListener('pointerup', galTouchEnd);
+gGrid.addEventListener('pointercancel', galTouchEnd);
+gGrid.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('.gth')) e.preventDefault(); });
+gGrid.addEventListener('click', e => { if (Date.now() < gal.noClick) { e.preventDefault(); return; } const b = e.target.closest('.gcard'); if (b) galPlay(+b.dataset.i); });
 gGrid.addEventListener('keydown', e => {             // panah: pindah antar kartu (naik/turun = satu baris)
   if (!/^Arrow(Left|Right|Up|Down)$/.test(e.key)) return;
   const cards = [...gGrid.querySelectorAll('.gcard')], cur = cards.indexOf(document.activeElement); if (cur < 0) return;

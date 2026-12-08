@@ -1,5 +1,5 @@
 /* Bioskop — service worker: cache-first untuk aplikasi, jaringan untuk sisanya */
-const VERSION = 'bioskop-v62';
+const VERSION = 'bioskop-v63';
 /* Pustaka subtitle lokal (besar): cache terpisah, tidak ikut terhapus saat VERSION naik. Bila folder vendor/ dibangun ulang, ganti nama ini (vendor-v2, dst). */
 const VENDOR_CACHE = 'vendor-v1';
 const VENDOR = ['./vendor/transformers.web.min.js', './vendor/ort-wasm-simd-threaded.mjs', './vendor/ort-wasm-simd-threaded.wasm'];
